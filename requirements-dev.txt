@@ -1,0 +1,56 @@
+# Development dependencies for JJO Industry Classification
+# Install with: pip install -r requirements-dev.txt
+
+# Testing framework
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-asyncio>=0.21.0
+pytest-mock>=3.11.0
+pytest-xdist>=3.3.0  # Parallel testing
+
+# Code quality and linting
+black>=23.7.0          # Code formatting
+isort>=5.12.0          # Import sorting
+flake8>=6.0.0          # Linting
+flake8-docstrings>=1.7.0  # Docstring linting
+flake8-type-checking>=2.4.0  # Type checking imports
+flake8-bugbear>=23.7.0     # Additional bug detection
+bandit>=1.7.0          # Security linting
+
+# Type checking
+mypy>=1.5.0
+types-requests>=2.31.0
+types-PyYAML>=6.0.0
+
+# Documentation
+sphinx>=7.1.0
+sphinx-rtd-theme>=1.3.0
+sphinx-autodoc-typehints>=1.24.0
+
+# Development utilities
+pre-commit>=3.3.0     # Git hooks
+tox>=4.6.0            # Testing across environments
+coverage>=7.2.0       # Coverage reporting
+interrogate>=1.5.0    # Docstring coverage
+
+# Profiling and debugging
+memory-profiler>=0.61.0
+py-spy>=0.3.14
+pdb++>=0.10.3
+
+# Jupyter notebook support (for data analysis)
+jupyter>=1.0.0
+ipykernel>=6.25.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Additional testing utilities
+factory-boy>=3.3.0    # Test data generation
+freezegun>=1.2.0      # Time mocking
+responses>=0.23.0     # HTTP mocking
+fakeredis>=2.17.0     # Redis mocking for future use
+
+# Build and packaging
+build>=0.10.0
+twine>=4.0.0
+wheel>=0.41.0

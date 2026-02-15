@@ -1,0 +1,56 @@
+# Production Environment Configuration
+# Optimized for production deployment with security and performance
+
+environment: production
+debug: false
+testing: false
+
+database:
+  # Use environment variable for production database URL
+  # url: "postgresql://user:password@localhost:5432/jjo_industry_classification"
+  url: "sqlite:///data/cache/sic_database_prod.db"
+  echo: false                   # No SQL logging in production
+  echo_pool: false
+  pool_size: 20                 # Larger pool for production
+  max_overflow: 30
+  pool_timeout: 60
+  pool_recycle: 7200            # 2 hours
+
+api:
+  # API key should be set via environment variable JJO_SEC_API_KEY
+  sec_api_key: null
+  sec_rate_limit: 10
+  request_timeout: 30
+  max_retries: 5                # More retries in production
+  retry_backoff_factor: 0.5
+
+scraping:
+  selenium_headless: true       # Always headless in production
+  selenium_timeout: 30
+  delay_between_requests: 1.0
+  concurrent_requests: 5
+  respect_robots_txt: true      # Respect robots.txt in production
+
+processing:
+  batch_size: 5000              # Larger batches for efficiency
+  chunk_size: 50000
+  max_workers: 8                # More workers for production
+  memory_limit_mb: 4096         # Higher memory limit
+  enable_caching: true
+  cache_ttl_seconds: 7200       # 2 hours cache TTL
+
+logging:
+  level: "WARNING"              # Minimal logging in production
+  console_output: false
+  file_path: "logs/production.log"
+  max_file_size_mb: 50          # Larger log files
+  backup_count: 10
+
+security:
+  api_key_encryption: true      # Enable encryption in production
+  # encryption_key should be set via environment variable
+  allowed_hosts:
+    - "yourdomain.com"
+    - "api.yourdomain.com"
+  max_request_size_mb: 50       # Smaller request size limit
+  rate_limit_per_minute: 30     # Stricter rate limiting

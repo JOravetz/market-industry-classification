@@ -1,0 +1,36 @@
+# Testing Environment Configuration
+# Optimized for automated testing and CI/CD
+
+environment: testing
+debug: true
+testing: true
+
+database:
+  url: "sqlite:///:memory:"     # In-memory database for fast tests
+  echo: false                   # Disable SQL logging in tests
+  pool_size: 1                  # Single connection for tests
+
+api:
+  sec_api_key: "test_key"       # Mock API key for testing
+  sec_rate_limit: 100           # Higher rate limit for testing
+  request_timeout: 10           # Shorter timeout for tests
+
+scraping:
+  selenium_headless: true       # Always headless in testing
+  selenium_timeout: 10          # Shorter timeout for tests
+  delay_between_requests: 0.1   # Minimal delay for fast tests
+  concurrent_requests: 1        # Sequential requests for predictability
+
+processing:
+  batch_size: 10                # Very small batches for testing
+  max_workers: 1                # Single worker for predictable tests
+  enable_caching: false         # Disable caching in tests
+  temp_dir: "/tmp/jjo_test"
+
+logging:
+  level: "ERROR"                # Minimal logging in tests
+  console_output: false
+  file_path: null               # No log file in tests
+
+security:
+  rate_limit_per_minute: 1000   # Higher rate limit for testing

@@ -1,0 +1,4702 @@
+Fetching content for: Major Group 01: Agricultural Production Crops, URL: https://www.osha.gov/data/sic-manual/major-group-01
+{
+  "Major Group 01: Agricultural Production Crops": {
+    "Description": "This major group includes establishments (e.g., farms, orchards, greenhouses, nurseries) primarily engaged in the production of crops, plants, vines, and trees (excluding forestry operations). This major group also includes establishments primarily engaged in the operation of sod farms, and cranberry bogs; in the production of mushrooms, bulbs, flower seeds, and vegetable seeds; and in the growing of hydroponic crops. Seeds of field crops are classified in the same industry as crops grown for other purposes. An establishment primarily engaged in crop production (Major Group 01) is classified in the industry (four-digit) and industry group (three-digit) which accounts for 50 percent or more of the total value of sales for its agricultural production. If the total value of sales for agricultural products of an establishment is less than 50 percent from a single four-digit industry, but 50 percent or more of the value of sales for its agricultural products derives from the products of two or more four-digit industries within the same three-digit industry group, the establishment is classified in the miscellaneous industry of that industry group; otherwise, it is classified as a general crop farm in Industry 0191. Establishments that derive 50 percent or more of the value of sales from horticultural specialties of Industry Group 018 are classified in Industry 0181 or Industry 0182 according to their primary activity."
+  },
+  "Industry Group 011: Cash Grains": [
+    {
+      "Code": "0111",
+      "Name": "Wheat"
+    },
+    {
+      "Code": "0112",
+      "Name": "Rice"
+    },
+    {
+      "Code": "0115",
+      "Name": "Corn"
+    },
+    {
+      "Code": "0116",
+      "Name": "Soybeans"
+    },
+    {
+      "Code": "0119",
+      "Name": "Cash Grains, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 013: Field Crops, Except Cash Grains": [
+    {
+      "Code": "0131",
+      "Name": "Cotton"
+    },
+    {
+      "Code": "0132",
+      "Name": "Tobacco"
+    },
+    {
+      "Code": "0133",
+      "Name": "Sugarcane and Sugar Beets"
+    },
+    {
+      "Code": "0134",
+      "Name": "Irish Potatoes"
+    },
+    {
+      "Code": "0139",
+      "Name": "Field Crops, Except Cash Grains, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 016: Vegetables And Melons": [
+    {
+      "Code": "0161",
+      "Name": "Vegetables and Melons"
+    }
+  ],
+  "Industry Group 017: Fruits And Tree Nuts": [
+    {
+      "Code": "0171",
+      "Name": "Berry Crops"
+    },
+    {
+      "Code": "0172",
+      "Name": "Grapes"
+    },
+    {
+      "Code": "0173",
+      "Name": "Tree Nuts"
+    },
+    {
+      "Code": "0174",
+      "Name": "Citrus Fruits"
+    },
+    {
+      "Code": "0175",
+      "Name": "Deciduous Tree Fruits"
+    },
+    {
+      "Code": "0179",
+      "Name": "Fruits and Tree Nuts, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 018: Horticultural Specialties": [
+    {
+      "Code": "0181",
+      "Name": "Ornamental Floriculture and Nursery Products"
+    },
+    {
+      "Code": "0182",
+      "Name": "Food Crops Grown Under Cover"
+    }
+  ],
+  "Industry Group 019: General Farms, Primarily Crop": [
+    {
+      "Code": "0191",
+      "Name": "General Farms, Primarily Crop"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 01: Agricultural Production Crops
+Fetching content for: Major Group 02: Agriculture Production Livestock And Animal Specialties, URL: https://www.osha.gov/data/sic-manual/major-group-02
+{
+  "Major Group 02: Agriculture Production Livestock And Animal Specialties": {
+    "Description": "This major group includes establishments (e.g., farms, ranches, dairies, feedlots, egg production facilities, broiler facilities, poultry hatcheries, apiaries) primarily engaged in the keeping, grazing, or feeding of livestock for the sale of livestock or livestock products (including serums), for livestock increase, or for value increase. Livestock, as used here, includes cattle, hogs, sheep, goats, and poultry of all kinds; also included in this major group are animal specialties, such as horses, rabbits, bees, pets, fish in captivity, and fur-bearing animals in captivity. An establishment primarily engaged in the production of livestock or livestock products (Major Group 02) is classified in the industry (four-digit) or industry group (three-digit) which accounts for 50 percent or more of the total value of sales for its agricultural production. If the total value of sales for agricultural products of an establishment is less than 50 percent from a single four-digit industry, but 50 percent or more of the value of sales for its agricultural products derives from the products of two or more four-digit industries within the same three-digit industry group, the establishment is classified in the miscellaneous industry of that industry group; otherwise, it is classified as a general livestock farm in Industry 0291."
+  },
+  "Industry Group 021: Livestock, Except Dairy And Poultry": [
+    {
+      "Code": "0211",
+      "Name": "Beef Cattle Feedlots"
+    },
+    {
+      "Code": "0212",
+      "Name": "Beef Cattle, Except Feedlots"
+    },
+    {
+      "Code": "0213",
+      "Name": "Hogs"
+    },
+    {
+      "Code": "0214",
+      "Name": "Sheep and Goats"
+    },
+    {
+      "Code": "0219",
+      "Name": "General Livestock, Except Dairy and Poultry"
+    }
+  ],
+  "Industry Group 024: Dairy Farms": [
+    {
+      "Code": "0241",
+      "Name": "Dairy Farms"
+    }
+  ],
+  "Industry Group 025: Poultry And Eggs": [
+    {
+      "Code": "0251",
+      "Name": "Broiler, Fryer, and Roaster Chickens"
+    },
+    {
+      "Code": "0252",
+      "Name": "Chicken Eggs"
+    },
+    {
+      "Code": "0253",
+      "Name": "Turkeys and Turkey Eggs"
+    },
+    {
+      "Code": "0254",
+      "Name": "Poultry Hatcheries"
+    },
+    {
+      "Code": "0259",
+      "Name": "Poultry and Eggs, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 027: Animal Specialties": [
+    {
+      "Code": "0271",
+      "Name": "Fur-Bearing Animals and Rabbits"
+    },
+    {
+      "Code": "0272",
+      "Name": "Horses and Other Equines"
+    },
+    {
+      "Code": "0273",
+      "Name": "Animal Aquaculture"
+    },
+    {
+      "Code": "0279",
+      "Name": "Animal Specialties, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 029: General Farms, Primarily Livestock And Animal": [
+    {
+      "Code": "0291",
+      "Name": "General Farms, Primarily Livestock and Animal Specialties"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 02: Agriculture Production Livestock And Animal Specialties
+Fetching content for: Major Group 07: Agricultural Services, URL: https://www.osha.gov/data/sic-manual/major-group-07
+{
+  "Major Group 07: Agricultural Services": {
+    "Description": "This major group includes establishments primarily engaged in performing soil preparation services, crop services, veterinary services, other animal services, farm labor and management services, and landscape and horticultural services, for others on a contract or fee basis. However, feedlots and poultry hatcheries operated on a contract or fee basis are included in Major Group 02. Industry Group 071: Soil Preparation Services"
+  },
+  "Industry Group 072: Crop Services": [
+    {
+      "Code": "0721",
+      "Name": "Crop Planting, Cultivating, and Protecting"
+    },
+    {
+      "Code": "0722",
+      "Name": "Crop Harvesting, Primarily by Machine"
+    },
+    {
+      "Code": "0723",
+      "Name": "Crop Preparation Services for Market, Except Cotton Ginning"
+    },
+    {
+      "Code": "0724",
+      "Name": "Cotton Ginning"
+    }
+  ],
+  "Industry Group 074: Veterinary Services": [
+    {
+      "Code": "0741",
+      "Name": "Veterinary Services for Livestock"
+    },
+    {
+      "Code": "0742",
+      "Name": "Veterinary Services for Animal Specialties"
+    }
+  ],
+  "Industry Group 075: Animal Services, Except Veterinary": [
+    {
+      "Code": "0751",
+      "Name": "Livestock Services, Except Veterinary"
+    },
+    {
+      "Code": "0752",
+      "Name": "Animal Specialty Services, Except Veterinary"
+    }
+  ],
+  "Industry Group 076: Farm Labor And Management Services": [
+    {
+      "Code": "0761",
+      "Name": "Farm Labor Contractors and Crew Leaders"
+    },
+    {
+      "Code": "0762",
+      "Name": "Farm Management Services"
+    }
+  ],
+  "Industry Group 078: Landscape And Horticultural Services": [
+    {
+      "Code": "0781",
+      "Name": "Landscape Counseling and Planning"
+    },
+    {
+      "Code": "0782",
+      "Name": "Lawn and Garden Services"
+    },
+    {
+      "Code": "0783",
+      "Name": "Ornamental Shrub and Tree Services"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 07: Agricultural Services
+Fetching content for: Major Group 08: Forestry, URL: https://www.osha.gov/data/sic-manual/major-group-08
+{
+  "Major Group 08: Forestry": {
+    "Description": "This major group includes establishments primarily engaged in the operation of timber tracts, tree farms, forest nurseries, and related activities such as reforestation services and the gathering of gums, barks, balsam needles, maple sap, Spanish moss, and other forest products. Industry Group 081: Timber Tracts"
+  },
+  "Industry Group 083: Forest Nurseries And Gathering Of Forest": [
+    {
+      "Code": "0831",
+      "Name": "Forest Nurseries and Gathering of Forest Products"
+    }
+  ],
+  "Industry Group 085: Forestry Services": [
+    {
+      "Code": "0851",
+      "Name": "Forestry Services"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 08: Forestry
+Fetching content for: Major Group 09: Fishing, Hunting, And Trapping, URL: https://www.osha.gov/data/sic-manual/major-group-09
+{
+  "Major Group 09: Fishing, Hunting, And Trapping": {
+    "Description": "This major group includes establishments primarily engaged in commercial fishing (including crabbing, lobstering, clamming, oystering, and the gathering of sponges and seaweed), and the operation of fish hatcheries and fish and game preserves, in commercial hunting and trapping, and in game propagation. Industry Group 091: Commercial Fishing"
+  },
+  "Industry Group 092: Fish Hatcheries And Preserves": [
+    {
+      "Code": "0921",
+      "Name": "Fish Hatcheries and Preserves"
+    }
+  ],
+  "Industry Group 097: Hunting And Trapping, And Game Propagation": [
+    {
+      "Code": "0971",
+      "Name": "Hunting and Trapping, and Game Propagation"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 09: Fishing, Hunting, And Trapping
+Fetching content for: Major Group 10: Metal Mining, URL: https://www.osha.gov/data/sic-manual/major-group-10
+{
+  "Major Group 10: Metal Mining": {
+    "Description": "This major group includes establishments primarily engaged in mining, developing mines, or exploring for metallic minerals (ores). These ores are valued chiefly for the metals contained, to be recovered for use as such or as constituents of alloys, chemicals, pigments or other products. This major group also includes all ore dressing and beneficiating operations, whether performed at mills operated in conjunction with the mines served or at mills, such as custom mills, operated separately. These include mills which crush, grind, wash, dry, sinter, calcine, or leach ore, or perform gravity separation or flotation operations. Magnesite and brucite operations are classified in Industry 1459, and crushed dolomite operations are classified in Industry 1422. Smelters and refineries are classified in Manufacturing, Major Group 33, and establishments engaged in producing primary magnesium metal are classified in Manufacturing, Industry 3339. The operation of brine wells or sea water plants for the production of magnesium is classified in Manufacturing, Major Group 28. When performed by operators of the properties, exploration under preliminary phases of operation should be classified according to the type of ore expected to be found. Exploration performed on a contract or fee basis is classified in Industry 1081."
+  },
+  "Industry Group 101: Iron Ores": [
+    {
+      "Code": "1011",
+      "Name": "Iron Ores"
+    }
+  ],
+  "Industry Group 102: Copper Ores": [
+    {
+      "Code": "1021",
+      "Name": "Copper Ores"
+    }
+  ],
+  "Industry Group 103: Lead And Zinc Ores": [
+    {
+      "Code": "1031",
+      "Name": "Lead and Zinc Ores"
+    }
+  ],
+  "Industry Group 104: Gold And Silver Ores": [
+    {
+      "Code": "1041",
+      "Name": "Gold Ores"
+    },
+    {
+      "Code": "1044",
+      "Name": "Silver Ores"
+    }
+  ],
+  "Industry Group 106: Ferroalloy Ores, Except Vanadium": [
+    {
+      "Code": "1061",
+      "Name": "Ferroalloy Ores, Except Vanadium"
+    }
+  ],
+  "Industry Group 108: Metal Mining Services": [
+    {
+      "Code": "1081",
+      "Name": "Metal Mining Services"
+    }
+  ],
+  "Industry Group 109: Miscellaneous Metal Ores": [
+    {
+      "Code": "1094",
+      "Name": "Uranium-Radium-Vanadium Ores"
+    },
+    {
+      "Code": "1099",
+      "Name": "Miscellaneous Metal Ores, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 10: Metal Mining
+Fetching content for: Major Group 12: Coal Mining, URL: https://www.osha.gov/data/sic-manual/major-group-12
+{
+  "Major Group 12: Coal Mining": {
+    "Description": "This major group includes establishments primarily engaged in producing bituminous coal, anthracite, and lignite. Included are mining operations and preparation plants (also known as cleaning plants and washeries), whether or not such plants are operated in conjunction with mine sites. The production of coal fuel briquettes and packaged fuel is classified in Manufacturing, Industry 2999. Establishments primarily engaged in the production of gas and hydrocarbon liquids from coal at the mine site are classified in Major Group 13. Industry Group 122: Bituminous Coal And Lignite Mining"
+  },
+  "Industry Group 123: Anthracite Mining": [
+    {
+      "Code": "1231",
+      "Name": "Anthracite Mining"
+    }
+  ],
+  "Industry Group 124: Coal Mining Services": [
+    {
+      "Code": "1241",
+      "Name": "Coal Mining Services"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 12: Coal Mining
+Fetching content for: Major Group 13: Oil And Gas Extraction, URL: https://www.osha.gov/data/sic-manual/major-group-13
+{
+  "Major Group 13: Oil And Gas Extraction": {
+    "Description": "This major group includes establishments primarily engaged in: (1) producing crude petroleum and natural gas; (21 extracting oil from oil sands and oil shale; (3) producing natural gasoline and cycle condensate; and (4) producing gas and hydrocarbon liquids from coal at the mine site. Types of activities included are exploration, drilling, oil and gas well operation and maintenance, the operation of natural gasoline and cycle plants, and the gasification, liquefaction, and pyrolysis of coal at the mine site. This major group also includes such basic activities as emulsion breaking and desilting of crude petroleum in the preparation of oil and gas customarily done at the field site. Pipeline transportation of petroleum, gasoline, and other petroleum products (except crude petroleum field gathering lines) is classified in Transportation and Public Utilities, Major Group 46, and of natural gas in Major Group 49. Establishments primarily engaged in petroleum refining and in the production of lubricating oils and greases are classified in Manufacturing, Major Group 29. Industry Group 131: Crude Petroleum And Natural Gas"
+  },
+  "Industry Group 132: Natural Gas Liquids": [
+    {
+      "Code": "1321",
+      "Name": "Natural Gas Liquids"
+    }
+  ],
+  "Industry Group 138: Oil And Gas Field Services": [
+    {
+      "Code": "1381",
+      "Name": "Drilling Oil and Gas Wells"
+    },
+    {
+      "Code": "1382",
+      "Name": "Oil and Gas Field Exploration Services"
+    },
+    {
+      "Code": "1389",
+      "Name": "Oil and Gas Field Services, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 13: Oil And Gas Extraction
+Fetching content for: Major Group 14: Mining And Quarrying Of Nonmetallic Minerals, Except Fuels, URL: https://www.osha.gov/data/sic-manual/major-group-14
+{
+  "Major Group 14: Mining And Quarrying Of Nonmetallic Minerals, Except Fuels": {
+    "Description": "This major group includes establishments primarily engaged in mining or quarrying, developing mines, or exploring for nonmetallic minerals, except fuels. Also included are certain well and brine operations, and primary preparation plants, such as those engaged in crushing, grinding, washing, or other concentration. Establishments primarily engaged in manufacturing cement are classified in Industry 3241; those engaged in manufacturing lime are classified in Industry 3274; those engaged in cutting and finishing stone and stone products are classified in Industry 3281; and those engaged in manufacturing brick and other structural clay products are classified in Industry Group 325."
+  },
+  "Establishments primarily engaged in crushing, pulverizing, or otherwise treating earths, rocks, and minerals mined in Industry Group 145 or Industry Group 149; or barite mined in Industry 1479, not in conjunction with mining or quarrying operations, are classified in Manufacturing, Industry 3295; establishments primarily engaged in these activities in conjunction with mines or quarries are classified in Mining. Establishments primarily engaged in crushing, pulverizing, or otherwise treating other nonmetallic minerals are classified in Mining, whether or not they are operated in conjunction with mines.": [],
+  "Industry Group 141: Dimension Stone": [
+    {
+      "Code": "1411",
+      "Name": "Dimension Stone"
+    }
+  ],
+  "Industry Group 142: Crushed And Broken Stone, Including Riprap": [
+    {
+      "Code": "1422",
+      "Name": "Crushed and Broken Limestone"
+    },
+    {
+      "Code": "1423",
+      "Name": "Crushed and Broken Granite"
+    },
+    {
+      "Code": "1429",
+      "Name": "Crushed and Broken Stone, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 144: Sand And Gravel": [
+    {
+      "Code": "1442",
+      "Name": "Construction Sand and Gravel"
+    },
+    {
+      "Code": "1446",
+      "Name": "Industrial Sand"
+    }
+  ],
+  "Industry Group 145: Clay, Ceramic, And Refractory Minerals": [
+    {
+      "Code": "1455",
+      "Name": "Kaolin and Ball Clay"
+    },
+    {
+      "Code": "1459",
+      "Name": "Clay, Ceramic, and Refractory Minerals, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 147: Chemical And Fertilizer Mineral Mining": [
+    {
+      "Code": "1474",
+      "Name": "Potash, Soda, and Borate Minerals"
+    },
+    {
+      "Code": "1475",
+      "Name": "Phosphate Rock"
+    },
+    {
+      "Code": "1479",
+      "Name": "Chemical and Fertilizer Mineral Mining, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 148: Nonmetallic Minerals Services, Except Fuels": [
+    {
+      "Code": "1481",
+      "Name": "Nonmetallic Minerals Services, Except Fuels"
+    }
+  ],
+  "Industry Group 149: Miscellaneous Nonmetallic Minerals, Except": [
+    {
+      "Code": "1499",
+      "Name": "Miscellaneous Nonmetallic Minerals, Except Fuels"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 14: Mining And Quarrying Of Nonmetallic Minerals, Except Fuels
+Fetching content for: Major Group 15: Building Construction General Contractors And Operative Builders, URL: https://www.osha.gov/data/sic-manual/major-group-15
+{
+  "Major Group 15: Building Construction General Contractors And Operative Builders": {
+    "Description": "This major group includes general contractors and operative builders primarily engaged in the construction of residential, farm, industrial, commercial, or other buildings. General building contractors who combine a special trade with the contracting are included in this major group. Industry Group 152: General Building Contractors-residential"
+  },
+  "Industry Group 153: Operative Builders": [
+    {
+      "Code": "1531",
+      "Name": "Operative Builders"
+    }
+  ],
+  "Industry Group 154: General Building Contractors-nonresidential": [
+    {
+      "Code": "1541",
+      "Name": "General Contractors-Industrial Buildings and Warehouses"
+    },
+    {
+      "Code": "1542",
+      "Name": "General Contractors-Nonresidential Buildings, Other than Industrial Buildings and Warehouses"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 15: Building Construction General Contractors And Operative Builders
+Fetching content for: Major Group 16: Heavy Construction Other Than Building Construction Contractors, URL: https://www.osha.gov/data/sic-manual/major-group-16
+{
+  "Major Group 16: Heavy Construction Other Than Building Construction Contractors": {
+    "Description": "This major group includes general contractors primarily engaged in heavy construction other than building, such as highways and streets, bridges, sewers, railroads, irrigation projects, flood control projects and marine construction, and special trade contractors primarily engaged in activities of a type that are clearly specialized to such heavy construction and are not normally performed on buildings or building-related projects. Specialized activities that are covered here include grading for highways and airport runways; guardrail construction; installation of highway signs; trenching; underwater rock removal; and asphalt and concrete construction of roads, highways, streets and public sidewalks. Establishments primarily engaged in specialized activities that may be performed on buildings or on other heavy construction projects are classified in Major Group 17. These include contractors primarily engaged in painting (including bridge painting and traffic lane painting), electrical work (including work on bridges, power lines, and power plants), and carpentry work. Industry Group 161: Highway And Street Construction, Except"
+  },
+  "Industry Group 162: Heavy Construction, Except Highway And Street": [
+    {
+      "Code": "1622",
+      "Name": "Bridge, Tunnel, and Elevated Highway Construction"
+    },
+    {
+      "Code": "1623",
+      "Name": "Water, Sewer, Pipeline, and Communications and Power Line Construction"
+    },
+    {
+      "Code": "1629",
+      "Name": "Heavy Construction, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 16: Heavy Construction Other Than Building Construction Contractors
+Fetching content for: Major Group 17: Construction Special Trade Contractors, URL: https://www.osha.gov/data/sic-manual/major-group-17
+{
+  "Major Group 17: Construction Special Trade Contractors": {
+    "Description": "This major group includes special trade contractors who undertake activities of a type that are specialized either to building construction, including work on mobile homes, or to both building and nonbuilding projects. These activities include painting (including bridge painting and traffic lane painting), electrical work (including work on bridges, power lines, and power plants), carpentry work, plumbing, heating, air-conditioning, roofing, and sheet metal work. Special trade contractors primarily engaged in activities that are clearly of a type specialized to heavy construction, such as grading for highways and airport runways; guardrail construction; installation of highway signs; underwater rock removal; and asphalt and concrete construction of roads, highways, streets, and public sidewalks are classified in Major Group 16. Special trade contractors may work on subcontract from the general contractor, performing only part of the work covered by the general contract, or they may work directly for the owner. Special trade contractors for the most part perform their work at the site of construction, although they also may have shops where they perform work incidental to the job site."
+  },
+  "Industry Group 171: Plumbing, Heating And Air-conditioning": [
+    {
+      "Code": "1711",
+      "Name": "Plumbing, Heating and Air-Conditioning"
+    }
+  ],
+  "Industry Group 172: Painting And Paper Hanging": [
+    {
+      "Code": "1721",
+      "Name": "Painting and Paper Hanging"
+    }
+  ],
+  "Industry Group 173: Electrical Work": [
+    {
+      "Code": "1731",
+      "Name": "Electrical Work"
+    }
+  ],
+  "Industry Group 174: Masonry, Stonework, Tile Setting, And Plastering": [
+    {
+      "Code": "1741",
+      "Name": "Masonry, Stone Setting, and Other Stone Work"
+    },
+    {
+      "Code": "1742",
+      "Name": "Plastering, Drywall, Acoustical, and Insulation Work"
+    },
+    {
+      "Code": "1743",
+      "Name": "Terrazzo, Tile, Marble, and Mosaic Work"
+    }
+  ],
+  "Industry Group 175: Carpentry And Floor Work": [
+    {
+      "Code": "1751",
+      "Name": "Carpentry Work"
+    },
+    {
+      "Code": "1752",
+      "Name": "Floor Laying and Other Floor Work, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 176: Roofing, Siding, And Sheet Metal Work": [
+    {
+      "Code": "1761",
+      "Name": "Roofing, Siding, and Sheet Metal Work"
+    }
+  ],
+  "Industry Group 177: Concrete Work": [
+    {
+      "Code": "1771",
+      "Name": "Concrete Work"
+    }
+  ],
+  "Industry Group 178: Water Well Drilling": [
+    {
+      "Code": "1781",
+      "Name": "Water Well Drilling"
+    }
+  ],
+  "Industry Group 179: Miscellaneous Special Trade Contractors": [
+    {
+      "Code": "1791",
+      "Name": "Structural Steel Erection"
+    },
+    {
+      "Code": "1793",
+      "Name": "Glass and Glazing Work"
+    },
+    {
+      "Code": "1794",
+      "Name": "Excavation Work"
+    },
+    {
+      "Code": "1795",
+      "Name": "Wrecking and Demolition Work"
+    },
+    {
+      "Code": "1796",
+      "Name": "Installation or Erection of Building Equipment, Not Elsewhere"
+    },
+    {
+      "Code": "1799",
+      "Name": "Special Trade Contractors, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 17: Construction Special Trade Contractors
+Fetching content for: Major Group 20: Food And Kindred Products, URL: https://www.osha.gov/data/sic-manual/major-group-20
+{
+  "Major Group 20: Food And Kindred Products": {
+    "Description": "This major group includes establishments manufacturing or processing foods and beverages for human consumption, and certain related products, such as manufactured ice, chewing gum, vegetable and animal fats and oils, and prepared feeds for animals and fowls. Products described as dietetic are classified in the same manner as non-dietetic products (e.g., as candy, canned fruits, cookies). Chemical sweeteners are classified in Major Group 28. Industry Group 201: Meat Products"
+  },
+  "Industry Group 202: Dairy Products": [
+    {
+      "Code": "2021",
+      "Name": "Creamery Butter"
+    },
+    {
+      "Code": "2022",
+      "Name": "Natural, Processed, and Imitation Cheese"
+    },
+    {
+      "Code": "2023",
+      "Name": "Dry, Condensed, and Evaporated Dairy Products"
+    },
+    {
+      "Code": "2024",
+      "Name": "Ice Cream and Frozen Desserts"
+    },
+    {
+      "Code": "2026",
+      "Name": "Fluid Milk"
+    }
+  ],
+  "Industry Group 203: Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties": [
+    {
+      "Code": "2032",
+      "Name": "Canned Specialties"
+    },
+    {
+      "Code": "2033",
+      "Name": "Canned Fruits, Vegetables, Preserves, Jams, and Jellies"
+    },
+    {
+      "Code": "2034",
+      "Name": "Dried and Dehydrated Fruits, Vegetables, and Soup Mixes"
+    },
+    {
+      "Code": "2035",
+      "Name": "Pickled Fruits and Vegetables, Vegetable Sauces and Seasonings, and Salad Dressings"
+    },
+    {
+      "Code": "2037",
+      "Name": "Frozen Fruits, Fruit Juices, and Vegetables"
+    },
+    {
+      "Code": "2038",
+      "Name": "Frozen Specialties, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 204: Grain Mill Products": [
+    {
+      "Code": "2041",
+      "Name": "Flour and Other Grain Mill Products"
+    },
+    {
+      "Code": "2043",
+      "Name": "Cereal Breakfast Foods"
+    },
+    {
+      "Code": "2044",
+      "Name": "Rice Milling"
+    },
+    {
+      "Code": "2045",
+      "Name": "Prepared Flour Mixes and Doughs"
+    },
+    {
+      "Code": "2046",
+      "Name": "Wet Corn Milling"
+    },
+    {
+      "Code": "2047",
+      "Name": "Dog and Cat Food"
+    },
+    {
+      "Code": "2048",
+      "Name": "Prepared Feed and Feed Ingredients for Animals and Fowls, Except Dogs and Cats"
+    }
+  ],
+  "Industry Group 205: Bakery Products": [
+    {
+      "Code": "2051",
+      "Name": "Bread and Other Bakery Products, Except Cookies and Crackers"
+    },
+    {
+      "Code": "2052",
+      "Name": "Cookies and Crackers"
+    },
+    {
+      "Code": "2053",
+      "Name": "Frozen Bakery Products, Except Bread"
+    }
+  ],
+  "Industry Group 206: Sugar And Confectionery Products": [
+    {
+      "Code": "2061",
+      "Name": "Cane Sugar, Except Refining"
+    },
+    {
+      "Code": "2062",
+      "Name": "Cane Sugar Refining"
+    },
+    {
+      "Code": "2063",
+      "Name": "Beet Sugar"
+    },
+    {
+      "Code": "2064",
+      "Name": "Candy and Other Confectionery Products"
+    },
+    {
+      "Code": "2066",
+      "Name": "Chocolate and Cocoa Products"
+    },
+    {
+      "Code": "2067",
+      "Name": "Chewing Gum"
+    },
+    {
+      "Code": "2068",
+      "Name": "Salted and Roasted Nuts and Seeds"
+    }
+  ],
+  "Industry Group 207: Fats And Oils": [
+    {
+      "Code": "2074",
+      "Name": "Cottonseed Oil Mills"
+    },
+    {
+      "Code": "2075",
+      "Name": "Soybean Oil Mills"
+    },
+    {
+      "Code": "2076",
+      "Name": "Vegetable Oil Mills, Except Corn, Cottonseed, and Soybean"
+    },
+    {
+      "Code": "2077",
+      "Name": "Animal and Marine Fats and Oils"
+    },
+    {
+      "Code": "2079",
+      "Name": "Shortening, Table Oils, Margarine, and Other Edible Fats and Oils, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 208: Beverages": [
+    {
+      "Code": "2082",
+      "Name": "Malt Beverages"
+    },
+    {
+      "Code": "2083",
+      "Name": "Malt"
+    },
+    {
+      "Code": "2084",
+      "Name": "Wines, Brandy, and Brandy Spirits"
+    },
+    {
+      "Code": "2085",
+      "Name": "Distilled and Blended Liquors"
+    },
+    {
+      "Code": "2086",
+      "Name": "Bottled and Canned Soft Drinks and Carbonated Waters"
+    },
+    {
+      "Code": "2087",
+      "Name": "Flavoring Extracts and Flavoring Syrups, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 209: Miscellaneous Food Preparations And Kindred": [
+    {
+      "Code": "2091",
+      "Name": "Canned and Cured Fish and Seafoods"
+    },
+    {
+      "Code": "2092",
+      "Name": "Prepared Fresh or Frozen Fish and Seafoods"
+    },
+    {
+      "Code": "2095",
+      "Name": "Roasted Coffee"
+    },
+    {
+      "Code": "2096",
+      "Name": "Potato Chips, Corn Chips, and Similar Snacks"
+    },
+    {
+      "Code": "2097",
+      "Name": "Manufactured Ice"
+    },
+    {
+      "Code": "2098",
+      "Name": "Macaroni, Spaghetti, Vermicelli, and Noodles"
+    },
+    {
+      "Code": "2099",
+      "Name": "Food Preparations, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 20: Food And Kindred Products
+Fetching content for: Major Group 21: Tobacco Products, URL: https://www.osha.gov/data/sic-manual/major-group-21
+{
+  "Major Group 21: Tobacco Products": {
+    "Description": "This major group includes establishments engaged in manufacturing cigarettes, cigars, smoking and chewing tobacco, snuff, and reconstituted tobacco and in stemming and redrying tobacco. Also included in this major group is the manufacture of non-tobacco cigarettes. The manufacture of insecticides from tobacco by-products is included in Major Group 28. Industry Group 211: Cigarettes"
+  },
+  "Industry Group 212: Cigars": [
+    {
+      "Code": "2121",
+      "Name": "Cigars"
+    }
+  ],
+  "Industry Group 213: Chewing And Smoking Tobacco And Snuff": [
+    {
+      "Code": "2131",
+      "Name": "Chewing and Smoking Tobacco and Snuff"
+    }
+  ],
+  "Industry Group 214: Tobacco Stemming And Redrying": [
+    {
+      "Code": "2141",
+      "Name": "Tobacco Stemming and Redrying"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 21: Tobacco Products
+Fetching content for: Major Group 22: Textile Mill Products, URL: https://www.osha.gov/data/sic-manual/major-group-22
+{
+  "Major Group 22: Textile Mill Products": {
+    "Description": "This major group includes establishments engaged in performing any of the following operations: (1) preparation of fiber and subsequent manufacturing of yarn, thread, braids, twine, and cordage; (2) manufacturing broadwoven fabrics, narrow woven fabrics, knit fabrics, and carpets and rugs from yarn; (3) dyeing and finishing fiber, yarn, fabrics, and knit apparel; (4) coating, waterproofing, or otherwise treating fabrics; (5) the integrated manufacture of knit apparel and other finished articles from yarn; and (6) the manufacture of felt goods, lace goods, non-woven fabrics, and miscellaneous textiles. This classification makes no distinction between the two types of organizations which operate in the textile industry: (1) the integrated mill which purchases materials, produces textiles and related articles within the establishment, and sells the finished products; and (2) the contract or commission mill which processes materials owned by others. Converters or other nonmanufacturing establishments which assign materials to contract mills for processing, other than knitting, are classified in nonmanufacturing industries; establishments which assign yarns to outside contractors or commission knitters for the production of knit products are classified in Industry Group 225."
+  },
+  "Industry Group 221: Broadwoven Fabric Mills, Cotton": [
+    {
+      "Code": "2211",
+      "Name": "Broadwoven Fabric Mills, Cotton"
+    }
+  ],
+  "Industry Group 222: Broadwoven Fabric Mills, Manmade Fiber And Silk": [
+    {
+      "Code": "2221",
+      "Name": "Broadwoven Fabric Mills, Manmade Fiber and Silk"
+    }
+  ],
+  "Industry Group 223: Broadwoven Fabric Mills, Wool (including Dyeing and Finishing)": [
+    {
+      "Code": "2231",
+      "Name": "Broadwoven Fabric Mills, Wool (Including Dyeing and Finishing)"
+    }
+  ],
+  "Industry Group 224: Narrow Fabric And Other Smallwares Mills, Cotton, Wool, Silk, and Manmade Fiber": [
+    {
+      "Code": "2241",
+      "Name": "Narrow Fabric and Other Smallware Mills: Cotton, Wool, Silk, and Manmade Fiber"
+    }
+  ],
+  "Industry Group 225: Knitting Mills": [
+    {
+      "Code": "2251",
+      "Name": "Women's Full-Length and Knee-Length Hosiery, Except Socks"
+    },
+    {
+      "Code": "2252",
+      "Name": "Hosiery, Not Elsewhere Classified"
+    },
+    {
+      "Code": "2253",
+      "Name": "Knit Outerwear Mills"
+    },
+    {
+      "Code": "2254",
+      "Name": "Knit Underwear and Nightwear Mills"
+    },
+    {
+      "Code": "2257",
+      "Name": "Weft Knit Fabric Mills"
+    },
+    {
+      "Code": "2258",
+      "Name": "Lace and Warp Knit Fabric Mills"
+    },
+    {
+      "Code": "2259",
+      "Name": "Knitting Mills, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 226: Dyeing And Finishing Textiles, Except Wool Fabrics": [
+    {
+      "Code": "2261",
+      "Name": "Finishers of Broadwoven Fabrics of Cotton"
+    },
+    {
+      "Code": "2262",
+      "Name": "Finishers of Broadwoven Fabrics of Manmade Fiber and Silk"
+    },
+    {
+      "Code": "2269",
+      "Name": "Finishers of Textiles, Not elsewhere Classified"
+    }
+  ],
+  "Industry Group 227: Carpets And Rugs": [
+    {
+      "Code": "2273",
+      "Name": "Carpets and Rugs"
+    }
+  ],
+  "Industry Group 228: Yarn And Thread Mills": [
+    {
+      "Code": "2281",
+      "Name": "Yarn Spinning Mills"
+    },
+    {
+      "Code": "2282",
+      "Name": "Yarn Texturizing, Throwing, Twisting, and Winding Mills"
+    },
+    {
+      "Code": "2284",
+      "Name": "Thread Mills"
+    }
+  ],
+  "Industry Group 229: Miscellaneous Textile Goods": [
+    {
+      "Code": "2295",
+      "Name": "Coated Fabrics, Not Rubberized"
+    },
+    {
+      "Code": "2296",
+      "Name": "Tire Cord and Fabrics"
+    },
+    {
+      "Code": "2297",
+      "Name": "Non-woven Fabrics"
+    },
+    {
+      "Code": "2298",
+      "Name": "Cordage and Twine"
+    },
+    {
+      "Code": "2299",
+      "Name": "Textile goods, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 22: Textile Mill Products
+Fetching content for: Major Group 23: Apparel And Other Finished Products Made From Fabrics And Similar Materials, URL: https://www.osha.gov/data/sic-manual/major-group-23
+{
+  "Major Group 23: Apparel And Other Finished Products Made From Fabrics And Similar Materials": {
+    "Description": "This major group, known as the cutting-up and needle trades, includes establishments producing clothing and fabricating products by cutting and sewing purchased woven or knit textile fabrics and related materials, such as leather, rubberized fabrics, plastics, and furs. Also included are establishments that manufacture clothing by cutting and joining (for example, by adhesives) materials such as paper and non-woven textiles. Included in the apparel industries are three types of establishments: (1) the regular or inside factories; (2) contract factories; and (3) apparel jobbers. The regular factories perform all of the usual manufacturing functions within their own plant; the contract factories manufacture apparel from materials owned by others; and apparel jobbers perform the entrepreneurial functions of a manufacturing company, such as buying raw materials, designing and preparing samples, arranging for the manufacture of clothing from their materials, and selling of the finished apparel. Knitting mills are classified in Industry 2253 if primarily knitting outerwear, and in Industry 2254 if primarily knitting underwear and nightwear. Custom tailors and dressmakers not operating on a factory basis are classified in Retail Trade, Industry 5699; and establishments which purchase and resell finished garments but do not perform the functions of the, apparel jobbers are classified in Wholesale Trade, Industry Group 513."
+  },
+  "Industry Group 231: Men's And Boys' Suits, Coats, And Overcoats": [
+    {
+      "Code": "2311",
+      "Name": "Men's and Boys' Suits, Coats, and Overcoats"
+    }
+  ],
+  "Industry Group 232: Men's And Boys' Furnishings, Work Clothing, And Allied Garments": [
+    {
+      "Code": "2321",
+      "Name": "Men's and Boys' Shirts, Except Work Shirts"
+    },
+    {
+      "Code": "2322",
+      "Name": "Men's and Boys' Underwear and Nightwear"
+    },
+    {
+      "Code": "2323",
+      "Name": "Men's and Boys' Neckwear"
+    },
+    {
+      "Code": "2325",
+      "Name": "Men's and Boys' Separate Trousers and Slacks"
+    },
+    {
+      "Code": "2326",
+      "Name": "Men's and Boys' Work Clothing"
+    },
+    {
+      "Code": "2329",
+      "Name": "Men's and Boys' Clothing, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 233: Women's, Misses', And Juniors' Outerwear": [
+    {
+      "Code": "2331",
+      "Name": "Women's, Misses', and Juniors' Blouses and Shirts"
+    },
+    {
+      "Code": "2335",
+      "Name": "Women's, Misses', and Juniors' Dresses"
+    },
+    {
+      "Code": "2337",
+      "Name": "Women's, Misses', and Juniors' Suits, Skirts, and Coats"
+    },
+    {
+      "Code": "2339",
+      "Name": "Women's, Misses', and Juniors' Outerwear, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 234: Women's, Misses', Children's, And Infants'": [
+    {
+      "Code": "2341",
+      "Name": "Women's, Misses', Children's, and Infants' Underwear and Nightwear"
+    },
+    {
+      "Code": "2342",
+      "Name": "Brassieres, Girdles, and Allied Garments"
+    }
+  ],
+  "Industry Group 235: Hats, Caps, And Millinery": [
+    {
+      "Code": "2353",
+      "Name": "Hats, Caps, and Millinery"
+    }
+  ],
+  "Industry Group 236: Girls', Children's, And Infants' Outerwear": [
+    {
+      "Code": "2361",
+      "Name": "Girls', Children's, and Infants' Dresses, Blouses, and Shirts"
+    },
+    {
+      "Code": "2369",
+      "Name": "Girls', Children's, and Infants' Outerwear, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 237: Fur Goods": [
+    {
+      "Code": "2371",
+      "Name": "Fur Goods"
+    }
+  ],
+  "Industry Group 238: Miscellaneous Apparel And Accessories": [
+    {
+      "Code": "2381",
+      "Name": "Dress and Work Gloves, Except Knit and All-Leather"
+    },
+    {
+      "Code": "2384",
+      "Name": "Robes and Dressing Gowns"
+    },
+    {
+      "Code": "2385",
+      "Name": "Waterproof Outerwear"
+    },
+    {
+      "Code": "2386",
+      "Name": "Leather and Sheep-Lined Clothing"
+    },
+    {
+      "Code": "2387",
+      "Name": "Apparel belts"
+    },
+    {
+      "Code": "2389",
+      "Name": "Apparel and Accessories, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 239: Miscellaneous Fabricated Textile Products": [
+    {
+      "Code": "2391",
+      "Name": "Curtains and Draperies"
+    },
+    {
+      "Code": "2392",
+      "Name": "House furnishing, Except Curtains and Draperies"
+    },
+    {
+      "Code": "2393",
+      "Name": "Textile Bags"
+    },
+    {
+      "Code": "2394",
+      "Name": "Canvas and Related Products"
+    },
+    {
+      "Code": "2395",
+      "Name": "Pleating, Decorative and Novelty Stitching, and Tucking for the Trade"
+    },
+    {
+      "Code": "2396",
+      "Name": "Automotive Trimmings, Apparel Findings, and Related Products"
+    },
+    {
+      "Code": "2397",
+      "Name": "Schiffli Machine Embroideries"
+    },
+    {
+      "Code": "2399",
+      "Name": "Fabricated Textile Products, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 23: Apparel And Other Finished Products Made From Fabrics And Similar Materials
+Fetching content for: Major Group 24: Lumber And Wood Products, Except Furniture, URL: https://www.osha.gov/data/sic-manual/major-group-24
+{
+  "Major Group 24: Lumber And Wood Products, Except Furniture": {
+    "Description": "This major group includes establishments engaged in cutting timber and pulpwood; merchant sawmills, lath mills, shingle mills, cooperage stock mills, planing mills, and plywood mills and veneer mills engaged in producing lumber and wood basic materials; and establishments engaged in manufacturing finished articles made entirely or mainly of wood or related materials. Certain types of establishments producing wood products are classified elsewhere. For example, furniture and office and store fixtures are classified in Major Group 25; musical instruments, toys and playground equipment, and caskets are classified in Major Group 39. Woodworking in connection with construction, in the nature of reconditioning and repair, or performed to individual order, is classified in nonmanufacturing industries. Establishments engaged in integrated operations of logging combined with sawmills, pulp mills, or other converting activity, with the logging not separately reported, are classified according to the primary product shipped. Industry Group 241: Logging"
+  },
+  "Industry Group 242: Sawmills And Planing Mills": [
+    {
+      "Code": "2421",
+      "Name": "Sawmills and Planing Mills, General"
+    },
+    {
+      "Code": "2426",
+      "Name": "Hardwood Dimension and Flooring Mills"
+    },
+    {
+      "Code": "2429",
+      "Name": "Special Product Sawmills, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 243: Millwork, Veneer, Plywood, And Structural Wood": [
+    {
+      "Code": "2431",
+      "Name": "Millwork"
+    },
+    {
+      "Code": "2434",
+      "Name": "Wood Kitchen Cabinets"
+    },
+    {
+      "Code": "2435",
+      "Name": "Hardwood Veneer and Plywood"
+    },
+    {
+      "Code": "2436",
+      "Name": "Softwood Veneer and Plywood"
+    },
+    {
+      "Code": "2439",
+      "Name": "Structural Wood Members, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 244: Wood Containers": [
+    {
+      "Code": "2441",
+      "Name": "Nailed and Lock Corner Wood Boxes and Shook"
+    },
+    {
+      "Code": "2448",
+      "Name": "Wood Pallets and Skids"
+    },
+    {
+      "Code": "2449",
+      "Name": "Wood Containers, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 245: Wood Buildings And Mobile Homes": [
+    {
+      "Code": "2451",
+      "Name": "Mobile Homes"
+    },
+    {
+      "Code": "2452",
+      "Name": "Prefabricated Wood Buildings and Components"
+    }
+  ],
+  "Industry Group 249: Miscellaneous Wood Products": [
+    {
+      "Code": "2491",
+      "Name": "Wood Preserving"
+    },
+    {
+      "Code": "2493",
+      "Name": "Reconstituted Wood Products"
+    },
+    {
+      "Code": "2499",
+      "Name": "Wood Products, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 24: Lumber And Wood Products, Except Furniture
+Fetching content for: Major Group 25: Furniture And Fixtures, URL: https://www.osha.gov/data/sic-manual/major-group-25
+{
+  "Major Group 25: Furniture And Fixtures": {
+    "Description": "This major group includes establishments engaged in manufacturing household, office, public building, and restaurant furniture; and office and store fixtures. Establishments primarily engaged in the production of millwork are classified in Industry 2431; those manufacturing wood kitchen cabinets are classified in Industry 2434; those manufacturing cut stone and concrete furniture are classified in Major Group 32; those manufacturing laboratory and hospital furniture, except hospital beds, are classified in Major Group 38; those manufacturing beauty and barber shop furniture are classified in Major Group 39; and those engaged in woodworking to individual order or in the nature of reconditioning and repair are classified in nonmanufacturing industries. Industry Group 251: Household Furniture"
+  },
+  "Industry Group 252: Office Furniture": [
+    {
+      "Code": "2521",
+      "Name": "Wood Office Furniture"
+    },
+    {
+      "Code": "2522",
+      "Name": "Office Furniture, Except Wood"
+    }
+  ],
+  "Industry Group 253: Public Building And Related Furniture": [
+    {
+      "Code": "2531",
+      "Name": "Public Building and Related Furniture"
+    }
+  ],
+  "Industry Group 254: Partitions, Shelving, Lockers, And Office And": [
+    {
+      "Code": "2541",
+      "Name": "Wood Office and Store Fixtures, Partitions, Shelving, and Lockers"
+    },
+    {
+      "Code": "2542",
+      "Name": "Office and Store Fixtures, Partitions, Shelving, and Lockers, Except Wood"
+    }
+  ],
+  "Industry Group 259: Miscellaneous Furniture And Fixtures": [
+    {
+      "Code": "2591",
+      "Name": "Drapery Hardware and Window Blinds and Shades"
+    },
+    {
+      "Code": "2599",
+      "Name": "Furniture and Fixtures, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 25: Furniture And Fixtures
+Fetching content for: Major Group 26: Paper And Allied Products, URL: https://www.osha.gov/data/sic-manual/major-group-26
+{
+  "Major Group 26: Paper And Allied Products": {
+    "Description": "This major group includes establishments primarily engaged in the manufacture of pulps from wood and other cellulose fibers, and from rags; the manufacture of paper and paperboard; and the manufacture of paper and paperboard into converted products, such as paper coated off the paper machine, paper bags, paper boxes, and envelopes. Also included are establishments primarily engaged in manufacturing bags of plastics film and sheet. Certain types of converted paper products are classified elsewhere, such as abrasive paper which is in Industry 3291; carbon paper in Industry 3955; and photosensitized and blueprint paper in Industry 3861. Industry Group 261: Pulp Mills"
+  },
+  "Industry Group 262: Paper Mills": [
+    {
+      "Code": "2621",
+      "Name": "Paper Mills"
+    }
+  ],
+  "Industry Group 263: Paperboard Mills": [
+    {
+      "Code": "2631",
+      "Name": "Paperboard Mills"
+    }
+  ],
+  "Industry Group 265: Paperboard Containers And Boxes": [
+    {
+      "Code": "2652",
+      "Name": "Setup Paperboard Boxes"
+    },
+    {
+      "Code": "2653",
+      "Name": "Corrugated and Solid Fiber Boxes"
+    },
+    {
+      "Code": "2655",
+      "Name": "Fiber Cans, Tubes, Drums, and Similar Products"
+    },
+    {
+      "Code": "2656",
+      "Name": "Sanitary Food Containers, Except Folding"
+    },
+    {
+      "Code": "2657",
+      "Name": "Folding Paperboard Boxes, Including Sanitary"
+    }
+  ],
+  "Industry Group 267: Converted Paper And Paperboard Products, Except": [
+    {
+      "Code": "2671",
+      "Name": "Packaging Paper and Plastics Film, Coated and Laminated"
+    },
+    {
+      "Code": "2672",
+      "Name": "Coated and Laminated Paper, Not Elsewhere Classified"
+    },
+    {
+      "Code": "2673",
+      "Name": "Plastics, Foil, and Coated Paper Bags"
+    },
+    {
+      "Code": "2674",
+      "Name": "Uncoated Paper and Multiwall Bags"
+    },
+    {
+      "Code": "2675",
+      "Name": "Die-Cut Paper and Paperboard and Cardboard"
+    },
+    {
+      "Code": "2676",
+      "Name": "Sanitary Paper Products"
+    },
+    {
+      "Code": "2677",
+      "Name": "Envelopes"
+    },
+    {
+      "Code": "2678",
+      "Name": "Stationery, Tablets, and Related Products"
+    },
+    {
+      "Code": "2679",
+      "Name": "Converted Paper and Paperboard Products, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 26: Paper And Allied Products
+Fetching content for: Major Group 27: Printing, Publishing, And Allied Industries, URL: https://www.osha.gov/data/sic-manual/major-group-27
+{
+  "Major Group 27: Printing, Publishing, And Allied Industries": {
+    "Description": "This major group includes establishments engaged in printing by one or more common processes, such as letterpress; lithography (including offset), gravure, or screen; and those establishments which perform services for the printing trade, such as bookbinding and platemaking. This major group also includes establishments engaged in publishing newspapers, books, and periodicals, regardless of whether or not they do their own printing. News syndicates are classified in Services, Industry 7383. Establishments primarily engaged in textile printing and finishing fabrics are classified in Major Group 22, and those engaged in printing and stamping on fabric articles are classified in Industry 2396. Establishments manufacturing products that contain incidental printing, such as advertising or instructions, are classified according to the nature of the products for example, as cartons, bags, plastics film, or paper. Industry Group 271: Newspapers: Publishing, Or Publishing And Printing"
+  },
+  "Industry Group 272: Periodicals: Publishing, Or Publishing And Printing": [
+    {
+      "Code": "2721",
+      "Name": "Periodicals: Publishing, or Publishing and Printing"
+    }
+  ],
+  "Industry Group 273: Books": [
+    {
+      "Code": "2731",
+      "Name": "Books: Publishing, or Publishing and Printing"
+    },
+    {
+      "Code": "2732",
+      "Name": "Book Printing"
+    }
+  ],
+  "Industry Group 274: Miscellaneous Publishing": [
+    {
+      "Code": "2741",
+      "Name": "Miscellaneous Publishing"
+    }
+  ],
+  "Industry Group 275: Commercial Printing": [
+    {
+      "Code": "2752",
+      "Name": "Commercial Printing, Lithographic"
+    },
+    {
+      "Code": "2754",
+      "Name": "Commercial Printing, Gravure"
+    },
+    {
+      "Code": "2759",
+      "Name": "Commercial Printing, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 276: Manifold Business Forms": [
+    {
+      "Code": "2761",
+      "Name": "Manifold Business Forms"
+    }
+  ],
+  "Industry Group 277: Greeting Cards": [
+    {
+      "Code": "2771",
+      "Name": "Greeting Cards"
+    }
+  ],
+  "Industry Group 278: Blankbooks, Looseleaf Binders, And Bookbinding": [
+    {
+      "Code": "2782",
+      "Name": "Blankbooks, Looseleaf Binders and Devices"
+    },
+    {
+      "Code": "2789",
+      "Name": "Bookbinding and Related Work"
+    }
+  ],
+  "Industry Group 279: Service Industries For The Printing Trade": [
+    {
+      "Code": "2791",
+      "Name": "Typesetting"
+    },
+    {
+      "Code": "2796",
+      "Name": "Platemaking and Related Services"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 27: Printing, Publishing, And Allied Industries
+Fetching content for: Major Group 28: Chemicals And Allied Products, URL: https://www.osha.gov/data/sic-manual/major-group-28
+{
+  "Major Group 28: Chemicals And Allied Products": {
+    "Description": "This major group includes establishments producing basic chemicals, and establishments manufacturing products by predominantly chemical processes. Establishments classified in this major group manufacture three general classes of products: (1) basic chemicals, such as acids, alkalies, salts, and organic chemicals; (2) chemical products to be used in further manufacture, such as synthetic fibers, plastics materials, dry colors, and pigments; and (3) finished chemical products to be used for ultimate consumption, such as drugs, cosmetics, and soaps; or to be used as materials or supplies in other industries, such as paints, fertilizers, and explosives. The mining of natural alkalies and other natural potassium, sodium, and boron compounds, of natural rock salt, and of other natural chemicals and fertilizers are classified in Mining, Industry Group 147. Establishments primarily engaged in manufacturing nonferrous metals and high-percentage ferroalloys are classified in Major Group 33; those manufacturing silicon carbide are classified in Major Group 32; those manufacturing baking powder, other leavening compounds, and starches are classified in Major Group 20; and those manufacturing artists' colors are classified in Major Group 39. Establishments primarily engaged in packaging, repackaging, and bottling of purchased chemical products, but not engaged in manufacturing chemicals and allied products, are classified in Wholesale or Retail Trade industries. Industry Group 281: Industrial Inorganic Chemicals"
+  },
+  "Industry Group 282: Plastics Materials And Synthetic Resins, Synthetic": [
+    {
+      "Code": "2821",
+      "Name": "Plastics Materials, Synthetic Resins, and Nonvulcanizable Elastomers"
+    },
+    {
+      "Code": "2822",
+      "Name": "Synthetic Rubber (Vulcanizable Elastomers)"
+    },
+    {
+      "Code": "2823",
+      "Name": "Cellulosic Manmade Fibers"
+    },
+    {
+      "Code": "2824",
+      "Name": "Manmade Organic Fibers, Except Cellulosic"
+    }
+  ],
+  "Industry Group 283: Drugs": [
+    {
+      "Code": "2833",
+      "Name": "Medicinal Chemicals and Botanical Products"
+    },
+    {
+      "Code": "2834",
+      "Name": "Pharmaceutical Preparations"
+    },
+    {
+      "Code": "2835",
+      "Name": "In Vitro and In Vivo Diagnostic Substances"
+    },
+    {
+      "Code": "2836",
+      "Name": "Biological Products, Except Diagnostic Substances"
+    }
+  ],
+  "Industry Group 284: Soap, Detergents, And Cleaning Preparations; Perfumes, Cosmetics, and Other Toilet Preparations": [
+    {
+      "Code": "2841",
+      "Name": "Soap and Other Detergents, Except Specialty Cleaners"
+    },
+    {
+      "Code": "2842",
+      "Name": "Specialty Cleaning, Polishing, and Sanitation Preparations"
+    },
+    {
+      "Code": "2843",
+      "Name": "Surface Active Agents, Finishing Agents, Sulfonated Oils, and Assistants"
+    },
+    {
+      "Code": "2844",
+      "Name": "Perfumes, Cosmetics, and Other Toilet Preparations"
+    }
+  ],
+  "Industry Group 285: Paints, Varnishes, Lacquers, Enamels, And Allied": [
+    {
+      "Code": "2851",
+      "Name": "Paints, Varnishes, Lacquers, Enamels, and Allied Products"
+    }
+  ],
+  "Industry Group 286: Industrial Organic Chemicals": [
+    {
+      "Code": "2861",
+      "Name": "Gum and Wood Chemicals"
+    },
+    {
+      "Code": "2865",
+      "Name": "Cyclic Organic Crudes and Intermediates, and Organic Dyes and Pigments"
+    },
+    {
+      "Code": "2869",
+      "Name": "Industrial Organic Chemicals, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 287: Agricultural Chemicals": [
+    {
+      "Code": "2873",
+      "Name": "Nitrogenous Fertilizers"
+    },
+    {
+      "Code": "2874",
+      "Name": "Phosphatic Fertilizers"
+    },
+    {
+      "Code": "2875",
+      "Name": "Fertilizers, Mixing Only"
+    },
+    {
+      "Code": "2879",
+      "Name": "Pesticides and Agricultural Chemicals, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 289: Miscellaneous Chemical Products": [
+    {
+      "Code": "2891",
+      "Name": "Adhesives and Sealants"
+    },
+    {
+      "Code": "2892",
+      "Name": "Explosives"
+    },
+    {
+      "Code": "2893",
+      "Name": "Printing Ink"
+    },
+    {
+      "Code": "2895",
+      "Name": "Carbon Black"
+    },
+    {
+      "Code": "2899",
+      "Name": "Chemicals and Chemical Preparations, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 28: Chemicals And Allied Products
+Fetching content for: Major Group 29: Petroleum Refining And Related Industries, URL: https://www.osha.gov/data/sic-manual/major-group-29
+{
+  "Major Group 29: Petroleum Refining And Related Industries": {
+    "Description": "This major group includes establishments primarily engaged in petroleum refining, manufacturing paving and roofing materials, and compounding lubricating oils and greases from purchased materials. Establishments manufacturing and distributing gas to consumers are classified in public utilities industries, and those primarily engaged in producing coke and by-products are classified in Major Group 33. Industry Group 291: Petroleum Refining"
+  },
+  "Industry Group 295: Asphalt Paving And Roofing Materials": [
+    {
+      "Code": "2951",
+      "Name": "Asphalt Paving Mixtures and Blocks"
+    },
+    {
+      "Code": "2952",
+      "Name": "Asphalt Felts and Coatings"
+    }
+  ],
+  "Industry Group 299: Miscellaneous Products Of Petroleum And Coal": [
+    {
+      "Code": "2992",
+      "Name": "Lubricating Oils and Greases"
+    },
+    {
+      "Code": "2999",
+      "Name": "Products of Petroleum and Coal, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 29: Petroleum Refining And Related Industries
+Fetching content for: Major Group 30: Rubber And Miscellaneous Plastics Products, URL: https://www.osha.gov/data/sic-manual/major-group-30
+{
+  "Major Group 30: Rubber And Miscellaneous Plastics Products": {
+    "Description": "This major group includes establishments manufacturing products, not elsewhere classified, from plastics resins and from natural, synthetic, or reclaimed rubber, gutta percha, balata, or gutta siak. Numerous products made from these materials are included in other major groups, such as boats in Major Group 37, and toys, buckles, and buttons. in Major Group 39. This group includes establishments primarily manufacturing tires, but establishments primarily recapping and retreading automobile tires are classified in services, Industry 7534. Establishments primarily engaged in manufacturing synthetic rubber and synthetic plastics resins are classified in Industry Group 282. Industry Group 301: Tires And Inner Tubes"
+  },
+  "Industry Group 302: Rubber And Plastics Footwear": [
+    {
+      "Code": "3021",
+      "Name": "Rubber and Plastics Footwear"
+    }
+  ],
+  "Industry Group 305: Gaskets, Packing, And Sealing Devices And Rubber": [
+    {
+      "Code": "3052",
+      "Name": "Rubber and Plastics Hose and Belting"
+    },
+    {
+      "Code": "3053",
+      "Name": "Gaskets, Packing, and Sealing Devices"
+    }
+  ],
+  "Industry Group 306: Fabricated Rubber Products, Not Elsewhere": [
+    {
+      "Code": "3061",
+      "Name": "Molded, Extruded, and Lathe-Cut Mechanical Rubber Goods"
+    },
+    {
+      "Code": "3069",
+      "Name": "Fabricated Rubber Products, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 308: Miscellaneous Plastics Products": [
+    {
+      "Code": "3081",
+      "Name": "Unsupported Plastics Film and Sheet"
+    },
+    {
+      "Code": "3082",
+      "Name": "Unsupported Plastics Profile Shapes"
+    },
+    {
+      "Code": "3083",
+      "Name": "Laminated Plastics Plate, Sheet, and Profile Shapes"
+    },
+    {
+      "Code": "3084",
+      "Name": "Plastics Pipe"
+    },
+    {
+      "Code": "3085",
+      "Name": "Plastics Bottles"
+    },
+    {
+      "Code": "3086",
+      "Name": "Plastics Foam Products"
+    },
+    {
+      "Code": "3087",
+      "Name": "Custom Compounding of Purchased Plastics Resins"
+    },
+    {
+      "Code": "3088",
+      "Name": "Plastics Plumbing Fixtures"
+    },
+    {
+      "Code": "3089",
+      "Name": "Plastics Products, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 30: Rubber And Miscellaneous Plastics Products
+Fetching content for: Major Group 31: Leather And Leather Products, URL: https://www.osha.gov/data/sic-manual/major-group-31
+{
+  "Major Group 31: Leather And Leather Products": {
+    "Description": "This major group includes establishments engaged in tanning, currying, and finishing hides and skins, leather converters, and establishments manufacturing finished leather and artificial leather products and some similar products made of other materials. Industry Group 311: Leather Tanning And Finishing"
+  },
+  "Industry Group 313: Boot And Shoe Cut Stock And Findings": [
+    {
+      "Code": "3131",
+      "Name": "Boot and Shoe Cut Stock and Findings"
+    }
+  ],
+  "Industry Group 314: Footwear, Except Rubber": [
+    {
+      "Code": "3142",
+      "Name": "House Slippers"
+    },
+    {
+      "Code": "3143",
+      "Name": "Men's Footwear, Except Athletic"
+    },
+    {
+      "Code": "3144",
+      "Name": "Women's Footwear, Except Athletic"
+    },
+    {
+      "Code": "3149",
+      "Name": "Footwear, Except Rubber, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 315: Leather Gloves And Mittens": [
+    {
+      "Code": "3151",
+      "Name": "Leather Gloves and Mittens"
+    }
+  ],
+  "Industry Group 316: Luggage": [
+    {
+      "Code": "3161",
+      "Name": "Luggage"
+    }
+  ],
+  "Industry Group 317: Handbags And Other Personal Leather Goods": [
+    {
+      "Code": "3171",
+      "Name": "Women's Handbags and Purses"
+    },
+    {
+      "Code": "3172",
+      "Name": "Personal Leather Goods, Except Women's Handbags and Purses"
+    }
+  ],
+  "Industry Group 319: Leather Goods, Not Elsewhere Classified": [
+    {
+      "Code": "3199",
+      "Name": "Leather Goods, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 31: Leather And Leather Products
+Fetching content for: Major Group 32: Stone, Clay, Glass, And Concrete Products, URL: https://www.osha.gov/data/sic-manual/major-group-32
+{
+  "Major Group 32: Stone, Clay, Glass, And Concrete Products": {
+    "Description": "This major group includes establishments engaged in manufacturing flat glass and other glass products, cement, structural clay products, pottery, concrete and gypsum products, cut stone, abrasive and asbestos products, and other products from materials taken principally from the earth in the form of stone, clay, and sand. When separate reports are available for mines and quarries operated by manufacturing establishments classified in this major group, the mining and quarrying activities are classified in Division B, Mining. When separate reports are not available, the mining and quarrying activities, other than those of Industry 3295, are classified herein with the manufacturing operations. If separate reports are not available for crushing, grinding, and other preparation activities of Industry 3295, these establishments are classified in Division B, Mining."
+  },
+  "Industry Group 321: Flat Glass": [
+    {
+      "Code": "3211",
+      "Name": "Flat Glass"
+    }
+  ],
+  "Industry Group 322: Glass And Glassware, Pressed Or Blown": [
+    {
+      "Code": "3221",
+      "Name": "Glass Containers"
+    },
+    {
+      "Code": "3229",
+      "Name": "Pressed and Blown Glass and Glassware, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 323: Glass Products, Made Of Purchased Glass": [
+    {
+      "Code": "3231",
+      "Name": "Glass Products, Made of Purchased Glass"
+    }
+  ],
+  "Industry Group 324: Cement, Hydraulic": [
+    {
+      "Code": "3241",
+      "Name": "Cement, Hydraulic"
+    }
+  ],
+  "Industry Group 325: Structural Clay Products": [
+    {
+      "Code": "3251",
+      "Name": "Brick and Structural Clay Tile"
+    },
+    {
+      "Code": "3253",
+      "Name": "Ceramic Wall and Floor Tile"
+    },
+    {
+      "Code": "3255",
+      "Name": "Clay Refractories"
+    },
+    {
+      "Code": "3259",
+      "Name": "Structural Clay Products, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 326: Pottery And Related Products": [
+    {
+      "Code": "3261",
+      "Name": "Vitreous China Plumbing Fixtures and China and Earthenware Fittings and Bathroom Accessories"
+    },
+    {
+      "Code": "3262",
+      "Name": "Vitreous China Table and Kitchen Articles"
+    },
+    {
+      "Code": "3263",
+      "Name": "Fine Earthenware (Whiteware) Table and Kitchen Articles"
+    },
+    {
+      "Code": "3264",
+      "Name": "Porcelain Electrical Supplies"
+    },
+    {
+      "Code": "3269",
+      "Name": "Pottery Products, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 327: Concrete, Gypsum, And Plaster Products": [
+    {
+      "Code": "3271",
+      "Name": "Concrete Block and Brick"
+    },
+    {
+      "Code": "3272",
+      "Name": "Concrete Products, Except Block and Brick"
+    },
+    {
+      "Code": "3273",
+      "Name": "Ready-Mixed Concrete"
+    },
+    {
+      "Code": "3274",
+      "Name": "Lime"
+    },
+    {
+      "Code": "3275",
+      "Name": "Gypsum Products"
+    }
+  ],
+  "Industry Group 328: Cut Stone And Stone Products": [
+    {
+      "Code": "3281",
+      "Name": "Cut Stone and Stone Products"
+    }
+  ],
+  "Industry Group 329: Abrasive, Asbestos, And Miscellaneous": [
+    {
+      "Code": "3291",
+      "Name": "Abrasive Products"
+    },
+    {
+      "Code": "3292",
+      "Name": "Asbestos Products"
+    },
+    {
+      "Code": "3295",
+      "Name": "Minerals and Earths, Ground or Otherwise Treated"
+    },
+    {
+      "Code": "3296",
+      "Name": "Mineral Wool"
+    },
+    {
+      "Code": "3297",
+      "Name": "Nonclay Refractories"
+    },
+    {
+      "Code": "3299",
+      "Name": "Nonmetallic Mineral Products, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 32: Stone, Clay, Glass, And Concrete Products
+Fetching content for: Major Group 33: Primary Metal Industries, URL: https://www.osha.gov/data/sic-manual/major-group-33
+{
+  "Major Group 33: Primary Metal Industries": {
+    "Description": "This major group includes establishments engaged in smelting and refining ferrous and nonferrous metals from ore, pig, or scrap; in rolling, drawing, and alloying metals; in manufacturing castings and other basic metal products; and in manufacturing nails, spikes, and insulated wire and cable. This major group includes the production of coke. Establishments primarily engaged in manufacturing metal forgings or stampings are classified in Industry Group 346. Industry Group 331: Steel Works, Blast Furnaces, And Rolling And Finishing Mills"
+  },
+  "Industry Group 332: Iron And Steel Foundries": [
+    {
+      "Code": "3321",
+      "Name": "Gray and Ductile Iron Foundries"
+    },
+    {
+      "Code": "3322",
+      "Name": "Malleable Iron Foundries"
+    },
+    {
+      "Code": "3324",
+      "Name": "Steel Investment Foundries"
+    },
+    {
+      "Code": "3325",
+      "Name": "Steel Foundries, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 333: Primary Smelting And Refining Of Nonferrous": [
+    {
+      "Code": "3331",
+      "Name": "Primary Smelting and Refining of Copper"
+    },
+    {
+      "Code": "3334",
+      "Name": "Primary Production of Aluminum"
+    },
+    {
+      "Code": "3339",
+      "Name": "Primary Smelting and Refining of Nonferrous Metals, Except Copper and Aluminum"
+    }
+  ],
+  "Industry Group 334: Secondary Smelting And Refining Of Nonferrous": [
+    {
+      "Code": "3341",
+      "Name": "Secondary Smelting and Refining of Nonferrous Metals"
+    }
+  ],
+  "Industry Group 335: Rolling, Drawing, And Extruding Of Nonferrous": [
+    {
+      "Code": "3351",
+      "Name": "Rolling, Drawing, and Extruding Of Copper"
+    },
+    {
+      "Code": "3353",
+      "Name": "Aluminum Sheet, Plate, and Foil"
+    },
+    {
+      "Code": "3354",
+      "Name": "Aluminum Extruded Products"
+    },
+    {
+      "Code": "3355",
+      "Name": "Aluminum Rolling and Drawing, Not Elsewhere Classified"
+    },
+    {
+      "Code": "3356",
+      "Name": "Rolling, Drawing, and Extruding of Nonferrous Metals, Except Copper and Aluminum"
+    },
+    {
+      "Code": "3357",
+      "Name": "Drawing and Insulating of Nonferrous Wire"
+    }
+  ],
+  "Industry Group 336: Nonferrous Foundries (castings)": [
+    {
+      "Code": "3363",
+      "Name": "Aluminum Die-Castings"
+    },
+    {
+      "Code": "3364",
+      "Name": "Nonferrous Die-Castings, Except Aluminum"
+    },
+    {
+      "Code": "3365",
+      "Name": "Aluminum Foundries"
+    },
+    {
+      "Code": "3366",
+      "Name": "Copper Foundries"
+    },
+    {
+      "Code": "3369",
+      "Name": "Nonferrous Foundries, Except Aluminum and Copper"
+    }
+  ],
+  "Industry Group 339: Miscellaneous Primary Metal Products": [
+    {
+      "Code": "3398",
+      "Name": "Metal Heat Treating"
+    },
+    {
+      "Code": "3399",
+      "Name": "Primary Metal Products, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 33: Primary Metal Industries
+Fetching content for: Major Group 34: Fabricated Metal Products, Except Machinery And Transportation Equipment, URL: https://www.osha.gov/data/sic-manual/major-group-34
+{
+  "Major Group 34: Fabricated Metal Products, Except Machinery And Transportation Equipment": {
+    "Description": "This major group includes establishments engaged in fabricating ferrous and nonferrous metal products, such as metal cans, tinware, handtools, cutlery, general hardware, nonelectric heating apparatus, fabricated structural metal products, metal forgings, metal stampings, ordnance (except vehicles and guided missiles), and a variety of metal and wire products, not elsewhere classified. Certain important segments of the metal fabricating industries are classified in other major groups, such as machinery in Major Groups 35 and 36; transportation equipment, including tanks, in Major Group 37; professional scientific and controlling instruments, watches, and clocks in Major Group 38; and jewelry and silverware in Major Group 39. Establishments primarily engaged in producing ferrous and nonferrous metals and their alloys are classified in Major Group 33. Industry Group 341: Metal Cans And Shipping Containers"
+  },
+  "Industry Group 342: Cutlery, Handtools, And General Hardware": [
+    {
+      "Code": "3421",
+      "Name": "Cutlery"
+    },
+    {
+      "Code": "3423",
+      "Name": "Hand and Edge Tools, Except Machine Tools and Handsaws"
+    },
+    {
+      "Code": "3425",
+      "Name": "Saw Blades and Handsaws"
+    },
+    {
+      "Code": "3429",
+      "Name": "Hardware, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 343: Heating Equipment, Except Electric And Warm Air;": [
+    {
+      "Code": "3431",
+      "Name": "Enameled Iron and Metal Sanitary Ware"
+    },
+    {
+      "Code": "3432",
+      "Name": "Plumbing Fixture Fittings and Trim"
+    },
+    {
+      "Code": "3433",
+      "Name": "Heating Equipment, Except Electric and Warm Air Furnaces"
+    }
+  ],
+  "Industry Group 344: Fabricated Structural Metal Products": [
+    {
+      "Code": "3441",
+      "Name": "Fabricated Structural Metal"
+    },
+    {
+      "Code": "3442",
+      "Name": "Metal Doors, Sash, Frames, Molding, and Trim Manufacturing"
+    },
+    {
+      "Code": "3443",
+      "Name": "Fabricated Plate Work (Boiler Shops)"
+    },
+    {
+      "Code": "3444",
+      "Name": "Sheet Metal Work"
+    },
+    {
+      "Code": "3446",
+      "Name": "Architectural and Ornamental Metal Work"
+    },
+    {
+      "Code": "3448",
+      "Name": "Prefabricated Metal Buildings and Components"
+    },
+    {
+      "Code": "3449",
+      "Name": "Miscellaneous Structural Metal Work"
+    }
+  ],
+  "Industry Group 345: Screw Machine Products, And Bolts, Nuts, Screws, Rivets, And Washers": [
+    {
+      "Code": "3451",
+      "Name": "Screw Machine Products"
+    },
+    {
+      "Code": "3452",
+      "Name": "Bolts, Nuts, Screws, Rivets, and Washers"
+    }
+  ],
+  "Industry Group 346: Metal Forgings And Stampings": [
+    {
+      "Code": "3462",
+      "Name": "Iron and Steel Forgings"
+    },
+    {
+      "Code": "3463",
+      "Name": "Nonferrous Forgings"
+    },
+    {
+      "Code": "3465",
+      "Name": "Automotive Stampings"
+    },
+    {
+      "Code": "3466",
+      "Name": "Crowns and Closures"
+    },
+    {
+      "Code": "3469",
+      "Name": "Metal Stampings, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 347: Coating, Engraving, And Allied Services": [
+    {
+      "Code": "3471",
+      "Name": "Electroplating, Plating, Polishing, Anodizing, and Coloring"
+    },
+    {
+      "Code": "3479",
+      "Name": "Coating, Engraving, and Allied Services, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 348: Ordnance And Accessories, Except Vehicles And Guided Missiles": [
+    {
+      "Code": "3482",
+      "Name": "Small Arms Ammunition"
+    },
+    {
+      "Code": "3483",
+      "Name": "Ammunition, Except for Small Arms"
+    },
+    {
+      "Code": "3484",
+      "Name": "Small Arms"
+    },
+    {
+      "Code": "3489",
+      "Name": "Ordnance and Accessories, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 349: Miscellaneous Fabricated Metal Products": [
+    {
+      "Code": "3491",
+      "Name": "Industrial Valves"
+    },
+    {
+      "Code": "3492",
+      "Name": "Fluid Power Valves and Hose Fittings"
+    },
+    {
+      "Code": "3493",
+      "Name": "Steel Springs, Except Wire"
+    },
+    {
+      "Code": "3494",
+      "Name": "Valves and Pipe Fittings, Not Elsewhere Classified"
+    },
+    {
+      "Code": "3495",
+      "Name": "Wire Springs"
+    },
+    {
+      "Code": "3496",
+      "Name": "Miscellaneous Fabricated Wire Products"
+    },
+    {
+      "Code": "3497",
+      "Name": "Metal Foil and Leaf"
+    },
+    {
+      "Code": "3498",
+      "Name": "Fabricated Pipe and Pipe Fittings"
+    },
+    {
+      "Code": "3499",
+      "Name": "Fabricated Metal Products, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 34: Fabricated Metal Products, Except Machinery And Transportation Equipment
+Fetching content for: Major Group 35: Industrial And Commercial Machinery And Computer Equipment, URL: https://www.osha.gov/data/sic-manual/major-group-35
+{
+  "Major Group 35: Industrial And Commercial Machinery And Computer Equipment": {
+    "Description": "This major group includes establishments engaged in manufacturing industrial and commercial machinery and equipment and computers. Included are the manufacture of engines and turbines; farm and garden machinery; construction, mining, and oil field machinery; elevators and conveying equipment; hoists, cranes, monorails, and industrial trucks and tractors; metalworking machinery; special industry machinery; general industrial machinery; computer and peripheral equipment and office machinery; and refrigeration and service industry machinery. Machines powered by built-in or detachable motors ordinarily are included in this major group, with the exception of electrical household appliances. Power-driven handtools are included in this major group, whether electric or otherwise driven. Establishments primarily engaged in manufacturing electrical equipment are classified in Major Group 36, and those manufacturing handtools, except powered, are classified in Major Group 34. Industry Group 351: Engines And Turbines"
+  },
+  "Industry Group 352: Farm And Garden Machinery And Equipment": [
+    {
+      "Code": "3523",
+      "Name": "Farm Machinery and Equipment"
+    },
+    {
+      "Code": "3524",
+      "Name": "Lawn and Garden Tractors and Home Lawn and Garden Equipment"
+    }
+  ],
+  "Industry Group 353: Construction, Mining, And Materials Handling": [
+    {
+      "Code": "3531",
+      "Name": "Construction Machinery and Equipment"
+    },
+    {
+      "Code": "3532",
+      "Name": "Mining Machinery and Equipment, Except Oil and Gas Field Machinery and Equipment"
+    },
+    {
+      "Code": "3533",
+      "Name": "Oil and Gas Field Machinery and Equipment"
+    },
+    {
+      "Code": "3534",
+      "Name": "Elevators and Moving Stairways"
+    },
+    {
+      "Code": "3535",
+      "Name": "Conveyors and Conveying Equipment"
+    },
+    {
+      "Code": "3536",
+      "Name": "Overhead Traveling Cranes, Hoists, and Monorail Systems"
+    },
+    {
+      "Code": "3537",
+      "Name": "Industrial Trucks, Tractors, Trailers, and Stackers"
+    }
+  ],
+  "Industry Group 354: Metalworking Machinery And Equipment": [
+    {
+      "Code": "3541",
+      "Name": "Machine Tools, Metal Cutting Types"
+    },
+    {
+      "Code": "3542",
+      "Name": "Machine Tools, Metal Forming Types"
+    },
+    {
+      "Code": "3543",
+      "Name": "Industrial Patterns"
+    },
+    {
+      "Code": "3544",
+      "Name": "Special Dies and Tools, Die Sets, Jigs and Fixtures, and Industrial Molds"
+    },
+    {
+      "Code": "3545",
+      "Name": "Cutting Tools, Machine Tool Accessories, and Machinists' Precision Measuring Devices"
+    },
+    {
+      "Code": "3546",
+      "Name": "Power-Driven Handtools"
+    },
+    {
+      "Code": "3547",
+      "Name": "Rolling Mill Machinery and Equipment"
+    },
+    {
+      "Code": "3548",
+      "Name": "Electric and Gas Welding and Soldering Equipment"
+    },
+    {
+      "Code": "3549",
+      "Name": "Metalworking Machinery, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 355: Special Industry Machinery, Except Metalworking": [
+    {
+      "Code": "3552",
+      "Name": "Textile Machinery"
+    },
+    {
+      "Code": "3553",
+      "Name": "Woodworking Machinery"
+    },
+    {
+      "Code": "3554",
+      "Name": "Paper Industries Machinery"
+    },
+    {
+      "Code": "3555",
+      "Name": "Printing Trades Machinery and Equipment"
+    },
+    {
+      "Code": "3556",
+      "Name": "Food Products Machinery"
+    },
+    {
+      "Code": "3559",
+      "Name": "Special Industry Machinery, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 356: General Industrial Machinery And Equipment": [
+    {
+      "Code": "3561",
+      "Name": "Pumps and Pumping Equipment"
+    },
+    {
+      "Code": "3562",
+      "Name": "Ball and Roller Bearings"
+    },
+    {
+      "Code": "3563",
+      "Name": "Air and Gas Compressors"
+    },
+    {
+      "Code": "3564",
+      "Name": "Industrial and Commercial Fans and Blowers and Air Purification Equipment"
+    },
+    {
+      "Code": "3565",
+      "Name": "Packaging Machinery"
+    },
+    {
+      "Code": "3566",
+      "Name": "Speed Changers, Industrial High-Speed Drives, and Gears"
+    },
+    {
+      "Code": "3567",
+      "Name": "Industrial Process Furnaces and Ovens"
+    },
+    {
+      "Code": "3568",
+      "Name": "Mechanical Power Transmission Equipment, Not Elsewhere Classified"
+    },
+    {
+      "Code": "3569",
+      "Name": "General Industrial Machinery and Equipment, Not Elsewhere"
+    }
+  ],
+  "Industry Group 357: Computer And Office Equipment": [
+    {
+      "Code": "3571",
+      "Name": "Electronic Computers"
+    },
+    {
+      "Code": "3572",
+      "Name": "Computer Storage Devices"
+    },
+    {
+      "Code": "3575",
+      "Name": "Computer Terminals"
+    },
+    {
+      "Code": "3577",
+      "Name": "Computer Peripheral Equipment, Not Elsewhere Classified"
+    },
+    {
+      "Code": "3578",
+      "Name": "Calculating and Accounting Machines, Except Electronic Computers"
+    },
+    {
+      "Code": "3579",
+      "Name": "Office Machines, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 358: Refrigeration And Service Industry Machinery": [
+    {
+      "Code": "3581",
+      "Name": "Automatic Vending Machines"
+    },
+    {
+      "Code": "3582",
+      "Name": "Commercial Laundry, Drycleaning, and Pressing Machines"
+    },
+    {
+      "Code": "3585",
+      "Name": "Air-Conditioning and Warm Air Heating Equipment and Commercial and Industrial Refrigeration Equipment"
+    },
+    {
+      "Code": "3586",
+      "Name": "Measuring and Dispensing Pumps"
+    },
+    {
+      "Code": "3589",
+      "Name": "Service Industry Machinery, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 359: Miscellaneous Industrial And Commercial": [
+    {
+      "Code": "3592",
+      "Name": "Carburetors, Pistons, Piston Rings, and Valves"
+    },
+    {
+      "Code": "3593",
+      "Name": "Fluid Power Cylinders and Actuators"
+    },
+    {
+      "Code": "3594",
+      "Name": "Fluid Power Pumps and Motors"
+    },
+    {
+      "Code": "3596",
+      "Name": "Scales and Balances, Except Laboratory"
+    },
+    {
+      "Code": "3599",
+      "Name": "Industrial and Commercial Machinery and Equipment, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 35: Industrial And Commercial Machinery And Computer Equipment
+Fetching content for: Major Group 36: Electronic And Other Electrical Equipment And Components, Except Computer Equipment, URL: https://www.osha.gov/data/sic-manual/major-group-36
+{
+  "Major Group 36: Electronic And Other Electrical Equipment And Components, Except Computer Equipment": {
+    "Description": "This major group includes establishments engaged in manufacturing machinery, apparatus, and supplies for the generation, storage, transmission, transformation, and utilization of electrical energy. Included are the manufacturing of electricity distribution equipment; electrical industrial apparatus; household appliances; electrical lighting and wiring equipment; radio and television receiving equipment; communications equipment; electronic components and accessories; and other electrical equipment and supplies. The manufacture of household appliances is included in this group, but industrial machinery and equipment powered by built-in or detachable electric motors is classified in Major Group 35. Establishments primarily engaged in manufacturing instruments are classified in Major Group 38. Industry Group 361: Electric Transmission And Distribution Equipment"
+  },
+  "Industry Group 362: Electrical Industrial Apparatus": [
+    {
+      "Code": "3621",
+      "Name": "Motors and Generators"
+    },
+    {
+      "Code": "3624",
+      "Name": "Carbon and Graphite Products"
+    },
+    {
+      "Code": "3625",
+      "Name": "Relays and Industrial Controls"
+    },
+    {
+      "Code": "3629",
+      "Name": "Electrical Industrial Apparatus, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 363: Household Appliances": [
+    {
+      "Code": "3631",
+      "Name": "Household Cooking Equipment"
+    },
+    {
+      "Code": "3632",
+      "Name": "Household Refrigerators and Home and Farm Freezers"
+    },
+    {
+      "Code": "3633",
+      "Name": "Household Laundry Equipment"
+    },
+    {
+      "Code": "3634",
+      "Name": "Electric Housewares and Fans"
+    },
+    {
+      "Code": "3635",
+      "Name": "Household Vacuum Cleaners"
+    },
+    {
+      "Code": "3639",
+      "Name": "Household Appliances, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 364: Electric Lighting And Wiring Equipment": [
+    {
+      "Code": "3641",
+      "Name": "Electric Lamp Bulbs and Tubes"
+    },
+    {
+      "Code": "3643",
+      "Name": "Current-Carrying Wiring Devices"
+    },
+    {
+      "Code": "3644",
+      "Name": "Noncurrent-Carrying Wiring Devices"
+    },
+    {
+      "Code": "3645",
+      "Name": "Residential Electric Lighting Fixtures"
+    },
+    {
+      "Code": "3646",
+      "Name": "Commercial, Industrial, and Institutional Electric Lighting Fixtures"
+    },
+    {
+      "Code": "3647",
+      "Name": "Vehicular Lighting Equipment"
+    },
+    {
+      "Code": "3648",
+      "Name": "Lighting Equipment, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 365: Household Audio And Video Equipment, And Audio": [
+    {
+      "Code": "3651",
+      "Name": "Household Audio and Video Equipment"
+    },
+    {
+      "Code": "3652",
+      "Name": "Phonograph Records and Prerecorded Audio Tapes and Disks"
+    }
+  ],
+  "Industry Group 366: Communications Equipment": [
+    {
+      "Code": "3661",
+      "Name": "Telephone and Telegraph Apparatus"
+    },
+    {
+      "Code": "3663",
+      "Name": "Radio and Television Broadcasting and Communications Equipment"
+    },
+    {
+      "Code": "3669",
+      "Name": "Communications Equipment, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 367: Electronic Components And Accessories": [
+    {
+      "Code": "3671",
+      "Name": "Electron Tubes"
+    },
+    {
+      "Code": "3672",
+      "Name": "Printed Circuit Boards"
+    },
+    {
+      "Code": "3674",
+      "Name": "Semiconductors and Related Devices"
+    },
+    {
+      "Code": "3675",
+      "Name": "Electronic Capacitors"
+    },
+    {
+      "Code": "3676",
+      "Name": "Electronic Resistors"
+    },
+    {
+      "Code": "3677",
+      "Name": "Electronic Coils, Transformers, and Other Inductors"
+    },
+    {
+      "Code": "3678",
+      "Name": "Electronic Connectors"
+    },
+    {
+      "Code": "3679",
+      "Name": "Electronic Components, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 369: Miscellaneous Electrical Machinery, Equipment, and Supplies": [
+    {
+      "Code": "3691",
+      "Name": "Storage Batteries"
+    },
+    {
+      "Code": "3692",
+      "Name": "Primary Batteries, Dry and Wet"
+    },
+    {
+      "Code": "3694",
+      "Name": "Electrical Equipment for Internal Combustion Engines"
+    },
+    {
+      "Code": "3695",
+      "Name": "Magnetic And Optical Recording Media"
+    },
+    {
+      "Code": "3699",
+      "Name": "Electrical Machinery, Equipment, and Supplies, Not Elsewhere"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 36: Electronic And Other Electrical Equipment And Components, Except Computer Equipment
+Fetching content for: Major Group 37: Transportation Equipment, URL: https://www.osha.gov/data/sic-manual/major-group-37
+{
+  "Major Group 37: Transportation Equipment": {
+    "Description": "This major group includes establishments engaged in manufacturing equipment for transportation of passengers and cargo by land, air, and water. Important products produced by establishments classified in this major group include motor vehicles, aircraft, guided missiles and space vehicles, ships, boats, railroad equipment, and miscellaneous transportation equipment, such as motorcycles, bicycles, and snowmobiles. Establishments primarily engaged in manufacturing mobile homes are classified in Industry 2451. Establishments primarily engaged in manufacturing equipment used for moving materials on farms; in mines and on construction sites; in individual plants; in airports; or on other locations off the highway are classified in Major Group 35. Industry Group 371: Motor Vehicles And Motor Vehicle Equipment"
+  },
+  "Industry Group 372: Aircraft And Parts": [
+    {
+      "Code": "3721",
+      "Name": "Aircraft"
+    },
+    {
+      "Code": "3724",
+      "Name": "Aircraft Engines and Engine Parts"
+    },
+    {
+      "Code": "3728",
+      "Name": "Aircraft Parts and Auxiliary Equipment, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 373: Ship And Boat Building And Repairing": [
+    {
+      "Code": "3731",
+      "Name": "Ship Building and Repairing"
+    },
+    {
+      "Code": "3732",
+      "Name": "Boat Building and Repairing"
+    }
+  ],
+  "Industry Group 374: Railroad Equipment": [
+    {
+      "Code": "3743",
+      "Name": "Railroad Equipment"
+    }
+  ],
+  "Industry Group 375: Motorcycles, Bicycles, And Parts": [
+    {
+      "Code": "3751",
+      "Name": "Motorcycles, Bicycles, and Parts"
+    }
+  ],
+  "Industry Group 376: Guided Missiles And Space Vehicles And Parts": [
+    {
+      "Code": "3761",
+      "Name": "Guided Missiles and Space Vehicles"
+    },
+    {
+      "Code": "3764",
+      "Name": "Guided Missile and Space Vehicle Propulsion Units and Propulsion Unit Parts"
+    },
+    {
+      "Code": "3769",
+      "Name": "Guided Missile Space Vehicle Parts and Auxiliary Equipment, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 379: Miscellaneous Transportation Equipment": [
+    {
+      "Code": "3792",
+      "Name": "Travel Trailers and Campers"
+    },
+    {
+      "Code": "3795",
+      "Name": "Tanks and Tank Components"
+    },
+    {
+      "Code": "3799",
+      "Name": "Transportation Equipment, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 37: Transportation Equipment
+Fetching content for: Major Group 38: Measuring, Analyzing, And Controlling Instruments; Photographic, Medical And Optical Goods; Watches And Clocks, URL: https://www.osha.gov/data/sic-manual/major-group-38
+{
+  "Major Group 38: Measuring, Analyzing, And Controlling Instruments; Photographic, Medical And Optical Goods; Watches And Clocks": {
+    "Description": "This major group includes establishments engaged in manufacturing instruments (including professional and scientific) for measuring, testing, analyzing, and controlling, and their associated sensors and accessories; optical instruments and lenses; surveying and drafting instruments; hydrological, hydrographic, meteorological, and geophysical equipment; search, detection, navigation, and guidance systems and equipment; surgical, medical, and dental instruments, equipment, and supplies; ophthalmic goods; photographic equipment and supplies; and watches and clocks. Industry Group 381: Search, Detection, Navigation, Guidance, Aeronautical, and Nautical Systems, Instruments, and Equipment"
+  },
+  "Industry Group 382: Laboratory Apparatus And Analytical, Optical, Measuring, and Controlling Instruments": [
+    {
+      "Code": "3821",
+      "Name": "Laboratory Apparatus and Furniture"
+    },
+    {
+      "Code": "3822",
+      "Name": "Automatic Controls for Regulating Residential and Commercial Environments and Appliances"
+    },
+    {
+      "Code": "3823",
+      "Name": "Industrial Instruments for Measurement, Display, and Control of Process Variables; and Related Products"
+    },
+    {
+      "Code": "3824",
+      "Name": "Totalizing Fluid Meters and Counting Devices"
+    },
+    {
+      "Code": "3825",
+      "Name": "Instruments for Measuring and Testing of Electricity and Electrical Signals"
+    },
+    {
+      "Code": "3826",
+      "Name": "Laboratory Analytical Instruments"
+    },
+    {
+      "Code": "3827",
+      "Name": "Optical Instruments and Lenses"
+    },
+    {
+      "Code": "3829",
+      "Name": "Measuring and Controlling Devices, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 384: Surgical, Medical, And Dental Instruments And Supplies": [
+    {
+      "Code": "3841",
+      "Name": "Surgical and Medical Instruments and Apparatus"
+    },
+    {
+      "Code": "3842",
+      "Name": "Orthopedic, Prosthetic, and Surgical Appliances and Supplies"
+    },
+    {
+      "Code": "3843",
+      "Name": "Dental Equipment and Supplies"
+    },
+    {
+      "Code": "3844",
+      "Name": "X-Ray Apparatus and Tubes and Related Irradiation Apparatus"
+    },
+    {
+      "Code": "3845",
+      "Name": "Electromedical and Electrotherapeutic Apparatus"
+    }
+  ],
+  "Industry Group 385: Ophthalmic Goods": [
+    {
+      "Code": "3851",
+      "Name": "Ophthalmic Goods"
+    }
+  ],
+  "Industry Group 386: Photographic Equipment And Supplies": [
+    {
+      "Code": "3861",
+      "Name": "Photographic Equipment and Supplies"
+    }
+  ],
+  "Industry Group 387: Watches, Clocks, Clockwork Operated Devices, and Parts": [
+    {
+      "Code": "3873",
+      "Name": "Watches, Clocks, Clockwork Operated Devices, and Parts"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 38: Measuring, Analyzing, And Controlling Instruments; Photographic, Medical And Optical Goods; Watches And Clocks
+Fetching content for: Major Group 39: Miscellaneous Manufacturing Industries, URL: https://www.osha.gov/data/sic-manual/major-group-39
+{
+  "Major Group 39: Miscellaneous Manufacturing Industries": {
+    "Description": "This major group includes establishments primarily engaged in manufacturing products not classified in any other manufacturing major group. Industries in this group fall into the following categories: jewelry, silverware, and plated ware; musical instruments; dolls, toys, games, and sporting and athletic goods; pens, pencils, and artists' materials; buttons, costume novelties, miscellaneous notions; brooms and brushes; caskets; and other miscellaneous manufacturing industries. Industry Group 391: Jewelry, Silverware, And Plated Ware"
+  },
+  "Industry Group 393: Musical Instruments": [
+    {
+      "Code": "3931",
+      "Name": "Musical Instruments"
+    }
+  ],
+  "Industry Group 394: Dolls, Toys, Games And Sporting And Athletic": [
+    {
+      "Code": "3942",
+      "Name": "Dolls and Stuffed Toys"
+    },
+    {
+      "Code": "3944",
+      "Name": "Games, Toys, and Children's Vehicles, Except Dolls and Bicycles"
+    },
+    {
+      "Code": "3949",
+      "Name": "Sporting and Athletic Goods, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 395: Pens, Pencils, And Other Artists Materials": [
+    {
+      "Code": "3951",
+      "Name": "Pens, Mechanical Pencils, and Parts"
+    },
+    {
+      "Code": "3952",
+      "Name": "Lead Pencils, Crayons, and Artists' Materials"
+    },
+    {
+      "Code": "3953",
+      "Name": "Marking Devices"
+    },
+    {
+      "Code": "3955",
+      "Name": "Carbon Paper and Inked Ribbons"
+    }
+  ],
+  "Industry Group 396: Costume Jewelry, Costume Novelties, Buttons, And Miscellaneous Notions, Ecept Precious Metal": [
+    {
+      "Code": "3961",
+      "Name": "Costume Jewelry and Costume Novelties, Except Precious Metal"
+    },
+    {
+      "Code": "3965",
+      "Name": "Fasteners, Buttons, Needles, and Pins"
+    }
+  ],
+  "Industry Group 399: Miscellaneous Manufacturing Industries": [
+    {
+      "Code": "3991",
+      "Name": "Brooms and Brushes"
+    },
+    {
+      "Code": "3993",
+      "Name": "Signs and Advertising Specialties"
+    },
+    {
+      "Code": "3995",
+      "Name": "Burial Caskets"
+    },
+    {
+      "Code": "3996",
+      "Name": "Linoleum, Asphalted-Felt-Base, and Other Hard Surface Floor Coverings, Not Elsewhere Classified"
+    },
+    {
+      "Code": "3999",
+      "Name": "Manufacturing Industries, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 39: Miscellaneous Manufacturing Industries
+Fetching content for: Major Group 40: Railroad Transportation, URL: https://www.osha.gov/data/sic-manual/major-group-40
+{
+  "Major Group 40: Railroad Transportation": {
+    "Description": "This major group includes establishments furnishing transportation by line-haul railroad, and switching and terminal establishments. Railways serving a single municipality, contiguous municipalities, or a municipality and its suburban areas are classified in Major Group 41. Other services related to railroad transportation are classified in Major Group 47. Lessors of railroad property are classified in Real Estate, Industry 6517. Industry Group 401: Railroads"
+  }
+}
+Successfully fetched and processed content for Major Group 40: Railroad Transportation
+Fetching content for: Major Group 41: Local And Suburban Transit And Interurban Highway Passenger Transportation, URL: https://www.osha.gov/data/sic-manual/major-group-41
+{
+  "Major Group 41: Local And Suburban Transit And Interurban Highway Passenger Transportation": {
+    "Description": "This major group includes establishments primarily engaged in furnishing local and suburban passenger transportation, such as those providing passenger transportation within a single municipality, contiguous municipalities, or a municipality and its suburban areas, by bus, rail, or subway, either separately or in combination, and establishments engaged in furnishing transportation to local scenic features. Also included are establishments primarily engaged in furnishing highway passenger transportation and establishments furnishing highway passenger terminal or maintenance facilities. Intercity bus lines are included in this major group, but interurban railways are classified in Major Group 40. Industry Group 411: Local And Suburban Passenger Transportation"
+  },
+  "Industry Group 412: Taxicabs": [
+    {
+      "Code": "4121",
+      "Name": "Taxicabs"
+    }
+  ],
+  "Industry Group 413: Intercity And Rural Bus Transportation": [
+    {
+      "Code": "4131",
+      "Name": "Intercity and Rural Bus Transportation"
+    }
+  ],
+  "Industry Group 414: Bus Charter Service": [
+    {
+      "Code": "4141",
+      "Name": "Local Bus Charter Service"
+    },
+    {
+      "Code": "4142",
+      "Name": "Bus Charter Service, Except Local"
+    }
+  ],
+  "Industry Group 415: School Buses": [
+    {
+      "Code": "4151",
+      "Name": "School Buses"
+    }
+  ],
+  "Industry Group 417: Terminal And Service Facilities For Motor Vehicle": [
+    {
+      "Code": "4173",
+      "Name": "Terminal and Service Facilities for Motor Vehicle Passenger Transportation"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 41: Local And Suburban Transit And Interurban Highway Passenger Transportation
+Fetching content for: Major Group 42: Motor Freight Transportation And Warehousing, URL: https://www.osha.gov/data/sic-manual/major-group-42
+{
+  "Major Group 42: Motor Freight Transportation And Warehousing": {
+    "Description": "This major group includes establishments furnishing local or long-distance trucking or transfer services, or those engaged in the storage of farm products, furniture and other household goods, or commercial goods of any nature. The operation of terminal facilities for handling freight, with or without maintenance facilities, is also included. Establishments primarily engaged in the storage of natural gas are classified in Industry 4922. Field warehousing is classified in Services, Industry 7389. Establishments of the United States Postal Service are classified in Major Group 43. Industry Group 421: Trucking And Courier Services, Except Air"
+  },
+  "Industry Group 422: Public Warehousing And Storage": [
+    {
+      "Code": "4221",
+      "Name": "Farm Product Warehousing and Storage"
+    },
+    {
+      "Code": "4222",
+      "Name": "Refrigerated Warehousing and Storage"
+    },
+    {
+      "Code": "4225",
+      "Name": "General Warehousing and Storage"
+    },
+    {
+      "Code": "4226",
+      "Name": "Special Warehousing and Storage, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 423: Terminal And Joint Terminal Maintenance": [
+    {
+      "Code": "4231",
+      "Name": "Terminal and Joint Terminal Maintenance Facilities for Motor Freight Transportation"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 42: Motor Freight Transportation And Warehousing
+Fetching content for: Major Group 43: United States Postal Service, URL: https://www.osha.gov/data/sic-manual/major-group-43
+{
+  "Major Group 43: United States Postal Service": {
+    "Description": "This major group includes all establishments of the United States Postal Service. Post Office contract stations are classified in Services, Industry 7389. Establishments primarily transporting mail on a contract basis for the Unites States Postal Service are classified in Industry Group 421 and Major Group 45. Private postal services primarily engaged in the delivery of unaddressed advertising materials are classified in Services, Industry 7319, and private establishments delivering individually addressed letters, parcels, and packages are classified in Industry Group 421 and Major Group 45. Industry Group 431: United States Postal Service"
+  }
+}
+Successfully fetched and processed content for Major Group 43: United States Postal Service
+Fetching content for: Major Group 44: Water Transportation, URL: https://www.osha.gov/data/sic-manual/major-group-44
+{
+  "Major Group 44: Water Transportation": {
+    "Description": "This major group includes establishments engaged in freight and passenger transportation on the open seas or inland waters, and establishments furnishing such incidental services as lighterage, towing, and canal operation. This major group also includes excursion boats, sight-seeing boats, and water taxis. Cargo handling operations when carried on by transportation companies and separately reported are classified in Industry 4491. When separate reports for cargo handling are not available, these operations are classified with the transportation establishment. Establishments engaged in the operation of charter or party fishing boats are classified in Services, Industry 7999. Industry Group 441: Deep Sea Foreign Transportation Of Freight"
+  },
+  "Industry Group 442: Deep Sea Domestic Transportation Of Freight": [
+    {
+      "Code": "4424",
+      "Name": "Deep Sea Domestic Transportation of Freight"
+    }
+  ],
+  "Industry Group 443: Freight Transportation On The Great Lakes-st.": [
+    {
+      "Code": "4432",
+      "Name": "Freight Transportation on the Great Lakes-St. Lawrence Seaway"
+    }
+  ],
+  "Industry Group 444: Water Transportation Of Freight, Not Elsewhere": [
+    {
+      "Code": "4449",
+      "Name": "Water Transportation of Freight, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 448: Water Transportation Of Passengers": [
+    {
+      "Code": "4481",
+      "Name": "Deep Sea Transportation of Passengers, Except by Ferry"
+    },
+    {
+      "Code": "4482",
+      "Name": "Ferries"
+    },
+    {
+      "Code": "4489",
+      "Name": "Water Transportation of Passengers, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 449: Services Incidental To Water Transportation": [
+    {
+      "Code": "4491",
+      "Name": "Marine Cargo Handling"
+    },
+    {
+      "Code": "4492",
+      "Name": "Towing and Tugboat Services"
+    },
+    {
+      "Code": "4493",
+      "Name": "Marinas"
+    },
+    {
+      "Code": "4499",
+      "Name": "Water Transportation Services, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 44: Water Transportation
+Fetching content for: Major Group 45: Transportation By Air, URL: https://www.osha.gov/data/sic-manual/major-group-45
+{
+  "Major Group 45: Transportation By Air": {
+    "Description": "This major group includes establishments engaged in furnishing domestic and foreign transportation by air and also those operating airports and flying fields and furnishing terminal services. Establishments primarily engaged in performing services which may incidentally use airplanes (e.g., crop dusting and aerial photography) are classified according to the service performed. Industry Group 451: Air Transportation, Scheduled, And Air Courier"
+  },
+  "Industry Group 452: Air Transportation, Nonscheduled": [
+    {
+      "Code": "4522",
+      "Name": "Air Transportation, Nonscheduled"
+    }
+  ],
+  "Industry Group 458: Airports, Flying Fields, And Airport Terminal": [
+    {
+      "Code": "4581",
+      "Name": "Airports, Flying Fields, and Airport Terminal Services"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 45: Transportation By Air
+Fetching content for: Major Group 46: Pipelines, Except Natural Gas, URL: https://www.osha.gov/data/sic-manual/major-group-46
+{
+  "Major Group 46: Pipelines, Except Natural Gas": {
+    "Description": "This major group includes establishments primarily engaged in the pipeline transportation of petroleum and other commodities, except natural gas. Pipelines operated by petroleum producing or refining companies and separately reported are included. Establishments primarily engaged in natural gas transmission are classified in Industry 4922. Industry Group 461: Pipelines, Except Natural Gas"
+  }
+}
+Successfully fetched and processed content for Major Group 46: Pipelines, Except Natural Gas
+Fetching content for: Major Group 47: Transportation Services, URL: https://www.osha.gov/data/sic-manual/major-group-47
+{
+  "Major Group 47: Transportation Services": {
+    "Description": "This major group includes establishments furnishing services incidental to transportation, such as forwarding and packing services, and the arrangement of passenger and freight transportation. Industry Group 472: Arrangement Of Passenger Transportation"
+  },
+  "Industry Group 473: Arrangement Of Transportation Of Freight And Cargo": [
+    {
+      "Code": "4731",
+      "Name": "Arrangement of Transportation of Freight and Cargo"
+    }
+  ],
+  "Industry Group 474: Rental Of Railroad Cars": [
+    {
+      "Code": "4741",
+      "Name": "Rental of Railroad Cars"
+    }
+  ],
+  "Industry Group 478: Miscellaneous Services Incidental To Transportation": [
+    {
+      "Code": "4783",
+      "Name": "Packing and Crating"
+    },
+    {
+      "Code": "4785",
+      "Name": "Fixed Facilities and Inspection and Weighing Services for Motor Vehicle Transportation"
+    },
+    {
+      "Code": "4789",
+      "Name": "Transportation Services, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 47: Transportation Services
+Fetching content for: Major Group 48: Communications, URL: https://www.osha.gov/data/sic-manual/major-group-48
+{
+  "Major Group 48: Communications": {
+    "Description": "This major group includes establishments furnishing point-to-point communications services, whether intended to be received aurally or visually; and radio and television broadcasting. This major group also includes establishments primarily engaged in providing paging and beeper services and those engaged in leasing telephone lines or other methods of telephone transmission, such as optical fiber lines and microwave or satellite facilities, and reselling the use of such methods to others. Establishments primarily engaged in furnishing telephone answering services are classified in Services, Industry 7389. Industry Group 481: Telephone Communications"
+  },
+  "Industry Group 482: Telegraph And Other Message Communications": [
+    {
+      "Code": "4822",
+      "Name": "Telegraph and Other Message Communications"
+    }
+  ],
+  "Industry Group 483: Radio And Television Broadcasting Stations": [
+    {
+      "Code": "4832",
+      "Name": "Radio Broadcasting Stations"
+    },
+    {
+      "Code": "4833",
+      "Name": "Television Broadcasting Stations"
+    }
+  ],
+  "Industry Group 484: Cable And Other Pay Television Services": [
+    {
+      "Code": "4841",
+      "Name": "Cable and Other Pay Television Services"
+    }
+  ],
+  "Industry Group 489: Communications Services, Not Elsewhere": [
+    {
+      "Code": "4899",
+      "Name": "Communications Services, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 48: Communications
+Fetching content for: Major Group 49: Electric, Gas, And Sanitary Services, URL: https://www.osha.gov/data/sic-manual/major-group-49
+{
+  "Major Group 49: Electric, Gas, And Sanitary Services": {
+    "Description": "This major group includes establishments engaged in the generation, transmission, and/or distribution of electricity or gas or steam. Such establishments may be combinations of any of the above three services and also include other types of services, such as transportation, communications, and refrigeration. Water and irrigation systems, and sanitary systems engaged in the collection and disposal of garbage, sewage, and other wastes by means of destroying or processing materials, are also included. If one service of a combination system does not constitute 95 percent or more of revenues, the establishment should be classified as a combination in Industry Group 493, with the subgroup being determined by the major service supplied. Industry Group 491: Electric Services"
+  },
+  "Industry Group 492: Gas Production And Distribution": [
+    {
+      "Code": "4922",
+      "Name": "Natural Gas Transmission"
+    },
+    {
+      "Code": "4923",
+      "Name": "Natural Gas Transmission and Distribution"
+    },
+    {
+      "Code": "4924",
+      "Name": "Natural Gas Distribution"
+    },
+    {
+      "Code": "4925",
+      "Name": "Mixed, Manufactured, or Liquefied Petroleum Gas Production and/or"
+    }
+  ],
+  "Industry Group 493: Combination Electric And Gas, And Other Utility": [
+    {
+      "Code": "4931",
+      "Name": "Electric and Other Services Combined"
+    },
+    {
+      "Code": "4932",
+      "Name": "Gas and Other Services Combined"
+    },
+    {
+      "Code": "4939",
+      "Name": "Combination Utilities, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 494: Water Supply": [
+    {
+      "Code": "4941",
+      "Name": "Water Supply"
+    }
+  ],
+  "Industry Group 495: Sanitary Services": [
+    {
+      "Code": "4952",
+      "Name": "Sewerage Systems"
+    },
+    {
+      "Code": "4953",
+      "Name": "Refuse Systems"
+    },
+    {
+      "Code": "4959",
+      "Name": "Sanitary Services, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 496: Steam And Air-conditioning Supply": [
+    {
+      "Code": "4961",
+      "Name": "Steam and Air-Conditioning Supply"
+    }
+  ],
+  "Industry Group 497: Irrigation Systems": [
+    {
+      "Code": "4971",
+      "Name": "Irrigation Systems"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 49: Electric, Gas, And Sanitary Services
+Fetching content for: Major Group 50: Wholesale Trade-durable Goods, URL: https://www.osha.gov/data/sic-manual/major-group-50
+{
+  "Major Group 50: Wholesale Trade-durable Goods": {
+    "Description": "This major group includes establishments primarily engaged in the wholesale distribution of durable goods. Industry Group 501: Motor Vehicles And Motor Vehicle Parts And Supplies"
+  },
+  "Industry Group 502: Furniture And Home Furnishings": [
+    {
+      "Code": "5021",
+      "Name": "Furniture"
+    },
+    {
+      "Code": "5023",
+      "Name": "Home furnishings"
+    }
+  ],
+  "Industry Group 503: Lumber And Other Construction Materials": [
+    {
+      "Code": "5031",
+      "Name": "Lumber, Plywood, Millwork, and Wood Panels"
+    },
+    {
+      "Code": "5032",
+      "Name": "Brick, Stone, and Related Construction Materials"
+    },
+    {
+      "Code": "5033",
+      "Name": "Roofing, Siding, and Insulation Materials"
+    },
+    {
+      "Code": "5039",
+      "Name": "Construction Materials, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 504: Professional And Commercial Equipment And Supplies": [
+    {
+      "Code": "5043",
+      "Name": "Photographic Equipment and Supplies"
+    },
+    {
+      "Code": "5044",
+      "Name": "Office Equipment"
+    },
+    {
+      "Code": "5045",
+      "Name": "Computers and Computer Peripheral Equipment and Software"
+    },
+    {
+      "Code": "5046",
+      "Name": "Commercial Equipment, Not Elsewhere Classified"
+    },
+    {
+      "Code": "5047",
+      "Name": "Medical, Dental, and Hospital Equipment and Supplies"
+    },
+    {
+      "Code": "5048",
+      "Name": "Ophthalmic Goods"
+    },
+    {
+      "Code": "5049",
+      "Name": "Professional Equipment and Supplies, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 505: Metals And Minerals, Except Petroleum": [
+    {
+      "Code": "5051",
+      "Name": "Metals Service Centers and Offices"
+    },
+    {
+      "Code": "5052",
+      "Name": "Coal and Other Minerals and Ores"
+    }
+  ],
+  "Industry Group 506: Electrical Goods": [
+    {
+      "Code": "5063",
+      "Name": "Electrical Apparatus and Equipment Wiring Supplies, and Construction Materials"
+    },
+    {
+      "Code": "5064",
+      "Name": "Electrical Appliances, Television and Radio Sets"
+    },
+    {
+      "Code": "5065",
+      "Name": "Electronic Parts and Equipment, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 507: Hardware, And Plumbing And Heating Equipment": [
+    {
+      "Code": "5072",
+      "Name": "Hardware"
+    },
+    {
+      "Code": "5074",
+      "Name": "Plumbing and Heating Equipment and Supplies (Hydronics)"
+    },
+    {
+      "Code": "5075",
+      "Name": "Warm Air Heating and Air-Conditioning Equipment and Supplies"
+    },
+    {
+      "Code": "5078",
+      "Name": "Refrigeration Equipment and Supplies"
+    }
+  ],
+  "Industry Group 508: Machinery, Equipment, And Supplies": [
+    {
+      "Code": "5082",
+      "Name": "Construction and Mining (Except Petroleum) Machinery and Equipment"
+    },
+    {
+      "Code": "5083",
+      "Name": "Farm and Garden Machinery and Equipment"
+    },
+    {
+      "Code": "5084",
+      "Name": "Industrial Machinery and Equipment"
+    },
+    {
+      "Code": "5085",
+      "Name": "Industrial Supplies"
+    },
+    {
+      "Code": "5087",
+      "Name": "Service Establishment Equipment and Supplies"
+    },
+    {
+      "Code": "5088",
+      "Name": "Transportation Equipment and Supplies, Except Motor Vehicles"
+    }
+  ],
+  "Industry Group 509: Miscellaneous Durable Goods": [
+    {
+      "Code": "5091",
+      "Name": "Sporting and Recreational Goods and Supplies"
+    },
+    {
+      "Code": "5092",
+      "Name": "Toys and Hobby Goods and Supplies"
+    },
+    {
+      "Code": "5093",
+      "Name": "Scrap and Waste Materials"
+    },
+    {
+      "Code": "5094",
+      "Name": "Jewelry, Watches, Precious Stones, and Precious Metals"
+    },
+    {
+      "Code": "5099",
+      "Name": "Durable Goods, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 50: Wholesale Trade-durable Goods
+Fetching content for: Major Group 51: Wholesale Trade-non-durable Goods, URL: https://www.osha.gov/data/sic-manual/major-group-51
+{
+  "Major Group 51: Wholesale Trade-non-durable Goods": {
+    "Description": "This major group includes establishments primarily engaged in the wholesale distribution of non-durable goods. Industry Group 511: Paper And Paper Products"
+  },
+  "Industry Group 512: Drugs, Drug Proprietaries, And Druggists' Sundries": [
+    {
+      "Code": "5122",
+      "Name": "Drugs, Drug Proprietaries, and Druggists' Sundries"
+    }
+  ],
+  "Industry Group 513: Apparel, Piece Goods, And Notions": [
+    {
+      "Code": "5131",
+      "Name": "Piece Goods, Notions, and Other Dry Good"
+    },
+    {
+      "Code": "5136",
+      "Name": "Men's and Boy's Clothing and Furnishings"
+    },
+    {
+      "Code": "5137",
+      "Name": "Women's, Children's, and Infants' Clothing and Accessories"
+    },
+    {
+      "Code": "5139",
+      "Name": "Footwear"
+    }
+  ],
+  "Industry Group 514: Groceries And Related Products": [
+    {
+      "Code": "5141",
+      "Name": "Groceries, General Line"
+    },
+    {
+      "Code": "5142",
+      "Name": "Packaged Frozen Foods"
+    },
+    {
+      "Code": "5143",
+      "Name": "Dairy Products, Except Dried or Canned"
+    },
+    {
+      "Code": "5144",
+      "Name": "Poultry and Poultry Products"
+    },
+    {
+      "Code": "5145",
+      "Name": "Confectionery"
+    },
+    {
+      "Code": "5146",
+      "Name": "Fish and Seafoods"
+    },
+    {
+      "Code": "5147",
+      "Name": "Meats and Meat Products"
+    },
+    {
+      "Code": "5148",
+      "Name": "Fresh Fruits and Vegetables"
+    },
+    {
+      "Code": "5149",
+      "Name": "Groceries and Related Products, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 515: Farm-product Raw Materials": [
+    {
+      "Code": "5153",
+      "Name": "Grain and Field Beans"
+    },
+    {
+      "Code": "5154",
+      "Name": "Livestock"
+    },
+    {
+      "Code": "5159",
+      "Name": "Farm-Product Raw Materials, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 516: Chemicals And Allied Products": [
+    {
+      "Code": "5162",
+      "Name": "Plastics Materials and Basic Forms and Shapes"
+    },
+    {
+      "Code": "5169",
+      "Name": "Chemicals and Allied Products, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 517: Petroleum And Petroleum Products": [
+    {
+      "Code": "5171",
+      "Name": "Petroleum Bulk stations and Terminals"
+    },
+    {
+      "Code": "5172",
+      "Name": "Petroleum and Petroleum Products Wholesalers, Except Bulk Stations and Terminals"
+    }
+  ],
+  "Industry Group 518: Beer, Wine, And Distilled Alcoholic Beverages": [
+    {
+      "Code": "5181",
+      "Name": "Beer and Ale"
+    },
+    {
+      "Code": "5182",
+      "Name": "Wine and Distilled Alcoholic Beverages"
+    }
+  ],
+  "Industry Group 519: Miscellaneous Non-durable Goods": [
+    {
+      "Code": "5191",
+      "Name": "Farm Supplies"
+    },
+    {
+      "Code": "5192",
+      "Name": "Books, Periodicals, and Newspapers"
+    },
+    {
+      "Code": "5193",
+      "Name": "Flowers, Nursery Stock, and Florists' Supplies"
+    },
+    {
+      "Code": "5194",
+      "Name": "Tobacco and Tobacco Products"
+    },
+    {
+      "Code": "5198",
+      "Name": "Paints, Varnishes, and Supplies"
+    },
+    {
+      "Code": "5199",
+      "Name": "Nondurable Goods, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 51: Wholesale Trade-non-durable Goods
+Fetching content for: Major Group 52: Building Materials, Hardware, Garden Supply, And Mobile Home Dealers, URL: https://www.osha.gov/data/sic-manual/major-group-52
+{
+  "Major Group 52: Building Materials, Hardware, Garden Supply, And Mobile Home Dealers": {
+    "Description": "This major group includes retail establishments primarily engaged in selling lumber and other building materials; paint, glass, and wallpaper; hardware; nursery stock; lawn and garden supplies; and mobile homes. It includes lumber and other building materials dealers and paint, glass, and wallpaper stores selling to the general public, even if sales to construction contractors account for a larger proportion of total sales. These establishments are known as retail in the trade. Establishments primarily selling these products for use exclusively by businesses or to other wholesalers are classified in Wholesale Trade."
+  },
+  "Industry Group 521: Lumber And Other Building Materials Dealers": [
+    {
+      "Code": "5211",
+      "Name": "Lumber and Other Building Materials Dealers"
+    }
+  ],
+  "Industry Group 523: Paint, Glass And Wallpaper Stores": [
+    {
+      "Code": "5231",
+      "Name": "Paint, Glass, and Wallpaper Stores"
+    }
+  ],
+  "Industry Group 525: Hardware Stores": [
+    {
+      "Code": "5251",
+      "Name": "Hardware Stores"
+    }
+  ],
+  "Industry Group 526: Retail Nurseries, Lawn And Garden Supply Stores": [
+    {
+      "Code": "5261",
+      "Name": "Retail Nurseries, Lawn and Garden Supply Stores"
+    }
+  ],
+  "Industry Group 527: Mobile Home Dealers": [
+    {
+      "Code": "5271",
+      "Name": "Mobile Home Dealers"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 52: Building Materials, Hardware, Garden Supply, And Mobile Home Dealers
+Fetching content for: Major Group 53: General Merchandise Stores, URL: https://www.osha.gov/data/sic-manual/major-group-53
+{
+  "Major Group 53: General Merchandise Stores": {
+    "Description": "This major group includes retail stores which sell a number of lines of merchandise, such as dry goods, apparel and accessories, furniture and home furnishings, small wares, hardware, and food. The stores included in this group are known by such names as department stores, variety stores, general merchandise stores, and general stores. Establishments primarily engaged in selling used general merchandise are classified in Industry Group 593, and those selling general merchandise by mail, vending machine, or direct selling are classified in Industry Group 596. Industry Group 531: Department Stores"
+  },
+  "Industry Group 533: Variety Stores": [
+    {
+      "Code": "5331",
+      "Name": "Variety Stores"
+    }
+  ],
+  "Industry Group 539: Miscellaneous General Merchandise Stores": [
+    {
+      "Code": "5399",
+      "Name": "Miscellaneous General Merchandise Stores"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 53: General Merchandise Stores
+Fetching content for: Major Group 54: Food Stores, URL: https://www.osha.gov/data/sic-manual/major-group-54
+{
+  "Major Group 54: Food Stores": {
+    "Description": "This major group includes retail stores primarily engaged in selling food for home preparation and consumption. Establishments primarily engaged in selling prepared foods and drinks for consumption on the premises are classified in Major Group 58, and stores primarily engaged in selling packaged beers and liquors are classified in Industry 5921. Industry Group 541: Grocery Stores"
+  },
+  "Industry Group 542: Meat And Fish (seafood) Markets, Including": [
+    {
+      "Code": "5421",
+      "Name": "Meat and Fish (Seafood) Markets, Including Freezer Provisioners"
+    }
+  ],
+  "Industry Group 543: Fruit And Vegetable Markets": [
+    {
+      "Code": "5431",
+      "Name": "Fruit and Vegetable Markets"
+    }
+  ],
+  "Industry Group 544: Candy, Nut, And Confectionery Stores": [
+    {
+      "Code": "5441",
+      "Name": "Candy, Nut, and Confectionery Stores"
+    }
+  ],
+  "Industry Group 545: Dairy Products Stores": [
+    {
+      "Code": "5451",
+      "Name": "Dairy Products Stores"
+    }
+  ],
+  "Industry Group 546: Retail Bakeries": [
+    {
+      "Code": "5461",
+      "Name": "Retail Bakeries"
+    }
+  ],
+  "Industry Group 549: Miscellaneous Food Stores": [
+    {
+      "Code": "5499",
+      "Name": "Miscellaneous Food Stores"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 54: Food Stores
+Fetching content for: Major Group 55: Automotive Dealers And Gasoline Service Stations, URL: https://www.osha.gov/data/sic-manual/major-group-55
+{
+  "Major Group 55: Automotive Dealers And Gasoline Service Stations": {
+    "Description": "This major group includes retail dealers selling new and used automobiles, boats, recreational vehicles, utility trailers, and motorcycles including mopeds; those selling new automobile parts and accessories; and gasoline service stations. Automobile repair shops maintained by establishments engaged in the sale of new automobiles are also included. Establishments primarily engaged in selling used automobile parts are classified in Wholesale Trade, Industry 5015. Industry Group 551: Motor Vehicle Dealers (new And Used)"
+  },
+  "Industry Group 552: Motor Vehicle Dealers (used Only)": [
+    {
+      "Code": "5521",
+      "Name": "Motor Vehicle Dealers (Used Only)"
+    }
+  ],
+  "Industry Group 553: Auto And Home Supply Stores": [
+    {
+      "Code": "5531",
+      "Name": "Auto and Home Supply Stores"
+    }
+  ],
+  "Industry Group 554: Gasoline Service Stations": [
+    {
+      "Code": "5541",
+      "Name": "Gasoline Service Stations"
+    }
+  ],
+  "Industry Group 555: Boat Dealers": [
+    {
+      "Code": "5551",
+      "Name": "Boat Dealers"
+    }
+  ],
+  "Industry Group 556: Recreational Vehicle Dealers": [
+    {
+      "Code": "5561",
+      "Name": "Recreational Vehicle Dealers"
+    }
+  ],
+  "Industry Group 557: Motorcycle Dealers": [
+    {
+      "Code": "5571",
+      "Name": "Motorcycle Dealers"
+    }
+  ],
+  "Industry Group 559: Automotive Dealers, Not Elsewhere Classified": [
+    {
+      "Code": "5599",
+      "Name": "Automotive Dealers, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 55: Automotive Dealers And Gasoline Service Stations
+Fetching content for: Major Group 56: Apparel And Accessory Stores, URL: https://www.osha.gov/data/sic-manual/major-group-56
+{
+  "Major Group 56: Apparel And Accessory Stores": {
+    "Description": "This major group includes retail stores primarily engaged in selling new clothing, shoes, hats, underwear, and related articles for personal wear and adornment. Furriers and custom tailors carrying stocks of materials are included. Industry Group 561: Men's And Boys' Clothing And Accessory Stores"
+  },
+  "Industry Group 562: Women's Clothing Stores": [
+    {
+      "Code": "5621",
+      "Name": "Women's Clothing Stores"
+    }
+  ],
+  "Industry Group 563: Women's Accessory And Specialty Stores": [
+    {
+      "Code": "5632",
+      "Name": "Women's Accessory and Specialty Stores"
+    }
+  ],
+  "Industry Group 564: Children's And Infants' Wear Stores": [
+    {
+      "Code": "5641",
+      "Name": "Children's and Infants' Wear Stores"
+    }
+  ],
+  "Industry Group 565: Family Clothing Stores": [
+    {
+      "Code": "5651",
+      "Name": "Family Clothing Stores"
+    }
+  ],
+  "Industry Group 566: Shoe Stores": [
+    {
+      "Code": "5661",
+      "Name": "Shoe Stores"
+    }
+  ],
+  "Industry Group 569: Miscellaneous Apparel And Accessory Stores": [
+    {
+      "Code": "5699",
+      "Name": "Miscellaneous Apparel and Accessory Stores"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 56: Apparel And Accessory Stores
+Fetching content for: Major Group 57: Home Furniture, Furnishings, And Equipment Stores, URL: https://www.osha.gov/data/sic-manual/major-group-57
+{
+  "Major Group 57: Home Furniture, Furnishings, And Equipment Stores": {
+    "Description": "This major group includes retail stores selling goods used for furnishing the home, such as furniture, floor coverings, draperies, glass and chinaware, domestic stoves, refrigerators, and other household electrical and gas appliances. Establishments selling electrical and gas appliances are included in this group only if the major part of their sales consists of articles for home use. These stores may also repair household appliances, radios, televisions, and stereo equipment, but establishments primarily engaged in repair of these products are classified in Division I, Services. Dealers primarily engaged in selling antique and secondhand furniture are classified in Industry Group 593. Stores furnishing interior decorator service are classified according to the merchandise handled. Industry Group 571: Home Furniture And Furnishings Stores"
+  },
+  "Industry Group 572: Household Appliance Stores": [
+    {
+      "Code": "5722",
+      "Name": "Household Appliance Stores"
+    }
+  ],
+  "Industry Group 573: Radio, Television, Consumer Electronics, And Music Stores": [
+    {
+      "Code": "5731",
+      "Name": "Radio, Television, and Consumer Electronics Stores"
+    },
+    {
+      "Code": "5734",
+      "Name": "Computer and Computer Software Stores"
+    },
+    {
+      "Code": "5735",
+      "Name": "Record and Prerecorded Tape Stores"
+    },
+    {
+      "Code": "5736",
+      "Name": "Musical Instrument Stores"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 57: Home Furniture, Furnishings, And Equipment Stores
+Fetching content for: Major Group 58: Eating And Drinking Places, URL: https://www.osha.gov/data/sic-manual/major-group-58
+{
+  "Major Group 58: Eating And Drinking Places": {
+    "Description": "This major group includes retail establishments selling prepared foods and drinks for consumption on the premises; and also lunch counters and refreshment stands selling prepared foods and drinks for immediate consumption. Restaurants, lunch counters, and drinking places operated as a subordinate service facility by other establishments are not included in this industry, unless they are operated as leased departments by outside operators. Thus, restaurants and lunch counters operated by hotels are classified in Services, Major Group 70; those operated by department stores in Major Group 53. Bars and restaurants owned by and operated for members of civic, social, and fraternal associations only are classified in Industry 8641. Mobile food and dairy wagons are classified in Industry 5963. Industry Group 581: Eating And Drinking Places"
+  }
+}
+Successfully fetched and processed content for Major Group 58: Eating And Drinking Places
+Fetching content for: Major Group 59: Miscellaneous Retail, URL: https://www.osha.gov/data/sic-manual/major-group-59
+{
+  "Major Group 59: Miscellaneous Retail": {
+    "Description": "This major group includes retail establishments, not elsewhere classified. These establishments fall into the following categories: drug stores, liquor stores, used merchandise stores, miscellaneous shopping goods stores, non-store retailers, fuel dealers, and miscellaneous retail stores, not elsewhere classified. Industry Group 591: Drug Stores And Proprietary Stores"
+  },
+  "Industry Group 592: Liquor Stores": [
+    {
+      "Code": "5921",
+      "Name": "Liquor Stores"
+    }
+  ],
+  "Industry Group 593: Used Merchandise Stores": [
+    {
+      "Code": "5932",
+      "Name": "Used Merchandise Stores"
+    }
+  ],
+  "Industry Group 594: Miscellaneous Shopping Goods Stores": [
+    {
+      "Code": "5941",
+      "Name": "Sporting Goods Stores and Bicycle Shops"
+    },
+    {
+      "Code": "5942",
+      "Name": "Book Stores"
+    },
+    {
+      "Code": "5943",
+      "Name": "Stationery Stores"
+    },
+    {
+      "Code": "5944",
+      "Name": "Jewelry Stores"
+    },
+    {
+      "Code": "5945",
+      "Name": "Hobby, Toy, and Game Shops"
+    },
+    {
+      "Code": "5946",
+      "Name": "Camera and Photographic Supply Stores"
+    },
+    {
+      "Code": "5947",
+      "Name": "Gift, Novelty, and Souvenir Shops"
+    },
+    {
+      "Code": "5948",
+      "Name": "Luggage and Leather Goods Stores"
+    },
+    {
+      "Code": "5949",
+      "Name": "Sewing, Needlework, and Piece Goods Stores"
+    }
+  ],
+  "Industry Group 596: Nonstore Retailers": [
+    {
+      "Code": "5961",
+      "Name": "Catalog and Mail-Order Houses"
+    },
+    {
+      "Code": "5962",
+      "Name": "Automatic Merchandising Machine Operators"
+    },
+    {
+      "Code": "5963",
+      "Name": "Direct Selling Establishments"
+    }
+  ],
+  "Industry Group 598: Fuel Dealers": [
+    {
+      "Code": "5983",
+      "Name": "Fuel Oil Dealers"
+    },
+    {
+      "Code": "5984",
+      "Name": "Liquefied Petroleum Gas (Bottled Gas) Dealers"
+    },
+    {
+      "Code": "5989",
+      "Name": "Fuel Dealers, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 599: Retail Stores, Not Elsewhere Classified": [
+    {
+      "Code": "5992",
+      "Name": "Florists"
+    },
+    {
+      "Code": "5993",
+      "Name": "Tobacco Stores and Stands"
+    },
+    {
+      "Code": "5994",
+      "Name": "News Dealers and Newsstands"
+    },
+    {
+      "Code": "5995",
+      "Name": "Optical Goods Stores"
+    },
+    {
+      "Code": "5999",
+      "Name": "Miscellaneous Retail Stores, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 59: Miscellaneous Retail
+Fetching content for: Major Group 60: Depository Institutions, URL: https://www.osha.gov/data/sic-manual/major-group-60
+{
+  "Major Group 60: Depository Institutions": {
+    "Description": "This major group includes institutions that are engaged in deposit banking or closely related functions, including fiduciary activities. Industry Group 601: Central Reserve Depository Institutions"
+  },
+  "Industry Group 602: Commercial Banks": [
+    {
+      "Code": "6021",
+      "Name": "National Commercial Banks"
+    },
+    {
+      "Code": "6022",
+      "Name": "State Commercial Banks"
+    },
+    {
+      "Code": "6029",
+      "Name": "Commercial Banks, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 603: Savings Institutions": [
+    {
+      "Code": "6035",
+      "Name": "Savings Institutions, Federally Chartered"
+    },
+    {
+      "Code": "6036",
+      "Name": "Savings Institutions, Not Federally Chartered"
+    }
+  ],
+  "Industry Group 606: Credit Unions": [
+    {
+      "Code": "6061",
+      "Name": "Credit Unions, Federally Chartered"
+    },
+    {
+      "Code": "6062",
+      "Name": "Credit Unions, Not Federally Chartered"
+    }
+  ],
+  "Industry Group 608: Foreign Banking And Branches And Agencies Of": [
+    {
+      "Code": "6081",
+      "Name": "Branches and Agencies of Foreign Banks"
+    },
+    {
+      "Code": "6082",
+      "Name": "Foreign Trade and International Banking Institutions"
+    }
+  ],
+  "Industry Group 609: Functions Related To Depository Banking": [
+    {
+      "Code": "6091",
+      "Name": "Non-deposit Trust Facilities"
+    },
+    {
+      "Code": "6099",
+      "Name": "Functions Related to Depository Banking, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 60: Depository Institutions
+Fetching content for: Major Group 61: Non-depository Credit Institutions, URL: https://www.osha.gov/data/sic-manual/major-group-61
+{
+  "Major Group 61: Non-depository Credit Institutions": {
+    "Description": "This major group includes establishments engaged in extending credit in the form of loans, but not engaged in deposit banking. Industry Group 611: Federal And Federally-sponsored Credit Agencies"
+  },
+  "Industry Group 614: Personal Credit Institutions": [
+    {
+      "Code": "6141",
+      "Name": "Personal Credit Institutions"
+    }
+  ],
+  "Industry Group 615: Business Credit Institutions": [
+    {
+      "Code": "6153",
+      "Name": "Short-Term Business Credit Institutions, Except Agricultural"
+    },
+    {
+      "Code": "6159",
+      "Name": "Miscellaneous business Credit Institutions"
+    }
+  ],
+  "Industry Group 616: Mortgage Bankers And Brokers": [
+    {
+      "Code": "6162",
+      "Name": "Mortgage Bankers and Loan Correspondents"
+    },
+    {
+      "Code": "6163",
+      "Name": "Loan Brokers"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 61: Non-depository Credit Institutions
+Fetching content for: Major Group 62: Security And Commodity Brokers, Dealers, Exchanges, And Services, URL: https://www.osha.gov/data/sic-manual/major-group-62
+{
+  "Major Group 62: Security And Commodity Brokers, Dealers, Exchanges, And Services": {
+    "Description": "This major group includes establishments engaged in the underwriting, purchase, sale, or brokerage of securities and other financial contracts on their own account or for the account of others; and exchanges, exchange clearinghouses, and other services allied with the exchange of securities and commodities. Industry Group 621: Security Brokers, Dealers, And Flotation"
+  },
+  "Industry Group 622: Commodity Contracts Brokers And Dealers": [
+    {
+      "Code": "6221",
+      "Name": "Commodity Contracts Brokers and Dealers"
+    }
+  ],
+  "Industry Group 623: Security And Commodity Exchanges": [
+    {
+      "Code": "6231",
+      "Name": "Security and Commodity Exchanges"
+    }
+  ],
+  "Industry Group 628: Services Allied With The Exchange Of Securities": [
+    {
+      "Code": "6282",
+      "Name": "Investment Advice"
+    },
+    {
+      "Code": "6289",
+      "Name": "Services Allied With the Exchange of Securities or Commodities, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 62: Security And Commodity Brokers, Dealers, Exchanges, And Services
+Fetching content for: Major Group 63: Insurance Carriers, URL: https://www.osha.gov/data/sic-manual/major-group-63
+{
+  "Major Group 63: Insurance Carriers": {
+    "Description": "This major group includes carriers of insurance of all types, including reinsurance. Agents and brokers dealing in insurance and organizations rendering services to insurance carriers or to policy holders are classified in Major Group 64. Industry Group 631: Life Insurance"
+  },
+  "Industry Group 632: Accident And Health Insurance And Medical": [
+    {
+      "Code": "6321",
+      "Name": "Accident and Health Insurance"
+    },
+    {
+      "Code": "6324",
+      "Name": "Hospital and Medical Service Plans"
+    }
+  ],
+  "Industry Group 633: Fire, Marine, And Casualty Insurance": [
+    {
+      "Code": "6331",
+      "Name": "Fire, Marine, and Casualty Insurance"
+    }
+  ],
+  "Industry Group 635: Surety Insurance": [
+    {
+      "Code": "6351",
+      "Name": "Surety Insurance"
+    }
+  ],
+  "Industry Group 636: Title Insurance": [
+    {
+      "Code": "6361",
+      "Name": "Title Insurance"
+    }
+  ],
+  "Industry Group 637: Pension, Health, And Welfare Funds": [
+    {
+      "Code": "6371",
+      "Name": "Pension, Health, and Welfare Funds"
+    }
+  ],
+  "Industry Group 639: Insurance Carriers, Not Elsewhere Classified": [
+    {
+      "Code": "6399",
+      "Name": "Insurance Carriers, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 63: Insurance Carriers
+Fetching content for: Major Group 64: Insurance Agents, Brokers, And Service, URL: https://www.osha.gov/data/sic-manual/major-group-64
+{
+  "Major Group 64: Insurance Agents, Brokers, And Service": {
+    "Description": "This major group includes agents and brokers dealing in insurance, and also organizations offering services to insurance companies and to policy holders. Industry Group 641: Insurance Agents, Brokers, And Service"
+  }
+}
+Successfully fetched and processed content for Major Group 64: Insurance Agents, Brokers, And Service
+Fetching content for: Major Group 65: Real Estate, URL: https://www.osha.gov/data/sic-manual/major-group-65
+{
+  "Major Group 65: Real Estate": {
+    "Description": "This major group includes real estate operators, and owners and lessors of real property, as well as buyers, sellers, developers, agents, and brokers. Establishments primarily engaged in the construction of buildings for sale (operative builders) are classified in Industry 1531. Industry Group 651: Real Estate Operators (except Developers) And Lessors"
+  },
+  "Industry Group 653: Real Estate Agents And Managers": [
+    {
+      "Code": "6531",
+      "Name": "Real Estate Agents and Managers"
+    }
+  ],
+  "Industry Group 654: Title Abstract Offices": [
+    {
+      "Code": "6541",
+      "Name": "Title Abstract Offices"
+    }
+  ],
+  "Industry Group 655: Land Subdividers And Developers": [
+    {
+      "Code": "6552",
+      "Name": "Land Subdividers and Developers, Except Cemeteries"
+    },
+    {
+      "Code": "6553",
+      "Name": "Cemetery Subdividers and Developers"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 65: Real Estate
+Fetching content for: Major Group 67: Holding And Other Investment Offices, URL: https://www.osha.gov/data/sic-manual/major-group-67
+{
+  "Major Group 67: Holding And Other Investment Offices": {
+    "Description": "This major group includes investment trusts, investment companies, holding companies, and miscellaneous investment offices. Industry Group 671: Holding Offices"
+  },
+  "Industry Group 672: Investment Offices": [
+    {
+      "Code": "6722",
+      "Name": "Management Investment Offices, Open-End"
+    },
+    {
+      "Code": "6726",
+      "Name": "Unit Investment Trusts, Face-Amount Certificate Offices, and Closed-End Management Investment Offices"
+    }
+  ],
+  "Industry Group 673: Trusts": [
+    {
+      "Code": "6732",
+      "Name": "Educational, Religious, and Charitable Trusts"
+    },
+    {
+      "Code": "6733",
+      "Name": "Trusts, Except Educational, Religious, and Charitable"
+    }
+  ],
+  "Industry Group 679: Miscellaneous Investing": [
+    {
+      "Code": "6792",
+      "Name": "Oil Royalty Traders"
+    },
+    {
+      "Code": "6794",
+      "Name": "Patent Owners and Lessors"
+    },
+    {
+      "Code": "6798",
+      "Name": "Real Estate Investment Trusts"
+    },
+    {
+      "Code": "6799",
+      "Name": "Investors, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 67: Holding And Other Investment Offices
+Fetching content for: Major Group 70: Hotels, Rooming Houses, Camps, And Other Lodging Places, URL: https://www.osha.gov/data/sic-manual/major-group-70
+{
+  "Major Group 70: Hotels, Rooming Houses, Camps, And Other Lodging Places": {
+    "Description": "This major group includes commercial and noncommercial establishments engaged in furnishing lodging, or lodging and meals, and camping space and camping facilities. Industry Group 701: Hotels And Motels"
+  },
+  "Industry Group 702: Rooming And Boarding Houses": [
+    {
+      "Code": "7021",
+      "Name": "Rooming and Boarding Houses"
+    }
+  ],
+  "Industry Group 703: Camps And Recreational Vehicle Parks": [
+    {
+      "Code": "7032",
+      "Name": "Sporting and Recreational Camps"
+    },
+    {
+      "Code": "7033",
+      "Name": "Recreational Vehicle Parks and Campsites"
+    }
+  ],
+  "Industry Group 704: Organization Hotels And Lodging Houses, On": [
+    {
+      "Code": "7041",
+      "Name": "Organization Hotels and Lodging Houses, on Membership Basis"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 70: Hotels, Rooming Houses, Camps, And Other Lodging Places
+Fetching content for: Major Group 72: Personal Services, URL: https://www.osha.gov/data/sic-manual/major-group-72
+{
+  "Major Group 72: Personal Services": {
+    "Description": "This major group includes establishments primarily engaged in providing services generally to individuals, such as laundries, drycleaning plants, portrait photographic studios, and beauty and barber shops. Also included are establishments operating as industrial launderers and those primarily engaged in providing linen supply services to commercial and business establishments. Industry Group 721: Laundry, Cleaning, And Garment Services"
+  },
+  "Industry Group 722: Photographic Studios, Portrait": [
+    {
+      "Code": "7221",
+      "Name": "Photographic Studios, Portrait"
+    }
+  ],
+  "Industry Group 723: Beauty Shops": [
+    {
+      "Code": "7231",
+      "Name": "Beauty Shops"
+    }
+  ],
+  "Industry Group 724: Barber Shops": [
+    {
+      "Code": "7241",
+      "Name": "Barber Shops"
+    }
+  ],
+  "Industry Group 725: Shoe Repair Shops And Shoeshine Parlors": [
+    {
+      "Code": "7251",
+      "Name": "Shoe Repair Shops and Shoeshine Parlors"
+    }
+  ],
+  "Industry Group 726: Funeral Service And Crematories": [
+    {
+      "Code": "7261",
+      "Name": "Funeral Service and Crematories"
+    }
+  ],
+  "Industry Group 729: Miscellaneous Personal Services": [
+    {
+      "Code": "7291",
+      "Name": "Tax Return Preparation Services"
+    },
+    {
+      "Code": "7299",
+      "Name": "Miscellaneous Personal Services, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 72: Personal Services
+Fetching content for: Major Group 73: Business Services, URL: https://www.osha.gov/data/sic-manual/major-group-73
+{
+  "Major Group 73: Business Services": {
+    "Description": "This major group includes establishments primarily engaged in rendering services, not elsewhere classified, to business establishments on a contract or fee basis, such as advertising, credit reporting, collection of claims, mailing, reproduction, stenographic, news syndicates, computer programming, photocopying, duplicating, data processing, services to buildings, and help supply services. Establishments primarily engaged in providing engineering, accounting, research, management, and related services are classified in Major Group 87. Establishments which provide specialized services closely allied to activities covered in other divisions are classified in such divisions. Industry Group 731: Advertising"
+  },
+  "Industry Group 732: Consumer Credit Reporting Agencies, Mercantile": [
+    {
+      "Code": "7322",
+      "Name": "Adjustment and Collection Services"
+    },
+    {
+      "Code": "7323",
+      "Name": "Credit Reporting Services"
+    }
+  ],
+  "Industry Group 733: Mailing, Reproduction, Commercial Art And Photography, and Stenographic Services": [
+    {
+      "Code": "7331",
+      "Name": "Direct Mail Advertising Services"
+    },
+    {
+      "Code": "7334",
+      "Name": "Photocopying and Duplicating Services"
+    },
+    {
+      "Code": "7335",
+      "Name": "Commercial Photography"
+    },
+    {
+      "Code": "7336",
+      "Name": "Commercial Art and Graphic Design"
+    },
+    {
+      "Code": "7338",
+      "Name": "Secretarial and Court Reporting Services"
+    }
+  ],
+  "Industry Group 734: Services To Dwellings And Other Buildings": [
+    {
+      "Code": "7342",
+      "Name": "Disinfecting and Pest Control Services"
+    },
+    {
+      "Code": "7349",
+      "Name": "Building Cleaning and Maintenance Services, Not Elsewhere"
+    }
+  ],
+  "Industry Group 735: Miscellaneous Equipment Rental And Leasing": [
+    {
+      "Code": "7352",
+      "Name": "Medical Equipment Rental and Leasing"
+    },
+    {
+      "Code": "7353",
+      "Name": "Heavy Construction Equipment Rental and Leasing"
+    },
+    {
+      "Code": "7359",
+      "Name": "Equipment Rental and Leasing, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 736: Personnel Supply Services": [
+    {
+      "Code": "7361",
+      "Name": "Employment Agencies"
+    },
+    {
+      "Code": "7363",
+      "Name": "Help Supply Services"
+    }
+  ],
+  "Industry Group 737: Computer Programming, Data Processing, And Other Computer Related Services": [
+    {
+      "Code": "7371",
+      "Name": "Computer Programming Services"
+    },
+    {
+      "Code": "7372",
+      "Name": "Prepackaged Software"
+    },
+    {
+      "Code": "7373",
+      "Name": "Computer Integrated Systems Design"
+    },
+    {
+      "Code": "7374",
+      "Name": "Computer Processing and Data Preparation and Processing Services"
+    },
+    {
+      "Code": "7375",
+      "Name": "Information Retrieval Services"
+    },
+    {
+      "Code": "7376",
+      "Name": "Computer Facilities Management Services"
+    },
+    {
+      "Code": "7377",
+      "Name": "Computer Rental and Leasing"
+    },
+    {
+      "Code": "7378",
+      "Name": "Computer Maintenance and Repair"
+    },
+    {
+      "Code": "7379",
+      "Name": "Computer Related Services, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 738: Miscellaneous Business Services": [
+    {
+      "Code": "7381",
+      "Name": "Detective, Guard, and Armored Car Services"
+    },
+    {
+      "Code": "7382",
+      "Name": "Security Systems Services"
+    },
+    {
+      "Code": "7383",
+      "Name": "News Syndicates"
+    },
+    {
+      "Code": "7384",
+      "Name": "Photofinishing Laboratories"
+    },
+    {
+      "Code": "7389",
+      "Name": "Business Services, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 73: Business Services
+Fetching content for: Major Group 75: Automotive Repair, Services, And Parking, URL: https://www.osha.gov/data/sic-manual/major-group-75
+{
+  "Major Group 75: Automotive Repair, Services, And Parking": {
+    "Description": "This major group includes establishments primarily engaged in furnishing automotive repair, rental, leasing, and parking services to the general public. Similar facilities owned and operated by concerns for their own use and not for the general public are treated as auxiliary establishments. Establishments primarily engaged in finance leasing of passenger cars and trucks are classified in Finance, Industry 6159. Automotive repair shops operated by establishments engaged in the sale of new automobiles are classified in Retail Trade, Industry 5511; and those operated by gasoline service stations are classified in Retail Trade, Industry 5541. Repair shops of railroad companies are classified in Railroad Transportation, Major Group 40; and establishments repairing ships and boats are classified in Manufacturing, Industry Group 373. Industry Group 751: Automotive Rental And Leasing, Without Drivers"
+  },
+  "Industry Group 752: Automobile Parking": [
+    {
+      "Code": "7521",
+      "Name": "Automobile Parking"
+    }
+  ],
+  "Industry Group 753: Automotive Repair Shops": [
+    {
+      "Code": "7532",
+      "Name": "Top, Body, and Upholstery Repair Shops and Paint Shops"
+    },
+    {
+      "Code": "7533",
+      "Name": "Automotive Exhaust System Repair Shops"
+    },
+    {
+      "Code": "7534",
+      "Name": "Tire Retreading and Repair Shops"
+    },
+    {
+      "Code": "7536",
+      "Name": "Automotive Glass Replacement Shops"
+    },
+    {
+      "Code": "7537",
+      "Name": "Automotive Transmission Repair Shops"
+    },
+    {
+      "Code": "7538",
+      "Name": "General Automotive Repair Shops"
+    },
+    {
+      "Code": "7539",
+      "Name": "Automotive Repair Shops, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 754: Automotive Services, Except Repair": [
+    {
+      "Code": "7542",
+      "Name": "Carwashes"
+    },
+    {
+      "Code": "7549",
+      "Name": "Automotive Services, Except Repair and Carwashes"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 75: Automotive Repair, Services, And Parking
+Fetching content for: Major Group 76: Miscellaneous Repair Services, URL: https://www.osha.gov/data/sic-manual/major-group-76
+{
+  "Major Group 76: Miscellaneous Repair Services": {
+    "Description": "This major group includes establishments engaged in miscellaneous repair services. It does not include some repair services of which the most important are: repair to structures, which is classified in Construction, Division C; electronic computer and computer peripheral equipment repair, which is classified in Industry 7378; automotive repair, which is classified in Industry Group 753; clothing repair, which is classified in Industry 7219; and shoe repair, which is classified in Industry 7251. Industry Group 762: Electrical Repair Shops"
+  },
+  "Industry Group 763: Watch, Clock, And Jewelry Repair": [
+    {
+      "Code": "7631",
+      "Name": "Watch, Clock, and Jewelry Repair"
+    }
+  ],
+  "Industry Group 764: Reupholstery And Furniture Repair": [
+    {
+      "Code": "7641",
+      "Name": "Reupholstery and Furniture Repair"
+    }
+  ],
+  "Industry Group 769: Miscellaneous Repair Shops And Related Services": [
+    {
+      "Code": "7692",
+      "Name": "Welding Repair"
+    },
+    {
+      "Code": "7694",
+      "Name": "Armature Rewinding Shops"
+    },
+    {
+      "Code": "7699",
+      "Name": "Repair Shops and Related Services, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 76: Miscellaneous Repair Services
+Fetching content for: Major Group 78: Motion Pictures, URL: https://www.osha.gov/data/sic-manual/major-group-78
+{
+  "Major Group 78: Motion Pictures": {
+    "Description": "This major group includes establishments producing and distributing motion pictures, exhibiting motion pictures in commercially operated theaters, and furnishing services to the motion picture industry. The term motion pictures, as used in this major group, includes similar productions for television or other media using film, tape, or other means. Industry Group 781: Motion Picture Production And Allied Services"
+  },
+  "Industry Group 782: Motion Picture Distribution And Allied Services": [
+    {
+      "Code": "7822",
+      "Name": "Motion Picture and Video Tape Distribution"
+    },
+    {
+      "Code": "7829",
+      "Name": "Services Allied to Motion Picture Distribution"
+    }
+  ],
+  "Industry Group 783: Motion Picture Theaters": [
+    {
+      "Code": "7832",
+      "Name": "Motion Picture Theaters, Except Drive-In"
+    },
+    {
+      "Code": "7833",
+      "Name": "Drive-In Motion Picture Theaters"
+    }
+  ],
+  "Industry Group 784: Video Tape Rental": [
+    {
+      "Code": "7841",
+      "Name": "Video Tape Rental"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 78: Motion Pictures
+Fetching content for: Major Group 79: Amusement And Recreation Services, URL: https://www.osha.gov/data/sic-manual/major-group-79
+{
+  "Major Group 79: Amusement And Recreation Services": {
+    "Description": "This major group includes establishments engaged in providing amusement or entertainment services, not elsewhere classified. Establishments primarily engaged in operating motion picture theaters are classified in Industry Group 783, and those operating museums, art galleries, arboreta, and botanical and zoological gardens are classified in Major Group 84. Industry Group 791: Dance Studios, Schools, And Halls"
+  },
+  "Industry Group 792: Theatrical Producers (except Motion Picture),": [
+    {
+      "Code": "7922",
+      "Name": "Theatrical Producers (Except Motion Picture) and Miscellaneous Theatrical Services"
+    },
+    {
+      "Code": "7929",
+      "Name": "Bands, Orchestras, Actors, and Other Entertainers and Entertainment Groups"
+    }
+  ],
+  "Industry Group 793: Bowling Centers": [
+    {
+      "Code": "7933",
+      "Name": "Bowling Centers"
+    }
+  ],
+  "Industry Group 794: Commercial Sports": [
+    {
+      "Code": "7941",
+      "Name": "Professional Sports Clubs and Promoters"
+    },
+    {
+      "Code": "7948",
+      "Name": "7948 Racing, Including Track Operation"
+    }
+  ],
+  "Industry Group 799: Miscellaneous Amusement And Recreation": [
+    {
+      "Code": "7991",
+      "Name": "Physical Fitness Facilities"
+    },
+    {
+      "Code": "7992",
+      "Name": "Public Golf Courses"
+    },
+    {
+      "Code": "7993",
+      "Name": "Coin-Operated Amusement Devices"
+    },
+    {
+      "Code": "7996",
+      "Name": "Amusement Parks"
+    },
+    {
+      "Code": "7997",
+      "Name": "Membership Sports and Recreation Clubs"
+    },
+    {
+      "Code": "7999",
+      "Name": "Amusement and Recreation Services, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 79: Amusement And Recreation Services
+Fetching content for: Major Group 80: Health Services, URL: https://www.osha.gov/data/sic-manual/major-group-80
+{
+  "Major Group 80: Health Services": {
+    "Description": "This major group includes establishments primarily engaged in furnishing medical, surgical, and other health services to persons. Establishments of associations or groups, such as Health Maintenance Organizations (HMOs), primarily engaged in providing medical or other health services to members are included, but those which limit their services to the provision of insurance against hospitalization or medical costs are classified in Insurance, Major Group 63. Hospices are also included in this major group and are classified according to the primary service provided. Industry groups 801 through 804 includes individual practitioners, group clinics in which a group of practitioners is associated for the purpose of carrying on their profession, and clinics which provide the same services through practitioners that are employees."
+  },
+  "Industry Group 801: Offices And Clinics Of Doctors Of Medicine": [
+    {
+      "Code": "8011",
+      "Name": "Offices and Clinics of Doctors of Medicine"
+    }
+  ],
+  "Industry Group 802: Offices And Clinics Of Dentists": [
+    {
+      "Code": "8021",
+      "Name": "Offices and Clinics of Dentists"
+    }
+  ],
+  "Industry Group 803: Offices And Clinics Of Doctors Of Osteopathy": [
+    {
+      "Code": "8031",
+      "Name": " Offices and Clinics of Doctors of Osteopathy"
+    }
+  ],
+  "Industry Group 804: Offices And Clinics Of Other Health Practitioners": [
+    {
+      "Code": "8041",
+      "Name": "Offices and Clinics of Chiropractors"
+    },
+    {
+      "Code": "8042",
+      "Name": "Offices and Clinics of Optometrists"
+    },
+    {
+      "Code": "8043",
+      "Name": "Offices and Clinics of Podiatrists"
+    },
+    {
+      "Code": "8049",
+      "Name": "Offices and Clinics of Health Practitioners, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 805: Nursing And Personal Care Facilities": [
+    {
+      "Code": "8051",
+      "Name": "Skilled Nursing Care Facilities"
+    },
+    {
+      "Code": "8052",
+      "Name": "Intermediate Care Facilities"
+    },
+    {
+      "Code": "8059",
+      "Name": "Nursing and Personal Care Facilities, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 806: Hospitals": [
+    {
+      "Code": "8062",
+      "Name": "General Medical and Surgical Hospitals"
+    },
+    {
+      "Code": "8063",
+      "Name": "Psychiatric Hospitals"
+    },
+    {
+      "Code": "8069",
+      "Name": "Specialty Hospitals, Except Psychiatric"
+    }
+  ],
+  "Industry Group 807: Medical And Dental Laboratories": [
+    {
+      "Code": "8071",
+      "Name": "Medical Laboratories"
+    },
+    {
+      "Code": "8072",
+      "Name": "Dental Laboratories"
+    }
+  ],
+  "Industry Group 808: Home Health Care Services": [
+    {
+      "Code": "8082",
+      "Name": "Home Health Care Services"
+    }
+  ],
+  "Industry Group 809: Miscellaneous Health And Allied Services, Not": [
+    {
+      "Code": "8092",
+      "Name": "Kidney Dialysis Centers"
+    },
+    {
+      "Code": "8093",
+      "Name": "Specialty Outpatient Facilities, Not Elsewhere Classified"
+    },
+    {
+      "Code": "8099",
+      "Name": "Health and Allied Services, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 80: Health Services
+Fetching content for: Major Group 81: Legal Services, URL: https://www.osha.gov/data/sic-manual/major-group-81
+{
+  "Major Group 81: Legal Services": {
+    "Description": "This major group includes establishments which are headed by members of the bar and are engaged in offering legal advice or legal services. Industry Group 811: Legal Services"
+  }
+}
+Successfully fetched and processed content for Major Group 81: Legal Services
+Fetching content for: Major Group 82: Educational Services, URL: https://www.osha.gov/data/sic-manual/major-group-82
+{
+  "Major Group 82: Educational Services": {
+    "Description": "This major group includes establishments providing academic or technical instruction. Also included are establishments providing educational services such as libraries, student exchange programs, and curriculum development. Schools for the instruction of beauticians and cosmetologists are classified in Industry 7231, and barber colleges are classified in Industry 7241. Establishments primarily engaged in providing job training for the unemployed, the underemployed, the handicapped, and to persons who have a job market disadvantage because of lack of education, job skill or experience are classified in Industry 8331. Industry Group 821: Elementary And Secondary Schools"
+  },
+  "Industry Group 822: Colleges, Universities, Professional Schools, And": [
+    {
+      "Code": "8221",
+      "Name": "Colleges, Universities, and Professional Schools"
+    },
+    {
+      "Code": "8222",
+      "Name": "Junior Colleges and Technical Institutes"
+    }
+  ],
+  "Industry Group 823: Libraries": [
+    {
+      "Code": "8231",
+      "Name": "Libraries"
+    }
+  ],
+  "Industry Group 824: Vocational Schools": [
+    {
+      "Code": "8243",
+      "Name": "Data Processing Schools"
+    },
+    {
+      "Code": "8244",
+      "Name": "Business and Secretarial Schools"
+    },
+    {
+      "Code": "8249",
+      "Name": "Vocational Schools, Not Elsewhere Classified"
+    }
+  ],
+  "Industry Group 829: Schools And Educational Services, Not Elsewhere": [
+    {
+      "Code": "8299",
+      "Name": "Schools and Educational Services, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 82: Educational Services
+Fetching content for: Major Group 83: Social Services, URL: https://www.osha.gov/data/sic-manual/major-group-83
+{
+  "Major Group 83: Social Services": {
+    "Description": "This major group includes establishments providing social services and rehabilitation services to those persons with social or personal problems requiring special services and to the handicapped and the disadvantaged. Also included are organizations soliciting funds to be used directly for these and related services. Establishments primarily engaged in providing health services are classified in Major Group 80; those providing legal services are classified in Industry 8111; and those providing educational services are classified in Major Group 82. Industry Group 832: Individual And Family Social Services"
+  },
+  "Industry Group 833: Job Training And Vocational Rehabilitation": [
+    {
+      "Code": "8331",
+      "Name": "Job Training and Vocational Rehabilitation Services"
+    }
+  ],
+  "Industry Group 835: Child Day Care Services": [
+    {
+      "Code": "8351",
+      "Name": "Child Day Care Services"
+    }
+  ],
+  "Industry Group 836: Residential Care": [
+    {
+      "Code": "8361",
+      "Name": "Residential Care"
+    }
+  ],
+  "Industry Group 839: Social Services, Not Elsewhere Classified": [
+    {
+      "Code": "8399",
+      "Name": "Social Services, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 83: Social Services
+Fetching content for: Major Group 84: Museums, Art Galleries, And Botanical And Zoological Gardens, URL: https://www.osha.gov/data/sic-manual/major-group-84
+{
+  "Major Group 84: Museums, Art Galleries, And Botanical And Zoological Gardens": {
+    "Description": "This major group includes museums, art galleries, arboreta, and botanical and zoological gardens. These establishments are often of historical, educational, or cultural interest. Industry Group 841: Museums And Art Galleries"
+  },
+  "Industry Group 842: Arboreta And Botanical Or Zoological Gardens": [
+    {
+      "Code": "8422",
+      "Name": "Arboreta and Botanical or Zoological Gardens"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 84: Museums, Art Galleries, And Botanical And Zoological Gardens
+Fetching content for: Major Group 86: Membership Organizations, URL: https://www.osha.gov/data/sic-manual/major-group-86
+{
+  "Major Group 86: Membership Organizations": {
+    "Description": "This major group includes organizations operating on a membership basis for the promotion of the interests of their members. Included are organizations such as trade associations; professional membership organizations; labor unions and similar labor organizations; and political and religious organizations. This major group does not include business establishments operated by membership organizations, which are classified according to their primary activity. Industry Group 861: Business Associations"
+  },
+  "Industry Group 862: Professional Membership Organizations": [
+    {
+      "Code": "8621",
+      "Name": "Professional Membership Organizations"
+    }
+  ],
+  "Industry Group 863: Labor Unions And Similar Labor Organizations": [
+    {
+      "Code": "8631",
+      "Name": "Labor Unions and Similar Labor Organizations"
+    }
+  ],
+  "Industry Group 864: Civic, Social, And Fraternal Associations": [
+    {
+      "Code": "8641",
+      "Name": "Civic, Social, and Fraternal Associations"
+    }
+  ],
+  "Industry Group 865: Political Organizations": [
+    {
+      "Code": "8651",
+      "Name": "Political Organizations"
+    }
+  ],
+  "Industry Group 866: Religious Organizations": [
+    {
+      "Code": "8661",
+      "Name": "Religious Organizations"
+    }
+  ],
+  "Industry Group 869: Membership Organizations, Not Elsewhere": [
+    {
+      "Code": "8699",
+      "Name": "Membership Organizations, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 86: Membership Organizations
+Fetching content for: Major Group 87: Engineering, Accounting, Research, Management, And Related Services, URL: https://www.osha.gov/data/sic-manual/major-group-87
+{
+  "Major Group 87: Engineering, Accounting, Research, Management, And Related Services": {
+    "Description": "This major group includes establishments primarily engaged in providing engineering, architectural, and surveying services; accounting, auditing, and bookkeeping services; research, development, and testing services; and management and public relations services. Industry Group 871: Engineering, Architectural, And Surveying"
+  },
+  "Industry Group 872: Accounting, Auditing, And Bookkeeping Services": [
+    {
+      "Code": "8721",
+      "Name": "Accounting, Auditing, and Bookkeeping Services"
+    }
+  ],
+  "Industry Group 873: Research, Development, And Testing Services": [
+    {
+      "Code": "8731",
+      "Name": "Commercial Physical and Biological Research"
+    },
+    {
+      "Code": "8732",
+      "Name": "Commercial Economic, Sociological, and Educational Research"
+    },
+    {
+      "Code": "8733",
+      "Name": "Noncommercial Research Organizations"
+    },
+    {
+      "Code": "8734",
+      "Name": "Testing Laboratories"
+    }
+  ],
+  "Industry Group 874: Management And Public Relations Services": [
+    {
+      "Code": "8741",
+      "Name": "Management Services"
+    },
+    {
+      "Code": "8742",
+      "Name": "Management Consulting Services"
+    },
+    {
+      "Code": "8743",
+      "Name": "Public Relations Services"
+    },
+    {
+      "Code": "8744",
+      "Name": "Facilities Support Management Services"
+    },
+    {
+      "Code": "8748",
+      "Name": "Business Consulting Services, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 87: Engineering, Accounting, Research, Management, And Related Services
+Fetching content for: Major Group 88: Private Households, URL: https://www.osha.gov/data/sic-manual/major-group-88
+{
+  "Major Group 88: Private Households": {
+    "Description": "This major group includes private households which employ workers who serve on or about the premises in occupations usually considered as domestic service. Households classified in this major group may employ individuals such as cooks, laundresses, maids, sitters, butlers, personal secretaries, and managers of personal affairs; and outside workers, such as gardeners, caretakers, and other maintenance workers. The households of farming establishments are classified in Agriculture, Division A; individuals or groups providing amusement and entertainment services are classified in Major Group 79; individuals or groups providing baby sitting services are classified in Industry 7299; and other day care services are classified in Industries 8322 and 8351. Industry Group 881: Private Households"
+  }
+}
+Successfully fetched and processed content for Major Group 88: Private Households
+Fetching content for: Major Group 89: Miscellaneous Services, URL: https://www.osha.gov/data/sic-manual/major-group-89
+{
+  "Major Group 89: Miscellaneous Services": {
+    "Description": "This major group includes miscellaneous services not elsewhere classified. Industry Group 899: Miscellaneous Services"
+  }
+}
+Successfully fetched and processed content for Major Group 89: Miscellaneous Services
+Fetching content for: Major Group 91: Executive, Legislative, And General Government, Except Finance, URL: https://www.osha.gov/data/sic-manual/major-group-91
+{
+  "Major Group 91: Executive, Legislative, And General Government, Except Finance": {
+    "Description": "This major group includes offices of executives, legislative bodies, and general government offices, not elsewhere classified. Industry Group 911: Executive Offices"
+  },
+  "Industry Group 912: Legislative Bodies": [
+    {
+      "Code": "9121",
+      "Name": "Legislative Bodies"
+    }
+  ],
+  "Industry Group 913: Executive And Legislative Offices Combined": [
+    {
+      "Code": "9131",
+      "Name": "Executive and Legislative Offices Combined"
+    }
+  ],
+  "Industry Group 919: General Government, Not Elsewhere Classified": [
+    {
+      "Code": "9199",
+      "Name": "General Government, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 91: Executive, Legislative, And General Government, Except Finance
+Fetching content for: Major Group 92: Justice, Public Order, And Safety, URL: https://www.osha.gov/data/sic-manual/major-group-92
+{
+  "Major Group 92: Justice, Public Order, And Safety": {
+    "Description": "This major group includes government establishments engaged in justice, public order and safety. Industry Group 921: Courts"
+  },
+  "Industry Group 922: Public Order And Safety": [
+    {
+      "Code": "9221",
+      "Name": "Police Protection"
+    },
+    {
+      "Code": "9222",
+      "Name": "Legal Counsel and Prosecution"
+    },
+    {
+      "Code": "9223",
+      "Name": "Correctional Institutions"
+    },
+    {
+      "Code": "9224",
+      "Name": "Fire Protection"
+    },
+    {
+      "Code": "9229",
+      "Name": "Public Order and Safety, Not Elsewhere Classified"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 92: Justice, Public Order, And Safety
+Fetching content for: Major Group 93: Public Finance, Taxation, And Monetary Policy, URL: https://www.osha.gov/data/sic-manual/major-group-93
+{
+  "Major Group 93: Public Finance, Taxation, And Monetary Policy": {
+    "Description": "This major group includes government establishments primarily engaged in public finance, taxation, and monetary policy. Industry Group 931: Public Finance, Taxation, And Monetary Policy"
+  }
+}
+Successfully fetched and processed content for Major Group 93: Public Finance, Taxation, And Monetary Policy
+Fetching content for: Major Group 94: Administration Of Human Resource Programs, URL: https://www.osha.gov/data/sic-manual/major-group-94
+{
+  "Major Group 94: Administration Of Human Resource Programs": {
+    "Description": "This major group includes government establishments primarily engaged in the administration of human resource programs. Industry Group 941: Administration Of Educational Programs"
+  },
+  "Industry Group 943: Administration Of Public Health Programs": [
+    {
+      "Code": "9431",
+      "Name": "Administration of Public Health Programs"
+    },
+    {
+      "Code": "9441",
+      "Name": "Administration of Social, Human Resource and Income Maintenance Programs"
+    }
+  ],
+  "Industry Group 945: Administration Of Veteran's Affairs, Except": [
+    {
+      "Code": "9451",
+      "Name": "Administration of Veterans' Affairs, Except Health and Insurance"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 94: Administration Of Human Resource Programs
+Fetching content for: Major Group 95: Administration Of Environmental Quality And Housing Programs, URL: https://www.osha.gov/data/sic-manual/major-group-95
+{
+  "Major Group 95: Administration Of Environmental Quality And Housing Programs": {
+    "Description": "This major group includes government establishments primarily engaged in the administration of environmental quality and housing programs. Industry Group 951: Administration Of Environmental Quality"
+  },
+  "Industry Group 953: Administration Of Housing And Urban": [
+    {
+      "Code": "9531",
+      "Name": "Administration of Housing Programs"
+    },
+    {
+      "Code": "9532",
+      "Name": "Administration of Urban Planning and Community and Rural Development"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 95: Administration Of Environmental Quality And Housing Programs
+Fetching content for: Major Group 96: Administration Of Economic Programs, URL: https://www.osha.gov/data/sic-manual/major-group-96
+{
+  "Major Group 96: Administration Of Economic Programs": {
+    "Description": "This major group includes government establishments primarily engaged in the administration of economic programs. Industry Group 961: Administration Of General Economic Programs"
+  },
+  "Industry Group 962: Regulation And Administration Of Transportation": [
+    {
+      "Code": "9621",
+      "Name": "Regulation and Administration of Transportation Programs"
+    }
+  ],
+  "Industry Group 963: Regulation And Administration Of": [
+    {
+      "Code": "9631",
+      "Name": "Regulation and Administration of Communications, Electric, Gas, and Other Utilities"
+    }
+  ],
+  "Industry Group 964: Regulation Of Agricultural Marketing And": [
+    {
+      "Code": "9641",
+      "Name": "Regulation of Agricultural Marketing and Commodities"
+    }
+  ],
+  "Industry Group 965: Regulation, Licensing, And Inspection Of": [
+    {
+      "Code": "9651",
+      "Name": "Regulation, Licensing, and Inspection of Miscellaneous Commercial Sectors"
+    }
+  ],
+  "Industry Group 966: Space Research And Technology": [
+    {
+      "Code": "9661",
+      "Name": "Space and Research and Technology"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 96: Administration Of Economic Programs
+Fetching content for: Major Group 97: National Security And International Affairs, URL: https://www.osha.gov/data/sic-manual/major-group-97
+{
+  "Major Group 97: National Security And International Affairs": {
+    "Description": "This major group includes government establishments primarily engaged in national security and international affairs. Industry Group 971: National Security"
+  },
+  "Industry Group 972: International Affairs": [
+    {
+      "Code": "9721",
+      "Name": "International Affairs"
+    }
+  ]
+}
+Successfully fetched and processed content for Major Group 97: National Security And International Affairs
+Fetching content for: Major Group 99: Nonclassifiable Establishments, URL: https://www.osha.gov/data/sic-manual/major-group-99
+{
+  "Major Group 99: Nonclassifiable Establishments": {
+    "Description": "This major group includes establishments which cannot be classified in any other industry. Establishments which can be classified in a division should be classified in the most appropriate industry within that division. Industry Group 999: Nonclassifiable Establishments"
+  }
+}
+Successfully fetched and processed content for Major Group 99: Nonclassifiable Establishments

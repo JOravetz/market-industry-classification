@@ -1,0 +1,2 @@
+# curl -A "Mozilla/5.0 (compatible; MyDataHarvester/1.0; +http://mywebsite.com/info)" "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&SIC=3571&owner=include&match=&start=0&count=100&hidefilings=0"
+curl -A "Mozilla/5.0 (compatible; MyDataHarvester/1.0; +http://mywebsite.com/info)" "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&SIC=8200&owner=include&match=&start=40&count=40&hidefilings=0"

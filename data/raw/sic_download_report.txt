@@ -1,0 +1,53 @@
+
+SIC Data Download Summary Report
+===============================
+Generated: 2025-05-24 14:25:05
+Method: Download from GitHub repositories (bypassing OSHA 403 errors)
+
+Data Sources Downloaded:
+
+OSHA_COMPREHENSIVE:
+- Records: 1005
+- Unique codes: N/A
+- Columns: SIC4_cd, SIC4_desc, ind_cd, ind_desc, maj_cd, maj_desc, div_cd, div_desc
+
+SEC_SIC_CODES:
+- Records: 444
+- Unique codes: N/A
+- Columns: SIC4_cd, AD_office, industry_title
+
+UNIFIED DATASET:
+- Total unique SIC codes: 1177
+- Division distribution:
+  - Division 1: 87 codes
+  - Division 2: 257 codes
+  - Division 3: 303 codes
+  - Division 4: 77 codes
+  - Division 5: 160 codes
+  - Division 6: 62 codes
+  - Division 7: 124 codes
+  - Division 8: 72 codes
+  - Division 9: 35 codes
+
+Sample entries:
+- SIC 100: AGRICULTURAL PRODUCTION-CROPS
+- SIC 1000: METAL MINING
+- SIC 1011: Iron Ores
+- SIC 1021: Copper Ores
+- SIC 1031: Lead and Zinc Ores (Lead And Zinc Ores)
+- SIC 1040: GOLD AND SILVER ORES
+- SIC 1041: Gold Ores (Gold And Silver Ores)
+- SIC 1044: Silver Ores (Gold And Silver Ores)
+- SIC 1061: Ferroalloy Ores, Except Vanadium
+- SIC 1081: Metal Mining Services
+
+Files Generated:
+- osha_sic_comprehensive.csv (Raw OSHA data)
+- sic4_simple.csv (Simple SIC4 data) 
+- sec_sic_codes.csv (SEC comparison data)
+- sic_codes_unified.csv (Unified dataset)
+- sic_codes_unified.json (JSON format)
+- sic_data_download.log (Process log)
+- sic_download_report.txt (This report)
+
+Success! SIC data successfully downloaded and processed without scraping issues.

@@ -1,0 +1,34 @@
+# Development Environment Configuration
+# Optimized for local development and debugging
+
+environment: development
+debug: true
+testing: false
+
+database:
+  url: "sqlite:///data/cache/sic_database_dev.db"
+  echo: true                    # Enable SQL query logging for debugging
+  echo_pool: false
+  pool_size: 5                  # Smaller pool for development
+
+api:
+  sec_api_key: null             # Add your development API key here
+  sec_rate_limit: 5             # Lower rate limit for development
+  request_timeout: 60           # Longer timeout for debugging
+
+scraping:
+  selenium_headless: false      # Show browser for debugging
+  selenium_timeout: 60          # Longer timeout for debugging
+  delay_between_requests: 2.0   # Slower scraping for development
+  concurrent_requests: 2        # Fewer concurrent requests
+
+processing:
+  batch_size: 100               # Smaller batches for faster testing
+  max_workers: 2                # Fewer workers for development
+  enable_caching: true
+  cache_ttl_seconds: 300        # Shorter cache TTL for development
+
+logging:
+  level: "DEBUG"                # Verbose logging for development
+  console_output: true
+  file_path: "logs/development.log"

@@ -1,0 +1,71 @@
+{
+  "environment": "development",
+  "debug": true,
+  "testing": false,
+  "project_name": "JJO Industry Classification",
+  "version": "1.0.0",
+  "description": "Industry classification system using SIC codes",
+  
+  "database": {
+    "url": "sqlite:///data/cache/sic_database.db",
+    "pool_size": 10,
+    "max_overflow": 20,
+    "pool_timeout": 30,
+    "pool_recycle": 3600,
+    "echo": false,
+    "echo_pool": false
+  },
+  
+  "api": {
+    "sec_api_key": null,
+    "sec_base_url": "https://data.sec.gov",
+    "sec_rate_limit": 10,
+    "osha_base_url": "https://www.osha.gov",
+    "request_timeout": 30,
+    "max_retries": 3,
+    "retry_backoff_factor": 0.3,
+    "user_agent": "JJO-Industry-Classification/1.0"
+  },
+  
+  "scraping": {
+    "selenium_timeout": 30,
+    "selenium_implicit_wait": 10,
+    "selenium_page_load_timeout": 30,
+    "selenium_headless": true,
+    "selenium_window_size": [1920, 1080],
+    "requests_timeout": 30,
+    "requests_max_retries": 3,
+    "requests_backoff_factor": 0.3,
+    "respect_robots_txt": true,
+    "concurrent_requests": 5,
+    "delay_between_requests": 1.0
+  },
+  
+  "processing": {
+    "batch_size": 1000,
+    "chunk_size": 10000,
+    "max_workers": 4,
+    "memory_limit_mb": 1024,
+    "temp_dir": "/tmp/jjo_industry_classification",
+    "enable_caching": true,
+    "cache_ttl_seconds": 3600
+  },
+  
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "date_format": "%Y-%m-%d %H:%M:%S",
+    "file_path": "logs/application.log",
+    "max_file_size_mb": 10,
+    "backup_count": 5,
+    "console_output": true
+  },
+  
+  "security": {
+    "api_key_encryption": false,
+    "encryption_key": null,
+    "allowed_hosts": ["localhost", "127.0.0.1"],
+    "max_request_size_mb": 100,
+    "rate_limit_per_minute": 60
+  }
+}

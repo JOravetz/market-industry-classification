@@ -1,0 +1,1178 @@
+sic_code,description,industry,division,source
+100,AGRICULTURAL PRODUCTION-CROPS,,,SEC
+1000,METAL MINING,,,SEC
+1011,Iron Ores,Iron Ores,Mining,OSHA
+1021,Copper Ores,Copper Ores,Mining,OSHA
+1031,Lead and Zinc Ores (Lead And Zinc Ores),Lead And Zinc Ores,Mining,OSHA
+1040,GOLD AND SILVER ORES,,,SEC
+1041,Gold Ores (Gold And Silver Ores),Gold And Silver Ores,Mining,OSHA
+1044,Silver Ores (Gold And Silver Ores),Gold And Silver Ores,Mining,OSHA
+1061,"Ferroalloy Ores, Except Vanadium","Ferroalloy Ores, Except Vanadium",Mining,OSHA
+1081,Metal Mining Services,Metal Mining Services,Mining,OSHA
+1090,MISCELLANEOUS METAL ORES,,,SEC
+1094,Uranium-Radium-Vanadium Ores (Miscellaneous Metal Ores),Miscellaneous Metal Ores,Mining,OSHA
+1099,"Miscellaneous Metal Ores, Not Elsewhere Classified (Miscellaneous Metal Ores)",Miscellaneous Metal Ores,Mining,OSHA
+111,Wheat (Cash Grains),Cash Grains,"Agriculture, Forestry, And Fishing",OSHA
+112,Rice (Cash Grains),Cash Grains,"Agriculture, Forestry, And Fishing",OSHA
+115,Corn (Cash Grains),Cash Grains,"Agriculture, Forestry, And Fishing",OSHA
+116,Soybeans (Cash Grains),Cash Grains,"Agriculture, Forestry, And Fishing",OSHA
+119,"Cash Grains, Not Elsewhere Classified (Cash Grains)",Cash Grains,"Agriculture, Forestry, And Fishing",OSHA
+1220,BITUMINOUS COAL & LIGNITE MINING,,,SEC
+1221,Bituminous Coal and Lignite Surface Mining (Bituminous Coal And Lignite Mining),Bituminous Coal And Lignite Mining,Mining,OSHA
+1222,Bituminous Coal Underground Mining (Bituminous Coal And Lignite Mining),Bituminous Coal And Lignite Mining,Mining,OSHA
+1231,Anthracite Mining,Anthracite Mining,Mining,OSHA
+1241,Coal Mining Services,Coal Mining Services,Mining,OSHA
+131,"Cotton (Field Crops, Except Cash Grains)","Field Crops, Except Cash Grains","Agriculture, Forestry, And Fishing",OSHA
+1311,Crude Petroleum and Natural Gas (Crude Petroleum And Natural Gas),Crude Petroleum And Natural Gas,Mining,OSHA
+132,"Tobacco (Field Crops, Except Cash Grains)","Field Crops, Except Cash Grains","Agriculture, Forestry, And Fishing",OSHA
+1321,Natural Gas Liquids,Natural Gas Liquids,Mining,OSHA
+133,"Sugarcane and Sugar Beets (Field Crops, Except Cash Grains)","Field Crops, Except Cash Grains","Agriculture, Forestry, And Fishing",OSHA
+134,"Irish Potatoes (Field Crops, Except Cash Grains)","Field Crops, Except Cash Grains","Agriculture, Forestry, And Fishing",OSHA
+1381,Drilling Oil and Gas Wells (Oil And Gas Field Services),Oil And Gas Field Services,Mining,OSHA
+1382,Oil and Gas Field Exploration Services (Oil And Gas Field Services),Oil And Gas Field Services,Mining,OSHA
+1389,"Oil and Gas Field Services, Not Elsewhere Classified (Oil And Gas Field Services)",Oil And Gas Field Services,Mining,OSHA
+139,"Field Crops, Except Cash Grains, Not Elsewhere Classified (Field Crops, Except Cash Grains)","Field Crops, Except Cash Grains","Agriculture, Forestry, And Fishing",OSHA
+1400,MINING & QUARRYING OF NONMETALLIC MINERALS (NO FUELS),,,SEC
+1411,Dimension Stone,Dimension Stone,Mining,OSHA
+1422,"Crushed and Broken Limestone (Crushed And Broken Stone, Including Riprap)","Crushed And Broken Stone, Including Riprap",Mining,OSHA
+1423,"Crushed and Broken Granite (Crushed And Broken Stone, Including Riprap)","Crushed And Broken Stone, Including Riprap",Mining,OSHA
+1429,"Crushed and Broken Stone, Not Elsewhere Classified (Crushed And Broken Stone, Including Riprap)","Crushed And Broken Stone, Including Riprap",Mining,OSHA
+1442,Construction Sand and Gravel (Sand And Gravel),Sand And Gravel,Mining,OSHA
+1446,Industrial Sand (Sand And Gravel),Sand And Gravel,Mining,OSHA
+1455,"Kaolin and Ball Clay (Clay, Ceramic, And Refractory Minerals)","Clay, Ceramic, And Refractory Minerals",Mining,OSHA
+1459,"Clay, Ceramic, and Refractory Minerals, Not Elsewhere Classified (Clay, Ceramic, And Refractory Minerals)","Clay, Ceramic, And Refractory Minerals",Mining,OSHA
+1474,"Potash, Soda, and Borate Minerals (Chemical And Fertilizer Mineral Mining)",Chemical And Fertilizer Mineral Mining,Mining,OSHA
+1475,Phosphate Rock (Chemical And Fertilizer Mineral Mining),Chemical And Fertilizer Mineral Mining,Mining,OSHA
+1479,"Chemical and Fertilizer Mineral Mining, Not Elsewhere Classified (Chemical And Fertilizer Mineral Mining)",Chemical And Fertilizer Mineral Mining,Mining,OSHA
+1481,"Nonmetallic Minerals Services, Except Fuels","Nonmetallic Minerals Services, Except Fuels",Mining,OSHA
+1499,"Miscellaneous Nonmetallic Minerals, Except Fuels (Miscellaneous Nonmetallic Minerals, Except)","Miscellaneous Nonmetallic Minerals, Except",Mining,OSHA
+1520,GENERAL BLDG CONTRACTORS - RESIDENTIAL BLDGS,,,SEC
+1521,General Contractors-Single-Family Houses (General Building Contractors-residential),General Building Contractors-residential,Construction,OSHA
+1522,"General Contractors-Residential Buildings, Other Than Single-Family (General Building Contractors-residential)",General Building Contractors-residential,Construction,OSHA
+1531,Operative Builders,Operative Builders,Construction,OSHA
+1540,GENERAL BLDG CONTRACTORS - NONRESIDENTIAL BLDGS,,,SEC
+1541,General Contractors-Industrial Buildings and Warehouses (General Building Contractors-nonresidential),General Building Contractors-nonresidential,Construction,OSHA
+1542,"General Contractors-Nonresidential Buildings, Other than Industrial Buildings and Warehouses (General Building Contractors-nonresidential)",General Building Contractors-nonresidential,Construction,OSHA
+1600,HEAVY CONSTRUCTION OTHER THAN BLDG CONST - CONTRACTORS,,,SEC
+161,Vegetables and Melons (Vegetables And Melons),Vegetables And Melons,"Agriculture, Forestry, And Fishing",OSHA
+1611,"Highway and Street Construction, Except Elevated Highways (Highway And Street Construction, Except)","Highway And Street Construction, Except",Construction,OSHA
+1622,"Bridge, Tunnel, and Elevated Highway Construction (Heavy Construction, Except Highway And Street)","Heavy Construction, Except Highway And Street",Construction,OSHA
+1623,"Water, Sewer, Pipeline, and Communications and Power Line Construction (Heavy Construction, Except Highway And Street)","Heavy Construction, Except Highway And Street",Construction,OSHA
+1629,"Heavy Construction, Not Elsewhere Classified (Heavy Construction, Except Highway And Street)","Heavy Construction, Except Highway And Street",Construction,OSHA
+1700,CONSTRUCTION - SPECIAL TRADE CONTRACTORS,,,SEC
+171,Berry Crops (Fruits And Tree Nuts),Fruits And Tree Nuts,"Agriculture, Forestry, And Fishing",OSHA
+1711,"Plumbing, Heating and Air-Conditioning (Plumbing, Heating And Air-conditioning)","Plumbing, Heating And Air-conditioning",Construction,OSHA
+172,Grapes (Fruits And Tree Nuts),Fruits And Tree Nuts,"Agriculture, Forestry, And Fishing",OSHA
+1721,Painting and Paper Hanging (Painting And Paper Hanging),Painting And Paper Hanging,Construction,OSHA
+173,Tree Nuts (Fruits And Tree Nuts),Fruits And Tree Nuts,"Agriculture, Forestry, And Fishing",OSHA
+1731,Electrical Work,Electrical Work,Construction,OSHA
+174,Citrus Fruits (Fruits And Tree Nuts),Fruits And Tree Nuts,"Agriculture, Forestry, And Fishing",OSHA
+1741,"Masonry, Stone Setting, and Other Stone Work (Masonry, Stonework, Tile Setting, And Plastering)","Masonry, Stonework, Tile Setting, And Plastering",Construction,OSHA
+1742,"Plastering, Drywall, Acoustical, and Insulation Work (Masonry, Stonework, Tile Setting, And Plastering)","Masonry, Stonework, Tile Setting, And Plastering",Construction,OSHA
+1743,"Terrazzo, Tile, Marble, and Mosaic Work (Masonry, Stonework, Tile Setting, And Plastering)","Masonry, Stonework, Tile Setting, And Plastering",Construction,OSHA
+175,Deciduous Tree Fruits (Fruits And Tree Nuts),Fruits And Tree Nuts,"Agriculture, Forestry, And Fishing",OSHA
+1751,Carpentry Work (Carpentry And Floor Work),Carpentry And Floor Work,Construction,OSHA
+1752,"Floor Laying and Other Floor Work, Not Elsewhere Classified (Carpentry And Floor Work)",Carpentry And Floor Work,Construction,OSHA
+1761,"Roofing, Siding, and Sheet Metal Work (Roofing, Siding, And Sheet Metal Work)","Roofing, Siding, And Sheet Metal Work",Construction,OSHA
+1771,Concrete Work,Concrete Work,Construction,OSHA
+1781,Water Well Drilling,Water Well Drilling,Construction,OSHA
+179,"Fruits and Tree Nuts, Not Elsewhere Classified (Fruits And Tree Nuts)",Fruits And Tree Nuts,"Agriculture, Forestry, And Fishing",OSHA
+1791,Structural Steel Erection (Miscellaneous Special Trade Contractors),Miscellaneous Special Trade Contractors,Construction,OSHA
+1793,Glass and Glazing Work (Miscellaneous Special Trade Contractors),Miscellaneous Special Trade Contractors,Construction,OSHA
+1794,Excavation Work (Miscellaneous Special Trade Contractors),Miscellaneous Special Trade Contractors,Construction,OSHA
+1795,Wrecking and Demolition Work (Miscellaneous Special Trade Contractors),Miscellaneous Special Trade Contractors,Construction,OSHA
+1796,"Installation or Erection of Building Equipment, Not Elsewhere (Miscellaneous Special Trade Contractors)",Miscellaneous Special Trade Contractors,Construction,OSHA
+1799,"Special Trade Contractors, Not Elsewhere Classified (Miscellaneous Special Trade Contractors)",Miscellaneous Special Trade Contractors,Construction,OSHA
+181,Ornamental Floriculture and Nursery Products (Horticultural Specialties),Horticultural Specialties,"Agriculture, Forestry, And Fishing",OSHA
+182,Food Crops Grown Under Cover (Horticultural Specialties),Horticultural Specialties,"Agriculture, Forestry, And Fishing",OSHA
+191,"General Farms, Primarily Crop","General Farms, Primarily Crop","Agriculture, Forestry, And Fishing",OSHA
+200,AGRICULTURAL PROD-LIVESTOCK & ANIMAL SPECIALTIES,,,SEC
+2000,FOOD AND KINDRED PRODUCTS,,,SEC
+2011,Meat Packing Plants (Meat Products),Meat Products,Manufacturing,OSHA
+2013,Sausages and Other Prepared Meat Products (Meat Products),Meat Products,Manufacturing,OSHA
+2015,Poultry Slaughtering and Processing (Meat Products),Meat Products,Manufacturing,OSHA
+2020,DAIRY PRODUCTS,,,SEC
+2021,Creamery Butter (Dairy Products),Dairy Products,Manufacturing,OSHA
+2022,"Natural, Processed, and Imitation Cheese (Dairy Products)",Dairy Products,Manufacturing,OSHA
+2023,"Dry, Condensed, and Evaporated Dairy Products (Dairy Products)",Dairy Products,Manufacturing,OSHA
+2024,Ice Cream and Frozen Desserts (Dairy Products),Dairy Products,Manufacturing,OSHA
+2026,Fluid Milk (Dairy Products),Dairy Products,Manufacturing,OSHA
+2030,"CANNED, FROZEN & PRESERVD FRUIT, VEG & FOOD SPECIALTIES",,,SEC
+2032,"Canned Specialties (Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties)","Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties",Manufacturing,OSHA
+2033,"Canned Fruits, Vegetables, Preserves, Jams, and Jellies (Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties)","Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties",Manufacturing,OSHA
+2034,"Dried and Dehydrated Fruits, Vegetables, and Soup Mixes (Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties)","Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties",Manufacturing,OSHA
+2035,"Pickled Fruits and Vegetables, Vegetable Sauces and Seasonings, and Salad Dressings (Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties)","Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties",Manufacturing,OSHA
+2037,"Frozen Fruits, Fruit Juices, and Vegetables (Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties)","Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties",Manufacturing,OSHA
+2038,"Frozen Specialties, Not Elsewhere Classified (Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties)","Canned, Frozen, And Preserved Fruits, Vegetables, and Food Specialties",Manufacturing,OSHA
+2040,GRAIN MILL PRODUCTS,,,SEC
+2041,Flour and Other Grain Mill Products (Grain Mill Products),Grain Mill Products,Manufacturing,OSHA
+2043,Cereal Breakfast Foods (Grain Mill Products),Grain Mill Products,Manufacturing,OSHA
+2044,Rice Milling (Grain Mill Products),Grain Mill Products,Manufacturing,OSHA
+2045,Prepared Flour Mixes and Doughs (Grain Mill Products),Grain Mill Products,Manufacturing,OSHA
+2046,Wet Corn Milling (Grain Mill Products),Grain Mill Products,Manufacturing,OSHA
+2047,Dog and Cat Food (Grain Mill Products),Grain Mill Products,Manufacturing,OSHA
+2048,"Prepared Feed and Feed Ingredients for Animals and Fowls, Except Dogs and Cats (Grain Mill Products)",Grain Mill Products,Manufacturing,OSHA
+2050,BAKERY PRODUCTS,,,SEC
+2051,"Bread and Other Bakery Products, Except Cookies and Crackers (Bakery Products)",Bakery Products,Manufacturing,OSHA
+2052,Cookies and Crackers (Bakery Products),Bakery Products,Manufacturing,OSHA
+2053,"Frozen Bakery Products, Except Bread (Bakery Products)",Bakery Products,Manufacturing,OSHA
+2060,SUGAR & CONFECTIONERY PRODUCTS,,,SEC
+2061,"Cane Sugar, Except Refining (Sugar And Confectionery Products)",Sugar And Confectionery Products,Manufacturing,OSHA
+2062,Cane Sugar Refining (Sugar And Confectionery Products),Sugar And Confectionery Products,Manufacturing,OSHA
+2063,Beet Sugar (Sugar And Confectionery Products),Sugar And Confectionery Products,Manufacturing,OSHA
+2064,Candy and Other Confectionery Products (Sugar And Confectionery Products),Sugar And Confectionery Products,Manufacturing,OSHA
+2066,Chocolate and Cocoa Products (Sugar And Confectionery Products),Sugar And Confectionery Products,Manufacturing,OSHA
+2067,Chewing Gum (Sugar And Confectionery Products),Sugar And Confectionery Products,Manufacturing,OSHA
+2068,Salted and Roasted Nuts and Seeds (Sugar And Confectionery Products),Sugar And Confectionery Products,Manufacturing,OSHA
+2070,FATS & OILS,,,SEC
+2074,Cottonseed Oil Mills (Fats And Oils),Fats And Oils,Manufacturing,OSHA
+2075,Soybean Oil Mills (Fats And Oils),Fats And Oils,Manufacturing,OSHA
+2076,"Vegetable Oil Mills, Except Corn, Cottonseed, and Soybean (Fats And Oils)",Fats And Oils,Manufacturing,OSHA
+2077,Animal and Marine Fats and Oils (Fats And Oils),Fats And Oils,Manufacturing,OSHA
+2079,"Shortening, Table Oils, Margarine, and Other Edible Fats and Oils, Not Elsewhere Classified (Fats And Oils)",Fats And Oils,Manufacturing,OSHA
+2080,BEVERAGES,,,SEC
+2082,Malt Beverages (Beverages),Beverages,Manufacturing,OSHA
+2083,Malt (Beverages),Beverages,Manufacturing,OSHA
+2084,"Wines, Brandy, and Brandy Spirits (Beverages)",Beverages,Manufacturing,OSHA
+2085,Distilled and Blended Liquors (Beverages),Beverages,Manufacturing,OSHA
+2086,Bottled and Canned Soft Drinks and Carbonated Waters (Beverages),Beverages,Manufacturing,OSHA
+2087,"Flavoring Extracts and Flavoring Syrups, Not Elsewhere Classified (Beverages)",Beverages,Manufacturing,OSHA
+2090,MISCELLANEOUS FOOD PREPARATIONS & KINDRED PRODUCTS,,,SEC
+2091,Canned and Cured Fish and Seafoods (Miscellaneous Food Preparations And Kindred),Miscellaneous Food Preparations And Kindred,Manufacturing,OSHA
+2092,Prepared Fresh or Frozen Fish and Seafoods (Miscellaneous Food Preparations And Kindred),Miscellaneous Food Preparations And Kindred,Manufacturing,OSHA
+2095,Roasted Coffee (Miscellaneous Food Preparations And Kindred),Miscellaneous Food Preparations And Kindred,Manufacturing,OSHA
+2096,"Potato Chips, Corn Chips, and Similar Snacks (Miscellaneous Food Preparations And Kindred)",Miscellaneous Food Preparations And Kindred,Manufacturing,OSHA
+2097,Manufactured Ice (Miscellaneous Food Preparations And Kindred),Miscellaneous Food Preparations And Kindred,Manufacturing,OSHA
+2098,"Macaroni, Spaghetti, Vermicelli, and Noodles (Miscellaneous Food Preparations And Kindred)",Miscellaneous Food Preparations And Kindred,Manufacturing,OSHA
+2099,"Food Preparations, Not Elsewhere Classified (Miscellaneous Food Preparations And Kindred)",Miscellaneous Food Preparations And Kindred,Manufacturing,OSHA
+2100,TOBACCO PRODUCTS,,,SEC
+211,"Beef Cattle Feedlots (Livestock, Except Dairy And Poultry)","Livestock, Except Dairy And Poultry","Agriculture, Forestry, And Fishing",OSHA
+2111,Cigarettes,Cigarettes,Manufacturing,OSHA
+212,"Beef Cattle, Except Feedlots (Livestock, Except Dairy And Poultry)","Livestock, Except Dairy And Poultry","Agriculture, Forestry, And Fishing",OSHA
+2121,Cigars,Cigars,Manufacturing,OSHA
+213,"Hogs (Livestock, Except Dairy And Poultry)","Livestock, Except Dairy And Poultry","Agriculture, Forestry, And Fishing",OSHA
+2131,Chewing and Smoking Tobacco and Snuff (Chewing And Smoking Tobacco And Snuff),Chewing And Smoking Tobacco And Snuff,Manufacturing,OSHA
+214,"Sheep and Goats (Livestock, Except Dairy And Poultry)","Livestock, Except Dairy And Poultry","Agriculture, Forestry, And Fishing",OSHA
+2141,Tobacco Stemming and Redrying (Tobacco Stemming And Redrying),Tobacco Stemming And Redrying,Manufacturing,OSHA
+219,"General Livestock, Except Dairy and Poultry (Livestock, Except Dairy And Poultry)","Livestock, Except Dairy And Poultry","Agriculture, Forestry, And Fishing",OSHA
+2200,TEXTILE MILL PRODUCTS,,,SEC
+2211,"Broadwoven Fabric Mills, Cotton","Broadwoven Fabric Mills, Cotton",Manufacturing,OSHA
+2221,"Broadwoven Fabric Mills, Manmade Fiber and Silk (Broadwoven Fabric Mills, Manmade Fiber And Silk)","Broadwoven Fabric Mills, Manmade Fiber And Silk",Manufacturing,OSHA
+2231,"Broadwoven Fabric Mills, Wool (Including Dyeing and Finishing) (Broadwoven Fabric Mills, Wool (including Dyeing and Finishing))","Broadwoven Fabric Mills, Wool (including Dyeing and Finishing)",Manufacturing,OSHA
+2241,"Narrow Fabric and Other Smallware Mills: Cotton, Wool, Silk, and Manmade Fiber (Narrow Fabric And Other Smallwares Mills, Cotton, Wool, Silk, and Manmade Fiber)","Narrow Fabric And Other Smallwares Mills, Cotton, Wool, Silk, and Manmade Fiber",Manufacturing,OSHA
+2250,KNITTING MILLS,,,SEC
+2251,"Women's Full-Length and Knee-Length Hosiery, Except Socks (Knitting Mills)",Knitting Mills,Manufacturing,OSHA
+2252,"Hosiery, Not Elsewhere Classified (Knitting Mills)",Knitting Mills,Manufacturing,OSHA
+2253,Knit Outerwear Mills (Knitting Mills),Knitting Mills,Manufacturing,OSHA
+2254,Knit Underwear and Nightwear Mills (Knitting Mills),Knitting Mills,Manufacturing,OSHA
+2257,Weft Knit Fabric Mills (Knitting Mills),Knitting Mills,Manufacturing,OSHA
+2258,Lace and Warp Knit Fabric Mills (Knitting Mills),Knitting Mills,Manufacturing,OSHA
+2259,"Knitting Mills, Not Elsewhere Classified (Knitting Mills)",Knitting Mills,Manufacturing,OSHA
+2261,"Finishers of Broadwoven Fabrics of Cotton (Dyeing And Finishing Textiles, Except Wool Fabrics)","Dyeing And Finishing Textiles, Except Wool Fabrics",Manufacturing,OSHA
+2262,"Finishers of Broadwoven Fabrics of Manmade Fiber and Silk (Dyeing And Finishing Textiles, Except Wool Fabrics)","Dyeing And Finishing Textiles, Except Wool Fabrics",Manufacturing,OSHA
+2269,"Finishers of Textiles, Not elsewhere Classified (Dyeing And Finishing Textiles, Except Wool Fabrics)","Dyeing And Finishing Textiles, Except Wool Fabrics",Manufacturing,OSHA
+2273,Carpets and Rugs (Carpets And Rugs),Carpets And Rugs,Manufacturing,OSHA
+2281,Yarn Spinning Mills (Yarn And Thread Mills),Yarn And Thread Mills,Manufacturing,OSHA
+2282,"Yarn Texturizing, Throwing, Twisting, and Winding Mills (Yarn And Thread Mills)",Yarn And Thread Mills,Manufacturing,OSHA
+2284,Thread Mills (Yarn And Thread Mills),Yarn And Thread Mills,Manufacturing,OSHA
+2295,"Coated Fabrics, Not Rubberized (Miscellaneous Textile Goods)",Miscellaneous Textile Goods,Manufacturing,OSHA
+2296,Tire Cord and Fabrics (Miscellaneous Textile Goods),Miscellaneous Textile Goods,Manufacturing,OSHA
+2297,Non-woven Fabrics (Miscellaneous Textile Goods),Miscellaneous Textile Goods,Manufacturing,OSHA
+2298,Cordage and Twine (Miscellaneous Textile Goods),Miscellaneous Textile Goods,Manufacturing,OSHA
+2299,"Textile goods, Not Elsewhere Classified (Miscellaneous Textile Goods)",Miscellaneous Textile Goods,Manufacturing,OSHA
+2300,APPAREL & OTHER FINISHD PRODS OF FABRICS & SIMILAR MATL,,,SEC
+2311,"Men's and Boys' Suits, Coats, and Overcoats (Men's And Boys' Suits, Coats, And Overcoats)","Men's And Boys' Suits, Coats, And Overcoats",Manufacturing,OSHA
+2320,"MEN'S & BOYS' FURNISHGS, WORK CLOTHG, & ALLIED GARMENTS",,,SEC
+2321,"Men's and Boys' Shirts, Except Work Shirts (Men's And Boys' Furnishings, Work Clothing, And Allied Garments)","Men's And Boys' Furnishings, Work Clothing, And Allied Garments",Manufacturing,OSHA
+2322,"Men's and Boys' Underwear and Nightwear (Men's And Boys' Furnishings, Work Clothing, And Allied Garments)","Men's And Boys' Furnishings, Work Clothing, And Allied Garments",Manufacturing,OSHA
+2323,"Men's and Boys' Neckwear (Men's And Boys' Furnishings, Work Clothing, And Allied Garments)","Men's And Boys' Furnishings, Work Clothing, And Allied Garments",Manufacturing,OSHA
+2325,"Men's and Boys' Separate Trousers and Slacks (Men's And Boys' Furnishings, Work Clothing, And Allied Garments)","Men's And Boys' Furnishings, Work Clothing, And Allied Garments",Manufacturing,OSHA
+2326,"Men's and Boys' Work Clothing (Men's And Boys' Furnishings, Work Clothing, And Allied Garments)","Men's And Boys' Furnishings, Work Clothing, And Allied Garments",Manufacturing,OSHA
+2329,"Men's and Boys' Clothing, Not Elsewhere Classified (Men's And Boys' Furnishings, Work Clothing, And Allied Garments)","Men's And Boys' Furnishings, Work Clothing, And Allied Garments",Manufacturing,OSHA
+2330,"WOMEN'S, MISSES', AND JUNIORS OUTERWEAR",,,SEC
+2331,"Women's, Misses', and Juniors' Blouses and Shirts (Women's, Misses', And Juniors' Outerwear)","Women's, Misses', And Juniors' Outerwear",Manufacturing,OSHA
+2335,"Women's, Misses', and Juniors' Dresses (Women's, Misses', And Juniors' Outerwear)","Women's, Misses', And Juniors' Outerwear",Manufacturing,OSHA
+2337,"Women's, Misses', and Juniors' Suits, Skirts, and Coats (Women's, Misses', And Juniors' Outerwear)","Women's, Misses', And Juniors' Outerwear",Manufacturing,OSHA
+2339,"Women's, Misses', and Juniors' Outerwear, Not Elsewhere Classified (Women's, Misses', And Juniors' Outerwear)","Women's, Misses', And Juniors' Outerwear",Manufacturing,OSHA
+2340,"WOMEN'S, MISSES', CHILDREN'S & INFANTS' UNDERGARMENTS",,,SEC
+2341,"Women's, Misses', Children's, and Infants' Underwear and Nightwear (Women's, Misses', Children's, And Infants')","Women's, Misses', Children's, And Infants'",Manufacturing,OSHA
+2342,"Brassieres, Girdles, and Allied Garments (Women's, Misses', Children's, And Infants')","Women's, Misses', Children's, And Infants'",Manufacturing,OSHA
+2353,"Hats, Caps, and Millinery (Hats, Caps, And Millinery)","Hats, Caps, And Millinery",Manufacturing,OSHA
+2361,"Girls', Children's, and Infants' Dresses, Blouses, and Shirts (Girls', Children's, And Infants' Outerwear)","Girls', Children's, And Infants' Outerwear",Manufacturing,OSHA
+2369,"Girls', Children's, and Infants' Outerwear, Not Elsewhere Classified (Girls', Children's, And Infants' Outerwear)","Girls', Children's, And Infants' Outerwear",Manufacturing,OSHA
+2371,Fur Goods,Fur Goods,Manufacturing,OSHA
+2381,"Dress and Work Gloves, Except Knit and All-Leather (Miscellaneous Apparel And Accessories)",Miscellaneous Apparel And Accessories,Manufacturing,OSHA
+2384,Robes and Dressing Gowns (Miscellaneous Apparel And Accessories),Miscellaneous Apparel And Accessories,Manufacturing,OSHA
+2385,Waterproof Outerwear (Miscellaneous Apparel And Accessories),Miscellaneous Apparel And Accessories,Manufacturing,OSHA
+2386,Leather and Sheep-Lined Clothing (Miscellaneous Apparel And Accessories),Miscellaneous Apparel And Accessories,Manufacturing,OSHA
+2387,Apparel belts (Miscellaneous Apparel And Accessories),Miscellaneous Apparel And Accessories,Manufacturing,OSHA
+2389,"Apparel and Accessories, Not Elsewhere Classified (Miscellaneous Apparel And Accessories)",Miscellaneous Apparel And Accessories,Manufacturing,OSHA
+2390,MISCELLANEOUS FABRICATED TEXTILE PRODUCTS,,,SEC
+2391,Curtains and Draperies (Miscellaneous Fabricated Textile Products),Miscellaneous Fabricated Textile Products,Manufacturing,OSHA
+2392,"House furnishing, Except Curtains and Draperies (Miscellaneous Fabricated Textile Products)",Miscellaneous Fabricated Textile Products,Manufacturing,OSHA
+2393,Textile Bags (Miscellaneous Fabricated Textile Products),Miscellaneous Fabricated Textile Products,Manufacturing,OSHA
+2394,Canvas and Related Products (Miscellaneous Fabricated Textile Products),Miscellaneous Fabricated Textile Products,Manufacturing,OSHA
+2395,"Pleating, Decorative and Novelty Stitching, and Tucking for the Trade (Miscellaneous Fabricated Textile Products)",Miscellaneous Fabricated Textile Products,Manufacturing,OSHA
+2396,"Automotive Trimmings, Apparel Findings, and Related Products (Miscellaneous Fabricated Textile Products)",Miscellaneous Fabricated Textile Products,Manufacturing,OSHA
+2397,Schiffli Machine Embroideries (Miscellaneous Fabricated Textile Products),Miscellaneous Fabricated Textile Products,Manufacturing,OSHA
+2399,"Fabricated Textile Products, Not Elsewhere Classified (Miscellaneous Fabricated Textile Products)",Miscellaneous Fabricated Textile Products,Manufacturing,OSHA
+2400,LUMBER & WOOD PRODUCTS (NO FURNITURE),,,SEC
+241,Dairy Farms,Dairy Farms,"Agriculture, Forestry, And Fishing",OSHA
+2411,Logging,Logging,Manufacturing,OSHA
+2421,"Sawmills and Planing Mills, General (Sawmills And Planing Mills)",Sawmills And Planing Mills,Manufacturing,OSHA
+2426,Hardwood Dimension and Flooring Mills (Sawmills And Planing Mills),Sawmills And Planing Mills,Manufacturing,OSHA
+2429,"Special Product Sawmills, Not Elsewhere Classified (Sawmills And Planing Mills)",Sawmills And Planing Mills,Manufacturing,OSHA
+2430,"MILLWOOD, VENEER, PLYWOOD, & STRUCTURAL WOOD MEMBERS",,,SEC
+2431,"Millwork (Millwork, Veneer, Plywood, And Structural Wood)","Millwork, Veneer, Plywood, And Structural Wood",Manufacturing,OSHA
+2434,"Wood Kitchen Cabinets (Millwork, Veneer, Plywood, And Structural Wood)","Millwork, Veneer, Plywood, And Structural Wood",Manufacturing,OSHA
+2435,"Hardwood Veneer and Plywood (Millwork, Veneer, Plywood, And Structural Wood)","Millwork, Veneer, Plywood, And Structural Wood",Manufacturing,OSHA
+2436,"Softwood Veneer and Plywood (Millwork, Veneer, Plywood, And Structural Wood)","Millwork, Veneer, Plywood, And Structural Wood",Manufacturing,OSHA
+2439,"Structural Wood Members, Not Elsewhere Classified (Millwork, Veneer, Plywood, And Structural Wood)","Millwork, Veneer, Plywood, And Structural Wood",Manufacturing,OSHA
+2441,Nailed and Lock Corner Wood Boxes and Shook (Wood Containers),Wood Containers,Manufacturing,OSHA
+2448,Wood Pallets and Skids (Wood Containers),Wood Containers,Manufacturing,OSHA
+2449,"Wood Containers, Not Elsewhere Classified (Wood Containers)",Wood Containers,Manufacturing,OSHA
+2451,Mobile Homes (Wood Buildings And Mobile Homes),Wood Buildings And Mobile Homes,Manufacturing,OSHA
+2452,Prefabricated Wood Buildings and Components (Wood Buildings And Mobile Homes),Wood Buildings And Mobile Homes,Manufacturing,OSHA
+2491,Wood Preserving (Miscellaneous Wood Products),Miscellaneous Wood Products,Manufacturing,OSHA
+2493,Reconstituted Wood Products (Miscellaneous Wood Products),Miscellaneous Wood Products,Manufacturing,OSHA
+2499,"Wood Products, Not Elsewhere Classified (Miscellaneous Wood Products)",Miscellaneous Wood Products,Manufacturing,OSHA
+251,"Broiler, Fryer, and Roaster Chickens (Poultry And Eggs)",Poultry And Eggs,"Agriculture, Forestry, And Fishing",OSHA
+2510,HOUSEHOLD FURNITURE,,,SEC
+2511,"Wood Household Furniture, Except Upholstered (Household Furniture)",Household Furniture,Manufacturing,OSHA
+2512,"Wood Household Furniture, Upholstered (Household Furniture)",Household Furniture,Manufacturing,OSHA
+2514,Metal Household Furniture (Household Furniture),Household Furniture,Manufacturing,OSHA
+2515,"Mattresses, Foundations, and Convertible Beds (Household Furniture)",Household Furniture,Manufacturing,OSHA
+2517,"Wood Television, Radio, Phonograph, and Sewing Machine Cabinets (Household Furniture)",Household Furniture,Manufacturing,OSHA
+2519,"Household Furniture, Not Elsewhere Classified (Household Furniture)",Household Furniture,Manufacturing,OSHA
+252,Chicken Eggs (Poultry And Eggs),Poultry And Eggs,"Agriculture, Forestry, And Fishing",OSHA
+2520,OFFICE FURNITURE,,,SEC
+2521,Wood Office Furniture (Office Furniture),Office Furniture,Manufacturing,OSHA
+2522,"Office Furniture, Except Wood (Office Furniture)",Office Furniture,Manufacturing,OSHA
+253,Turkeys and Turkey Eggs (Poultry And Eggs),Poultry And Eggs,"Agriculture, Forestry, And Fishing",OSHA
+2531,Public Building and Related Furniture (Public Building And Related Furniture),Public Building And Related Furniture,Manufacturing,OSHA
+254,Poultry Hatcheries (Poultry And Eggs),Poultry And Eggs,"Agriculture, Forestry, And Fishing",OSHA
+2540,"PARTITIONS, SHELVG, LOCKERS, & OFFICE & STORE FIXTURES",,,SEC
+2541,"Wood Office and Store Fixtures, Partitions, Shelving, and Lockers (Partitions, Shelving, Lockers, And Office And)","Partitions, Shelving, Lockers, And Office And",Manufacturing,OSHA
+2542,"Office and Store Fixtures, Partitions, Shelving, and Lockers, Except Wood (Partitions, Shelving, Lockers, And Office And)","Partitions, Shelving, Lockers, And Office And",Manufacturing,OSHA
+259,"Poultry and Eggs, Not Elsewhere Classified (Poultry And Eggs)",Poultry And Eggs,"Agriculture, Forestry, And Fishing",OSHA
+2590,MISCELLANEOUS FURNITURE & FIXTURES,,,SEC
+2591,Drapery Hardware and Window Blinds and Shades (Miscellaneous Furniture And Fixtures),Miscellaneous Furniture And Fixtures,Manufacturing,OSHA
+2599,"Furniture and Fixtures, Not Elsewhere Classified (Miscellaneous Furniture And Fixtures)",Miscellaneous Furniture And Fixtures,Manufacturing,OSHA
+2600,PAPERS & ALLIED PRODUCTS,,,SEC
+2611,Pulp Mills,Pulp Mills,Manufacturing,OSHA
+2621,Paper Mills,Paper Mills,Manufacturing,OSHA
+2631,Paperboard Mills,Paperboard Mills,Manufacturing,OSHA
+2650,PAPERBOARD CONTAINERS & BOXES,,,SEC
+2652,Setup Paperboard Boxes (Paperboard Containers And Boxes),Paperboard Containers And Boxes,Manufacturing,OSHA
+2653,Corrugated and Solid Fiber Boxes (Paperboard Containers And Boxes),Paperboard Containers And Boxes,Manufacturing,OSHA
+2655,"Fiber Cans, Tubes, Drums, and Similar Products (Paperboard Containers And Boxes)",Paperboard Containers And Boxes,Manufacturing,OSHA
+2656,"Sanitary Food Containers, Except Folding (Paperboard Containers And Boxes)",Paperboard Containers And Boxes,Manufacturing,OSHA
+2657,"Folding Paperboard Boxes, Including Sanitary (Paperboard Containers And Boxes)",Paperboard Containers And Boxes,Manufacturing,OSHA
+2670,CONVERTED PAPER & PAPERBOARD PRODS (NO CONTANERS/BOXES),,,SEC
+2671,"Packaging Paper and Plastics Film, Coated and Laminated (Converted Paper And Paperboard Products, Except)","Converted Paper And Paperboard Products, Except",Manufacturing,OSHA
+2672,"Coated and Laminated Paper, Not Elsewhere Classified (Converted Paper And Paperboard Products, Except)","Converted Paper And Paperboard Products, Except",Manufacturing,OSHA
+2673,"Plastics, Foil, and Coated Paper Bags (Converted Paper And Paperboard Products, Except)","Converted Paper And Paperboard Products, Except",Manufacturing,OSHA
+2674,"Uncoated Paper and Multiwall Bags (Converted Paper And Paperboard Products, Except)","Converted Paper And Paperboard Products, Except",Manufacturing,OSHA
+2675,"Die-Cut Paper and Paperboard and Cardboard (Converted Paper And Paperboard Products, Except)","Converted Paper And Paperboard Products, Except",Manufacturing,OSHA
+2676,"Sanitary Paper Products (Converted Paper And Paperboard Products, Except)","Converted Paper And Paperboard Products, Except",Manufacturing,OSHA
+2677,"Envelopes (Converted Paper And Paperboard Products, Except)","Converted Paper And Paperboard Products, Except",Manufacturing,OSHA
+2678,"Stationery, Tablets, and Related Products (Converted Paper And Paperboard Products, Except)","Converted Paper And Paperboard Products, Except",Manufacturing,OSHA
+2679,"Converted Paper and Paperboard Products, Not Elsewhere Classified (Converted Paper And Paperboard Products, Except)","Converted Paper And Paperboard Products, Except",Manufacturing,OSHA
+271,Fur-Bearing Animals and Rabbits (Animal Specialties),Animal Specialties,"Agriculture, Forestry, And Fishing",OSHA
+2711,"Newspapers: Publishing, or Publishing and Printing (Newspapers: Publishing, Or Publishing And Printing)","Newspapers: Publishing, Or Publishing And Printing",Manufacturing,OSHA
+272,Horses and Other Equines (Animal Specialties),Animal Specialties,"Agriculture, Forestry, And Fishing",OSHA
+2721,"Periodicals: Publishing, or Publishing and Printing (Periodicals: Publishing, Or Publishing And Printing)","Periodicals: Publishing, Or Publishing And Printing",Manufacturing,OSHA
+273,Animal Aquaculture (Animal Specialties),Animal Specialties,"Agriculture, Forestry, And Fishing",OSHA
+2731,"Books: Publishing, or Publishing and Printing (Books)",Books,Manufacturing,OSHA
+2732,Book Printing (Books),Books,Manufacturing,OSHA
+2741,Miscellaneous Publishing,Miscellaneous Publishing,Manufacturing,OSHA
+2750,COMMERCIAL PRINTING,,,SEC
+2752,"Commercial Printing, Lithographic (Commercial Printing)",Commercial Printing,Manufacturing,OSHA
+2754,"Commercial Printing, Gravure (Commercial Printing)",Commercial Printing,Manufacturing,OSHA
+2759,"Commercial Printing, Not Elsewhere Classified (Commercial Printing)",Commercial Printing,Manufacturing,OSHA
+2761,Manifold Business Forms,Manifold Business Forms,Manufacturing,OSHA
+2771,Greeting Cards,Greeting Cards,Manufacturing,OSHA
+2780,"BLANKBOOKS, LOOSELEAF BINDERS & BOOKBINDG & RELATD WORK",,,SEC
+2782,"Blankbooks, Looseleaf Binders and Devices (Blankbooks, Looseleaf Binders, And Bookbinding)","Blankbooks, Looseleaf Binders, And Bookbinding",Manufacturing,OSHA
+2789,"Bookbinding and Related Work (Blankbooks, Looseleaf Binders, And Bookbinding)","Blankbooks, Looseleaf Binders, And Bookbinding",Manufacturing,OSHA
+279,"Animal Specialties, Not Elsewhere Classified (Animal Specialties)",Animal Specialties,"Agriculture, Forestry, And Fishing",OSHA
+2790,SERVICE INDUSTRIES FOR THE PRINTING TRADE,,,SEC
+2791,Typesetting (Service Industries For The Printing Trade),Service Industries For The Printing Trade,Manufacturing,OSHA
+2796,Platemaking and Related Services (Service Industries For The Printing Trade),Service Industries For The Printing Trade,Manufacturing,OSHA
+2800,CHEMICALS & ALLIED PRODUCTS,,,SEC
+2810,INDUSTRIAL INORGANIC CHEMICALS,,,SEC
+2812,Alkalies and Chlorine (Industrial Inorganic Chemicals),Industrial Inorganic Chemicals,Manufacturing,OSHA
+2813,Industrial Gases (Industrial Inorganic Chemicals),Industrial Inorganic Chemicals,Manufacturing,OSHA
+2816,Inorganic Pigments (Industrial Inorganic Chemicals),Industrial Inorganic Chemicals,Manufacturing,OSHA
+2819,"Industrial Inorganic Chemicals, Not Elsewhere Classified (Industrial Inorganic Chemicals)",Industrial Inorganic Chemicals,Manufacturing,OSHA
+2820,"PLASTIC MATERIAL, SYNTH RESIN/RUBBER, CELLULOS (NO GLASS)",,,SEC
+2821,"Plastics Materials, Synthetic Resins, and Nonvulcanizable Elastomers (Plastics Materials And Synthetic Resins, Synthetic)","Plastics Materials And Synthetic Resins, Synthetic",Manufacturing,OSHA
+2822,"Synthetic Rubber (Vulcanizable Elastomers) (Plastics Materials And Synthetic Resins, Synthetic)","Plastics Materials And Synthetic Resins, Synthetic",Manufacturing,OSHA
+2823,"Cellulosic Manmade Fibers (Plastics Materials And Synthetic Resins, Synthetic)","Plastics Materials And Synthetic Resins, Synthetic",Manufacturing,OSHA
+2824,"Manmade Organic Fibers, Except Cellulosic (Plastics Materials And Synthetic Resins, Synthetic)","Plastics Materials And Synthetic Resins, Synthetic",Manufacturing,OSHA
+2833,Medicinal Chemicals and Botanical Products (Drugs),Drugs,Manufacturing,OSHA
+2834,Pharmaceutical Preparations (Drugs),Drugs,Manufacturing,OSHA
+2835,In Vitro and In Vivo Diagnostic Substances (Drugs),Drugs,Manufacturing,OSHA
+2836,"Biological Products, Except Diagnostic Substances (Drugs)",Drugs,Manufacturing,OSHA
+2840,"SOAP, DETERGENTS, CLEANG PREPARATIONS, PERFUMES, COSMETICS",,,SEC
+2841,"Soap and Other Detergents, Except Specialty Cleaners (Soap, Detergents, And Cleaning Preparations; Perfumes, Cosmetics, and Other Toilet Preparations)","Soap, Detergents, And Cleaning Preparations; Perfumes, Cosmetics, and Other Toilet Preparations",Manufacturing,OSHA
+2842,"Specialty Cleaning, Polishing, and Sanitation Preparations (Soap, Detergents, And Cleaning Preparations; Perfumes, Cosmetics, and Other Toilet Preparations)","Soap, Detergents, And Cleaning Preparations; Perfumes, Cosmetics, and Other Toilet Preparations",Manufacturing,OSHA
+2843,"Surface Active Agents, Finishing Agents, Sulfonated Oils, and Assistants (Soap, Detergents, And Cleaning Preparations; Perfumes, Cosmetics, and Other Toilet Preparations)","Soap, Detergents, And Cleaning Preparations; Perfumes, Cosmetics, and Other Toilet Preparations",Manufacturing,OSHA
+2844,"Perfumes, Cosmetics, and Other Toilet Preparations (Soap, Detergents, And Cleaning Preparations; Perfumes, Cosmetics, and Other Toilet Preparations)","Soap, Detergents, And Cleaning Preparations; Perfumes, Cosmetics, and Other Toilet Preparations",Manufacturing,OSHA
+2851,"Paints, Varnishes, Lacquers, Enamels, and Allied Products (Paints, Varnishes, Lacquers, Enamels, And Allied)","Paints, Varnishes, Lacquers, Enamels, And Allied",Manufacturing,OSHA
+2860,INDUSTRIAL ORGANIC CHEMICALS,,,SEC
+2861,Gum and Wood Chemicals (Industrial Organic Chemicals),Industrial Organic Chemicals,Manufacturing,OSHA
+2865,"Cyclic Organic Crudes and Intermediates, and Organic Dyes and Pigments (Industrial Organic Chemicals)",Industrial Organic Chemicals,Manufacturing,OSHA
+2869,"Industrial Organic Chemicals, Not Elsewhere Classified (Industrial Organic Chemicals)",Industrial Organic Chemicals,Manufacturing,OSHA
+2870,AGRICULTURAL CHEMICALS,,,SEC
+2873,Nitrogenous Fertilizers (Agricultural Chemicals),Agricultural Chemicals,Manufacturing,OSHA
+2874,Phosphatic Fertilizers (Agricultural Chemicals),Agricultural Chemicals,Manufacturing,OSHA
+2875,"Fertilizers, Mixing Only (Agricultural Chemicals)",Agricultural Chemicals,Manufacturing,OSHA
+2879,"Pesticides and Agricultural Chemicals, Not Elsewhere Classified (Agricultural Chemicals)",Agricultural Chemicals,Manufacturing,OSHA
+2890,MISCELLANEOUS CHEMICAL PRODUCTS,,,SEC
+2891,Adhesives and Sealants (Miscellaneous Chemical Products),Miscellaneous Chemical Products,Manufacturing,OSHA
+2892,Explosives (Miscellaneous Chemical Products),Miscellaneous Chemical Products,Manufacturing,OSHA
+2893,Printing Ink (Miscellaneous Chemical Products),Miscellaneous Chemical Products,Manufacturing,OSHA
+2895,Carbon Black (Miscellaneous Chemical Products),Miscellaneous Chemical Products,Manufacturing,OSHA
+2899,"Chemicals and Chemical Preparations, Not Elsewhere Classified (Miscellaneous Chemical Products)",Miscellaneous Chemical Products,Manufacturing,OSHA
+291,"General Farms, Primarily Livestock and Animal Specialties (General Farms, Primarily Livestock And Animal)","General Farms, Primarily Livestock And Animal","Agriculture, Forestry, And Fishing",OSHA
+2911,Petroleum Refining,Petroleum Refining,Manufacturing,OSHA
+2950,ASPHALT PAVING & ROOFING MATERIALS,,,SEC
+2951,Asphalt Paving Mixtures and Blocks (Asphalt Paving And Roofing Materials),Asphalt Paving And Roofing Materials,Manufacturing,OSHA
+2952,Asphalt Felts and Coatings (Asphalt Paving And Roofing Materials),Asphalt Paving And Roofing Materials,Manufacturing,OSHA
+2990,MISCELLANEOUS PRODUCTS OF PETROLEUM & COAL,,,SEC
+2992,Lubricating Oils and Greases (Miscellaneous Products Of Petroleum And Coal),Miscellaneous Products Of Petroleum And Coal,Manufacturing,OSHA
+2999,"Products of Petroleum and Coal, Not Elsewhere Classified (Miscellaneous Products Of Petroleum And Coal)",Miscellaneous Products Of Petroleum And Coal,Manufacturing,OSHA
+3011,Tires and Inner Tubes (Tires And Inner Tubes),Tires And Inner Tubes,Manufacturing,OSHA
+3021,Rubber and Plastics Footwear (Rubber And Plastics Footwear),Rubber And Plastics Footwear,Manufacturing,OSHA
+3050,"GASKETS, PACKG & SEALG DEVICES & RUBBER & PLASTICS HOSE",,,SEC
+3052,"Rubber and Plastics Hose and Belting (Gaskets, Packing, And Sealing Devices And Rubber)","Gaskets, Packing, And Sealing Devices And Rubber",Manufacturing,OSHA
+3053,"Gaskets, Packing, and Sealing Devices (Gaskets, Packing, And Sealing Devices And Rubber)","Gaskets, Packing, And Sealing Devices And Rubber",Manufacturing,OSHA
+3060,"FABRICATED RUBBER PRODUCTS, NEC",,,SEC
+3061,"Molded, Extruded, and Lathe-Cut Mechanical Rubber Goods (Fabricated Rubber Products, Not Elsewhere)","Fabricated Rubber Products, Not Elsewhere",Manufacturing,OSHA
+3069,"Fabricated Rubber Products, Not Elsewhere Classified (Fabricated Rubber Products, Not Elsewhere)","Fabricated Rubber Products, Not Elsewhere",Manufacturing,OSHA
+3080,MISCELLANEOUS PLASTICS PRODUCTS,,,SEC
+3081,Unsupported Plastics Film and Sheet (Miscellaneous Plastics Products),Miscellaneous Plastics Products,Manufacturing,OSHA
+3082,Unsupported Plastics Profile Shapes (Miscellaneous Plastics Products),Miscellaneous Plastics Products,Manufacturing,OSHA
+3083,"Laminated Plastics Plate, Sheet, and Profile Shapes (Miscellaneous Plastics Products)",Miscellaneous Plastics Products,Manufacturing,OSHA
+3084,Plastics Pipe (Miscellaneous Plastics Products),Miscellaneous Plastics Products,Manufacturing,OSHA
+3085,Plastics Bottles (Miscellaneous Plastics Products),Miscellaneous Plastics Products,Manufacturing,OSHA
+3086,Plastics Foam Products (Miscellaneous Plastics Products),Miscellaneous Plastics Products,Manufacturing,OSHA
+3087,Custom Compounding of Purchased Plastics Resins (Miscellaneous Plastics Products),Miscellaneous Plastics Products,Manufacturing,OSHA
+3088,Plastics Plumbing Fixtures (Miscellaneous Plastics Products),Miscellaneous Plastics Products,Manufacturing,OSHA
+3089,"Plastics Products, Not Elsewhere Classified (Miscellaneous Plastics Products)",Miscellaneous Plastics Products,Manufacturing,OSHA
+3100,LEATHER & LEATHER PRODUCTS,,,SEC
+3111,Leather Tanning and Finishing (Leather Tanning And Finishing),Leather Tanning And Finishing,Manufacturing,OSHA
+3131,Boot and Shoe Cut Stock and Findings (Boot And Shoe Cut Stock And Findings),Boot And Shoe Cut Stock And Findings,Manufacturing,OSHA
+3140,"FOOTWEAR, (NO RUBBER)",,,SEC
+3142,"House Slippers (Footwear, Except Rubber)","Footwear, Except Rubber",Manufacturing,OSHA
+3143,"Men's Footwear, Except Athletic (Footwear, Except Rubber)","Footwear, Except Rubber",Manufacturing,OSHA
+3144,"Women's Footwear, Except Athletic (Footwear, Except Rubber)","Footwear, Except Rubber",Manufacturing,OSHA
+3149,"Footwear, Except Rubber, Not Elsewhere Classified (Footwear, Except Rubber)","Footwear, Except Rubber",Manufacturing,OSHA
+3151,Leather Gloves and Mittens (Leather Gloves And Mittens),Leather Gloves And Mittens,Manufacturing,OSHA
+3161,Luggage,Luggage,Manufacturing,OSHA
+3171,Women's Handbags and Purses (Handbags And Other Personal Leather Goods),Handbags And Other Personal Leather Goods,Manufacturing,OSHA
+3172,"Personal Leather Goods, Except Women's Handbags and Purses (Handbags And Other Personal Leather Goods)",Handbags And Other Personal Leather Goods,Manufacturing,OSHA
+3199,"Leather Goods, Not Elsewhere Classified","Leather Goods, Not Elsewhere Classified",Manufacturing,OSHA
+3211,Flat Glass,Flat Glass,Manufacturing,OSHA
+3220,"GLASS & GLASSWARE, PRESSED OR BLOWN",,,SEC
+3221,"Glass Containers (Glass And Glassware, Pressed Or Blown)","Glass And Glassware, Pressed Or Blown",Manufacturing,OSHA
+3229,"Pressed and Blown Glass and Glassware, Not Elsewhere Classified (Glass And Glassware, Pressed Or Blown)","Glass And Glassware, Pressed Or Blown",Manufacturing,OSHA
+3231,"Glass Products, Made of Purchased Glass (Glass Products, Made Of Purchased Glass)","Glass Products, Made Of Purchased Glass",Manufacturing,OSHA
+3241,"Cement, Hydraulic","Cement, Hydraulic",Manufacturing,OSHA
+3250,STRUCTURAL CLAY PRODUCTS,,,SEC
+3251,Brick and Structural Clay Tile (Structural Clay Products),Structural Clay Products,Manufacturing,OSHA
+3253,Ceramic Wall and Floor Tile (Structural Clay Products),Structural Clay Products,Manufacturing,OSHA
+3255,Clay Refractories (Structural Clay Products),Structural Clay Products,Manufacturing,OSHA
+3259,"Structural Clay Products, Not Elsewhere Classified (Structural Clay Products)",Structural Clay Products,Manufacturing,OSHA
+3260,POTTERY & RELATED PRODUCTS,,,SEC
+3261,Vitreous China Plumbing Fixtures and China and Earthenware Fittings and Bathroom Accessories (Pottery And Related Products),Pottery And Related Products,Manufacturing,OSHA
+3262,Vitreous China Table and Kitchen Articles (Pottery And Related Products),Pottery And Related Products,Manufacturing,OSHA
+3263,Fine Earthenware (Whiteware) Table and Kitchen Articles (Pottery And Related Products),Pottery And Related Products,Manufacturing,OSHA
+3264,Porcelain Electrical Supplies (Pottery And Related Products),Pottery And Related Products,Manufacturing,OSHA
+3269,"Pottery Products, Not Elsewhere Classified (Pottery And Related Products)",Pottery And Related Products,Manufacturing,OSHA
+3270,"CONCRETE, GYPSUM & PLASTER PRODUCTS",,,SEC
+3271,"Concrete Block and Brick (Concrete, Gypsum, And Plaster Products)","Concrete, Gypsum, And Plaster Products",Manufacturing,OSHA
+3272,"Concrete Products, Except Block and Brick (Concrete, Gypsum, And Plaster Products)","Concrete, Gypsum, And Plaster Products",Manufacturing,OSHA
+3273,"Ready-Mixed Concrete (Concrete, Gypsum, And Plaster Products)","Concrete, Gypsum, And Plaster Products",Manufacturing,OSHA
+3274,"Lime (Concrete, Gypsum, And Plaster Products)","Concrete, Gypsum, And Plaster Products",Manufacturing,OSHA
+3275,"Gypsum Products (Concrete, Gypsum, And Plaster Products)","Concrete, Gypsum, And Plaster Products",Manufacturing,OSHA
+3281,Cut Stone and Stone Products (Cut Stone And Stone Products),Cut Stone And Stone Products,Manufacturing,OSHA
+3290,"ABRASIVE, ASBESTOS & MISC NONMETALLIC MINERAL PRODS",,,SEC
+3291,"Abrasive Products (Abrasive, Asbestos, And Miscellaneous)","Abrasive, Asbestos, And Miscellaneous",Manufacturing,OSHA
+3292,"Asbestos Products (Abrasive, Asbestos, And Miscellaneous)","Abrasive, Asbestos, And Miscellaneous",Manufacturing,OSHA
+3295,"Minerals and Earths, Ground or Otherwise Treated (Abrasive, Asbestos, And Miscellaneous)","Abrasive, Asbestos, And Miscellaneous",Manufacturing,OSHA
+3296,"Mineral Wool (Abrasive, Asbestos, And Miscellaneous)","Abrasive, Asbestos, And Miscellaneous",Manufacturing,OSHA
+3297,"Nonclay Refractories (Abrasive, Asbestos, And Miscellaneous)","Abrasive, Asbestos, And Miscellaneous",Manufacturing,OSHA
+3299,"Nonmetallic Mineral Products, Not Elsewhere Classified (Abrasive, Asbestos, And Miscellaneous)","Abrasive, Asbestos, And Miscellaneous",Manufacturing,OSHA
+3310,"STEEL WORKS, BLAST FURNACES & ROLLING & FINISHING MILLS",,,SEC
+3312,"Steel Works, Blast Furnaces (Including Coke Ovens), and Rolling Mills (Steel Works, Blast Furnaces, And Rolling And Finishing Mills)","Steel Works, Blast Furnaces, And Rolling And Finishing Mills",Manufacturing,OSHA
+3313,"Electrometallurgical Products, Except Steel (Steel Works, Blast Furnaces, And Rolling And Finishing Mills)","Steel Works, Blast Furnaces, And Rolling And Finishing Mills",Manufacturing,OSHA
+3315,"Steel Wiredrawing and Steel Nails and Spikes (Steel Works, Blast Furnaces, And Rolling And Finishing Mills)","Steel Works, Blast Furnaces, And Rolling And Finishing Mills",Manufacturing,OSHA
+3316,"Cold-Rolled Steel Sheet, Strip, and Bars (Steel Works, Blast Furnaces, And Rolling And Finishing Mills)","Steel Works, Blast Furnaces, And Rolling And Finishing Mills",Manufacturing,OSHA
+3317,"Steel Pipe and Tubes (Steel Works, Blast Furnaces, And Rolling And Finishing Mills)","Steel Works, Blast Furnaces, And Rolling And Finishing Mills",Manufacturing,OSHA
+3320,IRON & STEEL FOUNDRIES,,,SEC
+3321,Gray and Ductile Iron Foundries (Iron And Steel Foundries),Iron And Steel Foundries,Manufacturing,OSHA
+3322,Malleable Iron Foundries (Iron And Steel Foundries),Iron And Steel Foundries,Manufacturing,OSHA
+3324,Steel Investment Foundries (Iron And Steel Foundries),Iron And Steel Foundries,Manufacturing,OSHA
+3325,"Steel Foundries, Not Elsewhere Classified (Iron And Steel Foundries)",Iron And Steel Foundries,Manufacturing,OSHA
+3330,PRIMARY SMELTING & REFINING OF NONFERROUS METALS,,,SEC
+3331,Primary Smelting and Refining of Copper (Primary Smelting And Refining Of Nonferrous),Primary Smelting And Refining Of Nonferrous,Manufacturing,OSHA
+3334,Primary Production of Aluminum (Primary Smelting And Refining Of Nonferrous),Primary Smelting And Refining Of Nonferrous,Manufacturing,OSHA
+3339,"Primary Smelting and Refining of Nonferrous Metals, Except Copper and Aluminum (Primary Smelting And Refining Of Nonferrous)",Primary Smelting And Refining Of Nonferrous,Manufacturing,OSHA
+3341,Secondary Smelting and Refining of Nonferrous Metals (Secondary Smelting And Refining Of Nonferrous),Secondary Smelting And Refining Of Nonferrous,Manufacturing,OSHA
+3350,ROLLING DRAWING & EXTRUDING OF NONFERROUS METALS,,,SEC
+3351,"Rolling, Drawing, and Extruding Of Copper (Rolling, Drawing, And Extruding Of Nonferrous)","Rolling, Drawing, And Extruding Of Nonferrous",Manufacturing,OSHA
+3353,"Aluminum Sheet, Plate, and Foil (Rolling, Drawing, And Extruding Of Nonferrous)","Rolling, Drawing, And Extruding Of Nonferrous",Manufacturing,OSHA
+3354,"Aluminum Extruded Products (Rolling, Drawing, And Extruding Of Nonferrous)","Rolling, Drawing, And Extruding Of Nonferrous",Manufacturing,OSHA
+3355,"Aluminum Rolling and Drawing, Not Elsewhere Classified (Rolling, Drawing, And Extruding Of Nonferrous)","Rolling, Drawing, And Extruding Of Nonferrous",Manufacturing,OSHA
+3356,"Rolling, Drawing, and Extruding of Nonferrous Metals, Except Copper and Aluminum (Rolling, Drawing, And Extruding Of Nonferrous)","Rolling, Drawing, And Extruding Of Nonferrous",Manufacturing,OSHA
+3357,"Drawing and Insulating of Nonferrous Wire (Rolling, Drawing, And Extruding Of Nonferrous)","Rolling, Drawing, And Extruding Of Nonferrous",Manufacturing,OSHA
+3360,NONFERROUS FOUNDRIES (CASTINGS),,,SEC
+3363,Aluminum Die-Castings (Nonferrous Foundries (castings)),Nonferrous Foundries (castings),Manufacturing,OSHA
+3364,"Nonferrous Die-Castings, Except Aluminum (Nonferrous Foundries (castings))",Nonferrous Foundries (castings),Manufacturing,OSHA
+3365,Aluminum Foundries (Nonferrous Foundries (castings)),Nonferrous Foundries (castings),Manufacturing,OSHA
+3366,Copper Foundries (Nonferrous Foundries (castings)),Nonferrous Foundries (castings),Manufacturing,OSHA
+3369,"Nonferrous Foundries, Except Aluminum and Copper (Nonferrous Foundries (castings))",Nonferrous Foundries (castings),Manufacturing,OSHA
+3390,MISCELLANEOUS PRIMARY METAL PRODUCTS,,,SEC
+3398,Metal Heat Treating (Miscellaneous Primary Metal Products),Miscellaneous Primary Metal Products,Manufacturing,OSHA
+3399,"Primary Metal Products, Not Elsewhere Classified (Miscellaneous Primary Metal Products)",Miscellaneous Primary Metal Products,Manufacturing,OSHA
+3411,Metal Cans (Metal Cans And Shipping Containers),Metal Cans And Shipping Containers,Manufacturing,OSHA
+3412,"Metal Shipping Barrels, Drums, Kegs, and Pails (Metal Cans And Shipping Containers)",Metal Cans And Shipping Containers,Manufacturing,OSHA
+3420,"CUTLERY, HANDTOOLS & GENERAL HARDWARE",,,SEC
+3421,"Cutlery (Cutlery, Handtools, And General Hardware)","Cutlery, Handtools, And General Hardware",Manufacturing,OSHA
+3423,"Hand and Edge Tools, Except Machine Tools and Handsaws (Cutlery, Handtools, And General Hardware)","Cutlery, Handtools, And General Hardware",Manufacturing,OSHA
+3425,"Saw Blades and Handsaws (Cutlery, Handtools, And General Hardware)","Cutlery, Handtools, And General Hardware",Manufacturing,OSHA
+3429,"Hardware, Not Elsewhere Classified (Cutlery, Handtools, And General Hardware)","Cutlery, Handtools, And General Hardware",Manufacturing,OSHA
+3430,"HEATING EQUIP, EXCEPT ELEC & WARM AIR; & PLUMBING FIXTURES",,,SEC
+3431,"Enameled Iron and Metal Sanitary Ware (Heating Equipment, Except Electric And Warm Air;)","Heating Equipment, Except Electric And Warm Air;",Manufacturing,OSHA
+3432,"Plumbing Fixture Fittings and Trim (Heating Equipment, Except Electric And Warm Air;)","Heating Equipment, Except Electric And Warm Air;",Manufacturing,OSHA
+3433,"Heating Equipment, Except Electric and Warm Air Furnaces (Heating Equipment, Except Electric And Warm Air;)","Heating Equipment, Except Electric And Warm Air;",Manufacturing,OSHA
+3440,FABRICATED STRUCTURAL METAL PRODUCTS,,,SEC
+3441,Fabricated Structural Metal (Fabricated Structural Metal Products),Fabricated Structural Metal Products,Manufacturing,OSHA
+3442,"Metal Doors, Sash, Frames, Molding, and Trim Manufacturing (Fabricated Structural Metal Products)",Fabricated Structural Metal Products,Manufacturing,OSHA
+3443,Fabricated Plate Work (Boiler Shops) (Fabricated Structural Metal Products),Fabricated Structural Metal Products,Manufacturing,OSHA
+3444,Sheet Metal Work (Fabricated Structural Metal Products),Fabricated Structural Metal Products,Manufacturing,OSHA
+3446,Architectural and Ornamental Metal Work (Fabricated Structural Metal Products),Fabricated Structural Metal Products,Manufacturing,OSHA
+3448,Prefabricated Metal Buildings and Components (Fabricated Structural Metal Products),Fabricated Structural Metal Products,Manufacturing,OSHA
+3449,Miscellaneous Structural Metal Work (Fabricated Structural Metal Products),Fabricated Structural Metal Products,Manufacturing,OSHA
+3451,"Screw Machine Products (Screw Machine Products, And Bolts, Nuts, Screws, Rivets, And Washers)","Screw Machine Products, And Bolts, Nuts, Screws, Rivets, And Washers",Manufacturing,OSHA
+3452,"Bolts, Nuts, Screws, Rivets, and Washers (Screw Machine Products, And Bolts, Nuts, Screws, Rivets, And Washers)","Screw Machine Products, And Bolts, Nuts, Screws, Rivets, And Washers",Manufacturing,OSHA
+3460,METAL FORGINGS & STAMPINGS,,,SEC
+3462,Iron and Steel Forgings (Metal Forgings And Stampings),Metal Forgings And Stampings,Manufacturing,OSHA
+3463,Nonferrous Forgings (Metal Forgings And Stampings),Metal Forgings And Stampings,Manufacturing,OSHA
+3465,Automotive Stampings (Metal Forgings And Stampings),Metal Forgings And Stampings,Manufacturing,OSHA
+3466,Crowns and Closures (Metal Forgings And Stampings),Metal Forgings And Stampings,Manufacturing,OSHA
+3469,"Metal Stampings, Not Elsewhere Classified (Metal Forgings And Stampings)",Metal Forgings And Stampings,Manufacturing,OSHA
+3470,"COATING, ENGRAVING & ALLIED SERVICES",,,SEC
+3471,"Electroplating, Plating, Polishing, Anodizing, and Coloring (Coating, Engraving, And Allied Services)","Coating, Engraving, And Allied Services",Manufacturing,OSHA
+3479,"Coating, Engraving, and Allied Services, Not Elsewhere Classified (Coating, Engraving, And Allied Services)","Coating, Engraving, And Allied Services",Manufacturing,OSHA
+3480,"ORDNANCE & ACCESSORIES, (NO VEHICLES/GUIDED MISSILES)",,,SEC
+3482,"Small Arms Ammunition (Ordnance And Accessories, Except Vehicles And Guided Missiles)","Ordnance And Accessories, Except Vehicles And Guided Missiles",Manufacturing,OSHA
+3483,"Ammunition, Except for Small Arms (Ordnance And Accessories, Except Vehicles And Guided Missiles)","Ordnance And Accessories, Except Vehicles And Guided Missiles",Manufacturing,OSHA
+3484,"Small Arms (Ordnance And Accessories, Except Vehicles And Guided Missiles)","Ordnance And Accessories, Except Vehicles And Guided Missiles",Manufacturing,OSHA
+3489,"Ordnance and Accessories, Not Elsewhere Classified (Ordnance And Accessories, Except Vehicles And Guided Missiles)","Ordnance And Accessories, Except Vehicles And Guided Missiles",Manufacturing,OSHA
+3490,MISCELLANEOUS FABRICATED METAL PRODUCTS,,,SEC
+3491,Industrial Valves (Miscellaneous Fabricated Metal Products),Miscellaneous Fabricated Metal Products,Manufacturing,OSHA
+3492,Fluid Power Valves and Hose Fittings (Miscellaneous Fabricated Metal Products),Miscellaneous Fabricated Metal Products,Manufacturing,OSHA
+3493,"Steel Springs, Except Wire (Miscellaneous Fabricated Metal Products)",Miscellaneous Fabricated Metal Products,Manufacturing,OSHA
+3494,"Valves and Pipe Fittings, Not Elsewhere Classified (Miscellaneous Fabricated Metal Products)",Miscellaneous Fabricated Metal Products,Manufacturing,OSHA
+3495,Wire Springs (Miscellaneous Fabricated Metal Products),Miscellaneous Fabricated Metal Products,Manufacturing,OSHA
+3496,Miscellaneous Fabricated Wire Products (Miscellaneous Fabricated Metal Products),Miscellaneous Fabricated Metal Products,Manufacturing,OSHA
+3497,Metal Foil and Leaf (Miscellaneous Fabricated Metal Products),Miscellaneous Fabricated Metal Products,Manufacturing,OSHA
+3498,Fabricated Pipe and Pipe Fittings (Miscellaneous Fabricated Metal Products),Miscellaneous Fabricated Metal Products,Manufacturing,OSHA
+3499,"Fabricated Metal Products, Not Elsewhere Classified (Miscellaneous Fabricated Metal Products)",Miscellaneous Fabricated Metal Products,Manufacturing,OSHA
+3510,ENGINES & TURBINES,,,SEC
+3511,"Steam, Gas, and Hydraulic Turbines, and Turbine Generator Set Units (Engines And Turbines)",Engines And Turbines,Manufacturing,OSHA
+3519,"Internal Combustion Engines, Not Elsewhere Classified (Engines And Turbines)",Engines And Turbines,Manufacturing,OSHA
+3523,Farm Machinery and Equipment (Farm And Garden Machinery And Equipment),Farm And Garden Machinery And Equipment,Manufacturing,OSHA
+3524,Lawn and Garden Tractors and Home Lawn and Garden Equipment (Farm And Garden Machinery And Equipment),Farm And Garden Machinery And Equipment,Manufacturing,OSHA
+3530,"CONSTRUCTION, MINING & MATERIALS HANDLING MACHINERY & EQUIP",,,SEC
+3531,"Construction Machinery and Equipment (Construction, Mining, And Materials Handling)","Construction, Mining, And Materials Handling",Manufacturing,OSHA
+3532,"Mining Machinery and Equipment, Except Oil and Gas Field Machinery and Equipment (Construction, Mining, And Materials Handling)","Construction, Mining, And Materials Handling",Manufacturing,OSHA
+3533,"Oil and Gas Field Machinery and Equipment (Construction, Mining, And Materials Handling)","Construction, Mining, And Materials Handling",Manufacturing,OSHA
+3534,"Elevators and Moving Stairways (Construction, Mining, And Materials Handling)","Construction, Mining, And Materials Handling",Manufacturing,OSHA
+3535,"Conveyors and Conveying Equipment (Construction, Mining, And Materials Handling)","Construction, Mining, And Materials Handling",Manufacturing,OSHA
+3536,"Overhead Traveling Cranes, Hoists, and Monorail Systems (Construction, Mining, And Materials Handling)","Construction, Mining, And Materials Handling",Manufacturing,OSHA
+3537,"Industrial Trucks, Tractors, Trailers, and Stackers (Construction, Mining, And Materials Handling)","Construction, Mining, And Materials Handling",Manufacturing,OSHA
+3540,METALWORKG MACHINERY & EQUIPMENT,,,SEC
+3541,"Machine Tools, Metal Cutting Types (Metalworking Machinery And Equipment)",Metalworking Machinery And Equipment,Manufacturing,OSHA
+3542,"Machine Tools, Metal Forming Types (Metalworking Machinery And Equipment)",Metalworking Machinery And Equipment,Manufacturing,OSHA
+3543,Industrial Patterns (Metalworking Machinery And Equipment),Metalworking Machinery And Equipment,Manufacturing,OSHA
+3544,"Special Dies and Tools, Die Sets, Jigs and Fixtures, and Industrial Molds (Metalworking Machinery And Equipment)",Metalworking Machinery And Equipment,Manufacturing,OSHA
+3545,"Cutting Tools, Machine Tool Accessories, and Machinists' Precision Measuring Devices (Metalworking Machinery And Equipment)",Metalworking Machinery And Equipment,Manufacturing,OSHA
+3546,Power-Driven Handtools (Metalworking Machinery And Equipment),Metalworking Machinery And Equipment,Manufacturing,OSHA
+3547,Rolling Mill Machinery and Equipment (Metalworking Machinery And Equipment),Metalworking Machinery And Equipment,Manufacturing,OSHA
+3548,Electric and Gas Welding and Soldering Equipment (Metalworking Machinery And Equipment),Metalworking Machinery And Equipment,Manufacturing,OSHA
+3549,"Metalworking Machinery, Not Elsewhere Classified (Metalworking Machinery And Equipment)",Metalworking Machinery And Equipment,Manufacturing,OSHA
+3550,SPECIAL INDUSTRY MACHINERY (NO METALWORKING MACHINERY),,,SEC
+3552,"Textile Machinery (Special Industry Machinery, Except Metalworking)","Special Industry Machinery, Except Metalworking",Manufacturing,OSHA
+3553,"Woodworking Machinery (Special Industry Machinery, Except Metalworking)","Special Industry Machinery, Except Metalworking",Manufacturing,OSHA
+3554,"Paper Industries Machinery (Special Industry Machinery, Except Metalworking)","Special Industry Machinery, Except Metalworking",Manufacturing,OSHA
+3555,"Printing Trades Machinery and Equipment (Special Industry Machinery, Except Metalworking)","Special Industry Machinery, Except Metalworking",Manufacturing,OSHA
+3556,"Food Products Machinery (Special Industry Machinery, Except Metalworking)","Special Industry Machinery, Except Metalworking",Manufacturing,OSHA
+3559,"Special Industry Machinery, Not Elsewhere Classified (Special Industry Machinery, Except Metalworking)","Special Industry Machinery, Except Metalworking",Manufacturing,OSHA
+3560,GENERAL INDUSTRIAL MACHINERY & EQUIPMENT,,,SEC
+3561,Pumps and Pumping Equipment (General Industrial Machinery And Equipment),General Industrial Machinery And Equipment,Manufacturing,OSHA
+3562,Ball and Roller Bearings (General Industrial Machinery And Equipment),General Industrial Machinery And Equipment,Manufacturing,OSHA
+3563,Air and Gas Compressors (General Industrial Machinery And Equipment),General Industrial Machinery And Equipment,Manufacturing,OSHA
+3564,Industrial and Commercial Fans and Blowers and Air Purification Equipment (General Industrial Machinery And Equipment),General Industrial Machinery And Equipment,Manufacturing,OSHA
+3565,Packaging Machinery (General Industrial Machinery And Equipment),General Industrial Machinery And Equipment,Manufacturing,OSHA
+3566,"Speed Changers, Industrial High-Speed Drives, and Gears (General Industrial Machinery And Equipment)",General Industrial Machinery And Equipment,Manufacturing,OSHA
+3567,Industrial Process Furnaces and Ovens (General Industrial Machinery And Equipment),General Industrial Machinery And Equipment,Manufacturing,OSHA
+3568,"Mechanical Power Transmission Equipment, Not Elsewhere Classified (General Industrial Machinery And Equipment)",General Industrial Machinery And Equipment,Manufacturing,OSHA
+3569,"General Industrial Machinery and Equipment, Not Elsewhere (General Industrial Machinery And Equipment)",General Industrial Machinery And Equipment,Manufacturing,OSHA
+3570,COMPUTER & OFFICE EQUIPMENT,,,SEC
+3571,Electronic Computers (Computer And Office Equipment),Computer And Office Equipment,Manufacturing,OSHA
+3572,Computer Storage Devices (Computer And Office Equipment),Computer And Office Equipment,Manufacturing,OSHA
+3575,Computer Terminals (Computer And Office Equipment),Computer And Office Equipment,Manufacturing,OSHA
+3576,COMPUTER COMMUNICATIONS EQUIPMENT,,,SEC
+3577,"Computer Peripheral Equipment, Not Elsewhere Classified (Computer And Office Equipment)",Computer And Office Equipment,Manufacturing,OSHA
+3578,"Calculating and Accounting Machines, Except Electronic Computers (Computer And Office Equipment)",Computer And Office Equipment,Manufacturing,OSHA
+3579,"Office Machines, Not Elsewhere Classified (Computer And Office Equipment)",Computer And Office Equipment,Manufacturing,OSHA
+3580,REFRIGERATION & SERVICE INDUSTRY MACHINERY,,,SEC
+3581,Automatic Vending Machines (Refrigeration And Service Industry Machinery),Refrigeration And Service Industry Machinery,Manufacturing,OSHA
+3582,"Commercial Laundry, Drycleaning, and Pressing Machines (Refrigeration And Service Industry Machinery)",Refrigeration And Service Industry Machinery,Manufacturing,OSHA
+3585,Air-Conditioning and Warm Air Heating Equipment and Commercial and Industrial Refrigeration Equipment (Refrigeration And Service Industry Machinery),Refrigeration And Service Industry Machinery,Manufacturing,OSHA
+3586,Measuring and Dispensing Pumps (Refrigeration And Service Industry Machinery),Refrigeration And Service Industry Machinery,Manufacturing,OSHA
+3589,"Service Industry Machinery, Not Elsewhere Classified (Refrigeration And Service Industry Machinery)",Refrigeration And Service Industry Machinery,Manufacturing,OSHA
+3590,MISC INDUSTRIAL & COMMERCIAL MACHINERY & EQUIPMENT,,,SEC
+3592,"Carburetors, Pistons, Piston Rings, and Valves (Miscellaneous Industrial And Commercial)",Miscellaneous Industrial And Commercial,Manufacturing,OSHA
+3593,Fluid Power Cylinders and Actuators (Miscellaneous Industrial And Commercial),Miscellaneous Industrial And Commercial,Manufacturing,OSHA
+3594,Fluid Power Pumps and Motors (Miscellaneous Industrial And Commercial),Miscellaneous Industrial And Commercial,Manufacturing,OSHA
+3596,"Scales and Balances, Except Laboratory (Miscellaneous Industrial And Commercial)",Miscellaneous Industrial And Commercial,Manufacturing,OSHA
+3599,"Industrial and Commercial Machinery and Equipment, Not Elsewhere Classified (Miscellaneous Industrial And Commercial)",Miscellaneous Industrial And Commercial,Manufacturing,OSHA
+3600,ELECTRONIC & OTHER ELECTRICAL EQUIPMENT (NO COMPUTER EQUIP),,,SEC
+3612,"Power, Distribution, and Specialty Transformers (Electric Transmission And Distribution Equipment)",Electric Transmission And Distribution Equipment,Manufacturing,OSHA
+3613,Switchgear and Switchboard Apparatus (Electric Transmission And Distribution Equipment),Electric Transmission And Distribution Equipment,Manufacturing,OSHA
+3620,ELECTRICAL INDUSTRIAL APPARATUS,,,SEC
+3621,Motors and Generators (Electrical Industrial Apparatus),Electrical Industrial Apparatus,Manufacturing,OSHA
+3624,Carbon and Graphite Products (Electrical Industrial Apparatus),Electrical Industrial Apparatus,Manufacturing,OSHA
+3625,Relays and Industrial Controls (Electrical Industrial Apparatus),Electrical Industrial Apparatus,Manufacturing,OSHA
+3629,"Electrical Industrial Apparatus, Not Elsewhere Classified (Electrical Industrial Apparatus)",Electrical Industrial Apparatus,Manufacturing,OSHA
+3630,HOUSEHOLD APPLIANCES,,,SEC
+3631,Household Cooking Equipment (Household Appliances),Household Appliances,Manufacturing,OSHA
+3632,Household Refrigerators and HOme and Farm Freezers (Household Appliances),Household Appliances,Manufacturing,OSHA
+3633,Household Laundry Equipment (Household Appliances),Household Appliances,Manufacturing,OSHA
+3634,Electric Housewares and Fans (Household Appliances),Household Appliances,Manufacturing,OSHA
+3635,Household Vacuum Cleaners (Household Appliances),Household Appliances,Manufacturing,OSHA
+3639,"Household Appliances, Not Elsewhere Classified (Household Appliances)",Household Appliances,Manufacturing,OSHA
+3640,ELECTRIC LIGHTING & WIRING EQUIPMENT,,,SEC
+3641,Electric Lamp Bulbs and Tubes (Electric Lighting And Wiring Equipment),Electric Lighting And Wiring Equipment,Manufacturing,OSHA
+3643,Current-Carrying Wiring Devices (Electric Lighting And Wiring Equipment),Electric Lighting And Wiring Equipment,Manufacturing,OSHA
+3644,Noncurrent-Carrying Wiring Devices (Electric Lighting And Wiring Equipment),Electric Lighting And Wiring Equipment,Manufacturing,OSHA
+3645,Residential Electric Lighting Fixtures (Electric Lighting And Wiring Equipment),Electric Lighting And Wiring Equipment,Manufacturing,OSHA
+3646,"Commercial, Industrial, and Institutional Electric Lighting Fixtures (Electric Lighting And Wiring Equipment)",Electric Lighting And Wiring Equipment,Manufacturing,OSHA
+3647,Vehicular Lighting Equipment (Electric Lighting And Wiring Equipment),Electric Lighting And Wiring Equipment,Manufacturing,OSHA
+3648,"Lighting Equipment, Not Elsewhere Classified (Electric Lighting And Wiring Equipment)",Electric Lighting And Wiring Equipment,Manufacturing,OSHA
+3651,"Household Audio and Video Equipment (Household Audio And Video Equipment, And Audio)","Household Audio And Video Equipment, And Audio",Manufacturing,OSHA
+3652,"Phonograph Records and Prerecorded Audio Tapes and Disks (Household Audio And Video Equipment, And Audio)","Household Audio And Video Equipment, And Audio",Manufacturing,OSHA
+3661,Telephone and Telegraph Apparatus (Communications Equipment),Communications Equipment,Manufacturing,OSHA
+3663,Radio and Television Broadcasting and Communications Equipment (Communications Equipment),Communications Equipment,Manufacturing,OSHA
+3669,"Communications Equipment, Not Elsewhere Classified (Communications Equipment)",Communications Equipment,Manufacturing,OSHA
+3670,ELECTRONIC COMPONENTS & ACCESSORIES,,,SEC
+3671,Electron Tubes (Electronic Components And Accessories),Electronic Components And Accessories,Manufacturing,OSHA
+3672,Printed Circuit Boards (Electronic Components And Accessories),Electronic Components And Accessories,Manufacturing,OSHA
+3674,Semiconductors and Related Devices (Electronic Components And Accessories),Electronic Components And Accessories,Manufacturing,OSHA
+3675,Electronic Capacitors (Electronic Components And Accessories),Electronic Components And Accessories,Manufacturing,OSHA
+3676,Electronic Resistors (Electronic Components And Accessories),Electronic Components And Accessories,Manufacturing,OSHA
+3677,"Electronic Coils, Transformers, and Other Inductors (Electronic Components And Accessories)",Electronic Components And Accessories,Manufacturing,OSHA
+3678,Electronic Connectors (Electronic Components And Accessories),Electronic Components And Accessories,Manufacturing,OSHA
+3679,"Electronic Components, Not Elsewhere Classified (Electronic Components And Accessories)",Electronic Components And Accessories,Manufacturing,OSHA
+3690,"MISCELLANEOUS ELECTRICAL MACHINERY, EQUIPMENT & SUPPLIES",,,SEC
+3691,"Storage Batteries (Miscellaneous Electrical Machinery, Equipment, and Supplies)","Miscellaneous Electrical Machinery, Equipment, and Supplies",Manufacturing,OSHA
+3692,"Primary Batteries, Dry and Wet (Miscellaneous Electrical Machinery, Equipment, and Supplies)","Miscellaneous Electrical Machinery, Equipment, and Supplies",Manufacturing,OSHA
+3694,"Electrical Equipment for Internal Combustion Engines (Miscellaneous Electrical Machinery, Equipment, and Supplies)","Miscellaneous Electrical Machinery, Equipment, and Supplies",Manufacturing,OSHA
+3695,"Magnetic And Optical Recording Media (Miscellaneous Electrical Machinery, Equipment, and Supplies)","Miscellaneous Electrical Machinery, Equipment, and Supplies",Manufacturing,OSHA
+3699,"Electrical Machinery, Equipment, and Supplies, Not Elsewhere (Miscellaneous Electrical Machinery, Equipment, and Supplies)","Miscellaneous Electrical Machinery, Equipment, and Supplies",Manufacturing,OSHA
+3711,Motor Vehicles and Passenger Car Bodies (Motor Vehicles And Motor Vehicle Equipment),Motor Vehicles And Motor Vehicle Equipment,Manufacturing,OSHA
+3713,Truck and Bus Bodies (Motor Vehicles And Motor Vehicle Equipment),Motor Vehicles And Motor Vehicle Equipment,Manufacturing,OSHA
+3714,Motor Vehicle Parts and Accessories (Motor Vehicles And Motor Vehicle Equipment),Motor Vehicles And Motor Vehicle Equipment,Manufacturing,OSHA
+3715,Truck Trailers (Motor Vehicles And Motor Vehicle Equipment),Motor Vehicles And Motor Vehicle Equipment,Manufacturing,OSHA
+3716,Motor Homes (Motor Vehicles And Motor Vehicle Equipment),Motor Vehicles And Motor Vehicle Equipment,Manufacturing,OSHA
+3720,AIRCRAFT & PARTS,,,SEC
+3721,Aircraft (Aircraft And Parts),Aircraft And Parts,Manufacturing,OSHA
+3724,Aircraft Engines and Engine Parts (Aircraft And Parts),Aircraft And Parts,Manufacturing,OSHA
+3728,"Aircraft Parts and Auxiliary Equipment, Not Elsewhere Classified (Aircraft And Parts)",Aircraft And Parts,Manufacturing,OSHA
+3730,SHIP & BOAT BUILDING & REPAIRING,,,SEC
+3731,Ship Building and Repairing (Ship And Boat Building And Repairing),Ship And Boat Building And Repairing,Manufacturing,OSHA
+3732,Boat Building and Repairing (Ship And Boat Building And Repairing),Ship And Boat Building And Repairing,Manufacturing,OSHA
+3743,Railroad Equipment,Railroad Equipment,Manufacturing,OSHA
+3751,"Motorcycles, Bicycles, and Parts (Motorcycles, Bicycles, And Parts)","Motorcycles, Bicycles, And Parts",Manufacturing,OSHA
+3760,GUIDED MISSILES & SPACE VEHICLES & PARTS,,,SEC
+3761,Guided Missiles and Space Vehicles (Guided Missiles And Space Vehicles And Parts),Guided Missiles And Space Vehicles And Parts,Manufacturing,OSHA
+3764,Guided Missile and Space Vehicle Propulsion Units and Propulsion Unit Parts (Guided Missiles And Space Vehicles And Parts),Guided Missiles And Space Vehicles And Parts,Manufacturing,OSHA
+3769,"Guided Missile Space Vehicle Parts and Auxiliary Equipment, Not Elsewhere Classified (Guided Missiles And Space Vehicles And Parts)",Guided Missiles And Space Vehicles And Parts,Manufacturing,OSHA
+3790,MISCELLANEOUS TRANSPORTATION EQUIPMENT,,,SEC
+3792,Travel Trailers and Campers (Miscellaneous Transportation Equipment),Miscellaneous Transportation Equipment,Manufacturing,OSHA
+3795,Tanks and Tank Components (Miscellaneous Transportation Equipment),Miscellaneous Transportation Equipment,Manufacturing,OSHA
+3799,"Transportation Equipment, Not Elsewhere Classified (Miscellaneous Transportation Equipment)",Miscellaneous Transportation Equipment,Manufacturing,OSHA
+3812,"Search, Detection, Navigation, Guidance, Aeronautical, and Nautical Systems and Instruments (Search, Detection, Navigation, Guidance, Aeronautical, and Nautical Systems, Instruments, and Equipment)","Search, Detection, Navigation, Guidance, Aeronautical, and Nautical Systems, Instruments, and Equipment",Manufacturing,OSHA
+3821,"Laboratory Apparatus and Furniture (Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments)","Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments",Manufacturing,OSHA
+3822,"Automatic Controls for Regulating Residential and Commercial Environments and Appliances (Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments)","Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments",Manufacturing,OSHA
+3823,"Industrial Instruments for Measurement, Display, and Control of Process Variables; and Related Products (Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments)","Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments",Manufacturing,OSHA
+3824,"Totalizing Fluid Meters and Counting Devices (Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments)","Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments",Manufacturing,OSHA
+3825,"Instruments for Measuring and Testing of Electricity and Electrical Signals (Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments)","Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments",Manufacturing,OSHA
+3826,"Laboratory Analytical Instruments (Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments)","Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments",Manufacturing,OSHA
+3827,"Optical Instruments and Lenses (Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments)","Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments",Manufacturing,OSHA
+3829,"Measuring and Controlling Devices, Not Elsewhere Classified (Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments)","Laboratory Apparatus And Analytical, Optical,  Measuring, and Controlling Instruments",Manufacturing,OSHA
+3841,"Surgical and Medical Instruments and Apparatus (Surgical, Medical, And Dental Instruments And Supplies)","Surgical, Medical, And Dental Instruments And Supplies",Manufacturing,OSHA
+3842,"Orthopedic, Prosthetic, and Surgical Appliances and Supplies (Surgical, Medical, And Dental Instruments And Supplies)","Surgical, Medical, And Dental Instruments And Supplies",Manufacturing,OSHA
+3843,"Dental Equipment and Supplies (Surgical, Medical, And Dental Instruments And Supplies)","Surgical, Medical, And Dental Instruments And Supplies",Manufacturing,OSHA
+3844,"X-Ray Apparatus and Tubes and Related Irradiation Apparatus (Surgical, Medical, And Dental Instruments And Supplies)","Surgical, Medical, And Dental Instruments And Supplies",Manufacturing,OSHA
+3845,"Electromedical and Electrotherapeutic Apparatus (Surgical, Medical, And Dental Instruments And Supplies)","Surgical, Medical, And Dental Instruments And Supplies",Manufacturing,OSHA
+3851,Ophthalmic Goods,Ophthalmic Goods,Manufacturing,OSHA
+3861,Photographic Equipment and Supplies (Photographic Equipment And Supplies),Photographic Equipment And Supplies,Manufacturing,OSHA
+3873,"Watches, Clocks, Clockwork Operated Devices, and Parts","Watches, Clocks, Clockwork Operated Devices, and Parts",Manufacturing,OSHA
+3910,"JEWELRY, SILVERWARE & PLATED WARE",,,SEC
+3911,"Jewelry, Precious Metal (Jewelry, Silverware, And Plated Ware)","Jewelry, Silverware, And Plated Ware",Manufacturing,OSHA
+3914,"Silverware, Plated Ware, and Stainless Steel Ware (Jewelry, Silverware, And Plated Ware)","Jewelry, Silverware, And Plated Ware",Manufacturing,OSHA
+3915,"Jewelers' Findings and Materials, and Lapidary Work (Jewelry, Silverware, And Plated Ware)","Jewelry, Silverware, And Plated Ware",Manufacturing,OSHA
+3931,Musical Instruments,Musical Instruments,Manufacturing,OSHA
+3942,"Dolls and Stuffed Toys (Dolls, Toys, Games And Sporting And Athletic)","Dolls, Toys, Games And Sporting And Athletic",Manufacturing,OSHA
+3944,"Games, Toys, and Children's Vehicles, Except Dolls and Bicycles (Dolls, Toys, Games And Sporting And Athletic)","Dolls, Toys, Games And Sporting And Athletic",Manufacturing,OSHA
+3949,"Sporting and Athletic Goods, Not Elsewhere Classified (Dolls, Toys, Games And Sporting And Athletic)","Dolls, Toys, Games And Sporting And Athletic",Manufacturing,OSHA
+3950,"PENS, PENCILS & OTHER ARTISTS' MATERIALS",,,SEC
+3951,"Pens, Mechanical Pencils, and Parts (Pens, Pencils, And Other Artists Materials)","Pens, Pencils, And Other Artists Materials",Manufacturing,OSHA
+3952,"Lead Pencils, Crayons, and Artists' Materials (Pens, Pencils, And Other Artists Materials)","Pens, Pencils, And Other Artists Materials",Manufacturing,OSHA
+3953,"Marking Devices (Pens, Pencils, And Other Artists Materials)","Pens, Pencils, And Other Artists Materials",Manufacturing,OSHA
+3955,"Carbon Paper and Inked Ribbons (Pens, Pencils, And Other Artists Materials)","Pens, Pencils, And Other Artists Materials",Manufacturing,OSHA
+3960,COSTUME JEWELRY & NOVELTIES,,,SEC
+3961,"Costume Jewelry and Costume Novelties, Except Precious Metal (Costume Jewelry, Costume Novelties, Buttons, And Miscellaneous Notions, Ecept Precious Metal)","Costume Jewelry, Costume Novelties, Buttons, And Miscellaneous Notions, Ecept Precious Metal",Manufacturing,OSHA
+3965,"Fasteners, Buttons, Needles, and Pins (Costume Jewelry, Costume Novelties, Buttons, And Miscellaneous Notions, Ecept Precious Metal)","Costume Jewelry, Costume Novelties, Buttons, And Miscellaneous Notions, Ecept Precious Metal",Manufacturing,OSHA
+3990,MISCELLANEOUS MANUFACTURING INDUSTRIES,,,SEC
+3991,Brooms and Brushes (Miscellaneous Manufacturing Industries),Miscellaneous Manufacturing Industries,Manufacturing,OSHA
+3993,Signs and Advertising Specialties (Miscellaneous Manufacturing Industries),Miscellaneous Manufacturing Industries,Manufacturing,OSHA
+3995,Burial Caskets (Miscellaneous Manufacturing Industries),Miscellaneous Manufacturing Industries,Manufacturing,OSHA
+3996,"Linoleum, Asphalted-Felt-Base, and Other Hard Surface Floor Coverings, Not Elsewhere Classified (Miscellaneous Manufacturing Industries)",Miscellaneous Manufacturing Industries,Manufacturing,OSHA
+3999,"Manufacturing Industries, Not Elsewhere Classified (Miscellaneous Manufacturing Industries)",Miscellaneous Manufacturing Industries,Manufacturing,OSHA
+4011,"Railroads, Line-Haul Operating (Railroads)",Railroads,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4013,Railroad Switching and Terminal Establishments (Railroads),Railroads,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4100,LOCAL & SUBURBAN TRANSIT & INTERURBAN HWY PASSENGER TRANS,,,SEC
+4111,Local and Suburban Transit (Local And Suburban Passenger Transportation),Local And Suburban Passenger Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4119,"Local Passenger Transportation, Not Elsewhere Classified (Local And Suburban Passenger Transportation)",Local And Suburban Passenger Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4121,Taxicabs,Taxicabs,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4131,Intercity and Rural Bus Transportation (Intercity And Rural Bus Transportation),Intercity And Rural Bus Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4141,Local Bus Charter Service (Bus Charter Service),Bus Charter Service,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4142,"Bus Charter Service, Except Local (Bus Charter Service)",Bus Charter Service,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4151,School Buses,School Buses,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4173,Terminal and Service Facilities for Motor Vehicle Passenger Transportation (Terminal And Service Facilities For Motor Vehicle),Terminal And Service Facilities For Motor Vehicle,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4210,TRUCKING & COURIER SERVICES (NO AIR),,,SEC
+4212,"Local Trucking Without Storage (Trucking And Courier Services, Except Air)","Trucking And Courier Services, Except Air","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4213,"Trucking, Except Local (Trucking And Courier Services, Except Air)","Trucking And Courier Services, Except Air","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4214,"Local Trucking With Storage (Trucking And Courier Services, Except Air)","Trucking And Courier Services, Except Air","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4215,"Courier Services, Except by Air (Trucking And Courier Services, Except Air)","Trucking And Courier Services, Except Air","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4220,PUBLIC WAREHOUSING & STORAGE,,,SEC
+4221,Farm Product Warehousing and Storage (Public Warehousing And Storage),Public Warehousing And Storage,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4222,Refrigerated Warehousing and Storage (Public Warehousing And Storage),Public Warehousing And Storage,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4225,General Warehousing and Storage (Public Warehousing And Storage),Public Warehousing And Storage,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4226,"Special Warehousing and Storage, Not Elsewhere Classified (Public Warehousing And Storage)",Public Warehousing And Storage,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4231,Terminal and Joint Terminal Maintenance Facilities for Motor Freight Transportation (Terminal And Joint Terminal Maintenance),Terminal And Joint Terminal Maintenance,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4311,United States Postal Service,United States Postal Service,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4400,WATER TRANSPORTATION,,,SEC
+4412,Deep Sea Foreign Transportation of Freight (Deep Sea Foreign Transportation Of Freight),Deep Sea Foreign Transportation Of Freight,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4424,Deep Sea Domestic Transportation of Freight (Deep Sea Domestic Transportation Of Freight),Deep Sea Domestic Transportation Of Freight,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4432,Freight Transportation on the Great Lakes-St. Lawrence Seaway (Freight Transportation On The Great Lakes-st.),Freight Transportation On The Great Lakes-st.,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4449,"Water Transportation of Freight, Not Elsewhere Classified (Water Transportation Of Freight, Not Elsewhere)","Water Transportation Of Freight, Not Elsewhere","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4481,"Deep Sea Transportation of Passengers, Except by Ferry (Water Transportation Of Passengers)",Water Transportation Of Passengers,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4482,Ferries (Water Transportation Of Passengers),Water Transportation Of Passengers,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4489,"Water Transportation of Passengers, Not Elsewhere Classified (Water Transportation Of Passengers)",Water Transportation Of Passengers,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4491,Marine Cargo Handling (Services Incidental To Water Transportation),Services Incidental To Water Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4492,Towing and Tugboat Services (Services Incidental To Water Transportation),Services Incidental To Water Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4493,Marinas (Services Incidental To Water Transportation),Services Incidental To Water Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4499,"Water Transportation Services, Not Elsewhere Classified (Services Incidental To Water Transportation)",Services Incidental To Water Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4512,"Air Transportation, Scheduled (Air Transportation, Scheduled, And Air Courier)","Air Transportation, Scheduled, And Air Courier","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4513,"Air Courier Services (Air Transportation, Scheduled, And Air Courier)","Air Transportation, Scheduled, And Air Courier","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4522,"Air Transportation, Nonscheduled","Air Transportation, Nonscheduled","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4581,"Airports, Flying Fields, and Airport Terminal Services (Airports, Flying Fields, And Airport Terminal)","Airports, Flying Fields, And Airport Terminal","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4610,PIPE LINES (NO NATURAL GAS),,,SEC
+4612,"Crude Petroleum Pipelines (Pipelines, Except Natural Gas)","Pipelines, Except Natural Gas","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4613,"Refined Petroleum Pipelines (Pipelines, Except Natural Gas)","Pipelines, Except Natural Gas","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4619,"Pipelines, Not Elsewhere Classified (Pipelines, Except Natural Gas)","Pipelines, Except Natural Gas","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4700,TRANSPORTATION SERVICES,,,SEC
+4724,Travel Agencies (Arrangement Of Passenger Transportation),Arrangement Of Passenger Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4725,Tour Operators (Arrangement Of Passenger Transportation),Arrangement Of Passenger Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4729,"Arrangement of Passenger Transportation, Not Elsewhere Classified (Arrangement Of Passenger Transportation)",Arrangement Of Passenger Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4731,Arrangement of Transportation of Freight and Cargo (Arrangement Of Transportation Of Freight And Cargo),Arrangement Of Transportation Of Freight And Cargo,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4741,Rental of Railroad Cars (Rental Of Railroad Cars),Rental Of Railroad Cars,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4783,Packing and Crating (Miscellaneous Services Incidental To Transportation),Miscellaneous Services Incidental To Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4785,Fixed Facilities and Inspection and Weighing Services for Motor Vehicle Transportation (Miscellaneous Services Incidental To Transportation),Miscellaneous Services Incidental To Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4789,"Transportation Services, Not Elsewhere Classified (Miscellaneous Services Incidental To Transportation)",Miscellaneous Services Incidental To Transportation,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4812,Radiotelephone Communications (Telephone Communications),Telephone Communications,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4813,"Telephone Communications, Except Radiotelephone (Telephone Communications)",Telephone Communications,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4822,Telegraph and Other Message Communications (Telegraph And Other Message Communications),Telegraph And Other Message Communications,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4832,Radio Broadcasting Stations (Radio And Television Broadcasting Stations),Radio And Television Broadcasting Stations,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4833,Television Broadcasting Stations (Radio And Television Broadcasting Stations),Radio And Television Broadcasting Stations,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4841,Cable and Other Pay Television Services (Cable And Other Pay Television Services),Cable And Other Pay Television Services,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4899,"Communications Services, Not Elsewhere Classified (Communications Services, Not Elsewhere)","Communications Services, Not Elsewhere","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4900,"ELECTRIC, GAS & SANITARY SERVICES",,,SEC
+4911,Electric Services,Electric Services,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4922,Natural Gas Transmission (Gas Production And Distribution),Gas Production And Distribution,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4923,Natural Gas Transmission and Distribution (Gas Production And Distribution),Gas Production And Distribution,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4924,Natural Gas Distribution (Gas Production And Distribution),Gas Production And Distribution,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4925,"Mixed, Manufactured, or Liquefied Petroleum Gas Production and/or (Gas Production And Distribution)",Gas Production And Distribution,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4931,"Electric and Other Services Combined (Combination Electric And Gas, And Other Utility)","Combination Electric And Gas, And Other Utility","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4932,"Gas and Other Services Combined (Combination Electric And Gas, And Other Utility)","Combination Electric And Gas, And Other Utility","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4939,"Combination Utilities, Not Elsewhere Classified (Combination Electric And Gas, And Other Utility)","Combination Electric And Gas, And Other Utility","Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4941,Water Supply,Water Supply,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4950,SANITARY SERVICES,,,SEC
+4952,Sewerage Systems (Sanitary Services),Sanitary Services,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4953,Refuse Systems (Sanitary Services),Sanitary Services,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4955,HAZARDOUS WASTE MANAGEMENT,,,SEC
+4959,"Sanitary Services, Not Elsewhere Classified (Sanitary Services)",Sanitary Services,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4961,Steam and Air-Conditioning Supply (Steam And Air-conditioning Supply),Steam And Air-conditioning Supply,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4971,Irrigation Systems,Irrigation Systems,"Transportation, Communications, Electric, Gas, And Sanitary Services",OSHA
+4991,COGENERATION SERVICES & SMALL POWER PRODUCERS,,,SEC
+5000,WHOLESALE-DURABLE GOODS,,,SEC
+5010,WHOLESALE-MOTOR VEHICLES & MOTOR VEHICLE PARTS & SUPPLIES,,,SEC
+5012,Automobiles and Other Motor Vehicles (Motor Vehicles And Motor Vehicle Parts And Supplies),Motor Vehicles And Motor Vehicle Parts And Supplies,Wholesale Trade,OSHA
+5013,Motor Vehicle Supplies and New Parts (Motor Vehicles And Motor Vehicle Parts And Supplies),Motor Vehicles And Motor Vehicle Parts And Supplies,Wholesale Trade,OSHA
+5014,Tires and Tubes (Motor Vehicles And Motor Vehicle Parts And Supplies),Motor Vehicles And Motor Vehicle Parts And Supplies,Wholesale Trade,OSHA
+5015,"Motor Vehicle Parts, Used (Motor Vehicles And Motor Vehicle Parts And Supplies)",Motor Vehicles And Motor Vehicle Parts And Supplies,Wholesale Trade,OSHA
+5020,WHOLESALE-FURNITURE & HOME FURNISHINGS,,,SEC
+5021,Furniture (Furniture And Home Furnishings),Furniture And Home Furnishings,Wholesale Trade,OSHA
+5023,Home furnishings (Furniture And Home Furnishings),Furniture And Home Furnishings,Wholesale Trade,OSHA
+5030,WHOLESALE-LUMBER & OTHER CONSTRUCTION MATERIALS,,,SEC
+5031,"Lumber, Plywood, Millwork, and Wood Panels (Lumber And Other Construction Materials)",Lumber And Other Construction Materials,Wholesale Trade,OSHA
+5032,"Brick, Stone, and Related Construction Materials (Lumber And Other Construction Materials)",Lumber And Other Construction Materials,Wholesale Trade,OSHA
+5033,"Roofing, Siding, and Insulation Materials (Lumber And Other Construction Materials)",Lumber And Other Construction Materials,Wholesale Trade,OSHA
+5039,"Construction Materials, Not Elsewhere Classified (Lumber And Other Construction Materials)",Lumber And Other Construction Materials,Wholesale Trade,OSHA
+5040,WHOLESALE-PROFESSIONAL & COMMERCIAL EQUIPMENT & SUPPLIES,,,SEC
+5043,Photographic Equipment and Supplies (Professional And Commercial Equipment And Supplies),Professional And Commercial Equipment And Supplies,Wholesale Trade,OSHA
+5044,Office Equipment (Professional And Commercial Equipment And Supplies),Professional And Commercial Equipment And Supplies,Wholesale Trade,OSHA
+5045,Computers and Computer Peripheral Equipment and Software (Professional And Commercial Equipment And Supplies),Professional And Commercial Equipment And Supplies,Wholesale Trade,OSHA
+5046,"Commercial Equipment, Not Elsewhere Classified (Professional And Commercial Equipment And Supplies)",Professional And Commercial Equipment And Supplies,Wholesale Trade,OSHA
+5047,"Medical, Dental, and Hospital Equipment and Supplies (Professional And Commercial Equipment And Supplies)",Professional And Commercial Equipment And Supplies,Wholesale Trade,OSHA
+5048,Ophthalmic Goods (Professional And Commercial Equipment And Supplies),Professional And Commercial Equipment And Supplies,Wholesale Trade,OSHA
+5049,"Professional Equipment and Supplies, Not Elsewhere Classified (Professional And Commercial Equipment And Supplies)",Professional And Commercial Equipment And Supplies,Wholesale Trade,OSHA
+5050,WHOLESALE-METALS & MINERALS (NO PETROLEUM),,,SEC
+5051,"Metals Service Centers and Offices (Metals And Minerals, Except Petroleum)","Metals And Minerals, Except Petroleum",Wholesale Trade,OSHA
+5052,"Coal and Other Minerals and Ores (Metals And Minerals, Except Petroleum)","Metals And Minerals, Except Petroleum",Wholesale Trade,OSHA
+5063,"Electrical Apparatus and Equipment Wiring Supplies, and Construction Materials (Electrical Goods)",Electrical Goods,Wholesale Trade,OSHA
+5064,"Electrical Appliances, Television and Radio Sets (Electrical Goods)",Electrical Goods,Wholesale Trade,OSHA
+5065,"Electronic Parts and Equipment, Not Elsewhere Classified (Electrical Goods)",Electrical Goods,Wholesale Trade,OSHA
+5070,WHOLESALE-HARDWARE & PLUMBING & HEATING EQUIPMENT & SUPPLIES,,,SEC
+5072,"Hardware (Hardware, And Plumbing And Heating Equipment)","Hardware, And Plumbing And Heating Equipment",Wholesale Trade,OSHA
+5074,"Plumbing and Heating Equipment and Supplies (Hydronics) (Hardware, And Plumbing And Heating Equipment)","Hardware, And Plumbing And Heating Equipment",Wholesale Trade,OSHA
+5075,"Warm Air Heating and Air-Conditioning Equipment and Supplies (Hardware, And Plumbing And Heating Equipment)","Hardware, And Plumbing And Heating Equipment",Wholesale Trade,OSHA
+5078,"Refrigeration Equipment and Supplies (Hardware, And Plumbing And Heating Equipment)","Hardware, And Plumbing And Heating Equipment",Wholesale Trade,OSHA
+5080,"WHOLESALE-MACHINERY, EQUIPMENT & SUPPLIES",,,SEC
+5082,"Construction and Mining (Except Petroleum) Machinery and Equipment (Machinery, Equipment, And Supplies)","Machinery, Equipment, And Supplies",Wholesale Trade,OSHA
+5083,"Farm and Garden Machinery and Equipment (Machinery, Equipment, And Supplies)","Machinery, Equipment, And Supplies",Wholesale Trade,OSHA
+5084,"Industrial Machinery and Equipment (Machinery, Equipment, And Supplies)","Machinery, Equipment, And Supplies",Wholesale Trade,OSHA
+5085,"Industrial Supplies (Machinery, Equipment, And Supplies)","Machinery, Equipment, And Supplies",Wholesale Trade,OSHA
+5087,"Service Establishment Equipment and Supplies (Machinery, Equipment, And Supplies)","Machinery, Equipment, And Supplies",Wholesale Trade,OSHA
+5088,"Transportation Equipment and Supplies, Except Motor Vehicles (Machinery, Equipment, And Supplies)","Machinery, Equipment, And Supplies",Wholesale Trade,OSHA
+5090,WHOLESALE-MISC DURABLE GOODS,,,SEC
+5091,Sporting and Recreational Goods and Supplies (Miscellaneous Durable Goods),Miscellaneous Durable Goods,Wholesale Trade,OSHA
+5092,Toys and Hobby Goods and Supplies (Miscellaneous Durable Goods),Miscellaneous Durable Goods,Wholesale Trade,OSHA
+5093,Scrap and Waste Materials (Miscellaneous Durable Goods),Miscellaneous Durable Goods,Wholesale Trade,OSHA
+5094,"Jewelry, Watches, Precious Stones, and Precious Metals (Miscellaneous Durable Goods)",Miscellaneous Durable Goods,Wholesale Trade,OSHA
+5099,"Durable Goods, Not Elsewhere Classified (Miscellaneous Durable Goods)",Miscellaneous Durable Goods,Wholesale Trade,OSHA
+5110,WHOLESALE-PAPER & PAPER PRODUCTS,,,SEC
+5111,Printing and Writing Paper (Paper And Paper Products),Paper And Paper Products,Wholesale Trade,OSHA
+5112,Stationery and Office Supplies (Paper And Paper Products),Paper And Paper Products,Wholesale Trade,OSHA
+5113,Industrial and Personal Service Paper (Paper And Paper Products),Paper And Paper Products,Wholesale Trade,OSHA
+5122,"Drugs, Drug Proprietaries, and Druggists' Sundries (Drugs, Drug Proprietaries, And Druggists' Sundries)","Drugs, Drug Proprietaries, And Druggists' Sundries",Wholesale Trade,OSHA
+5130,"WHOLESALE-APPAREL, PIECE GOODS & NOTIONS",,,SEC
+5131,"Piece Goods, Notions, and Other Dry Good (Apparel, Piece Goods, And Notions)","Apparel, Piece Goods, And Notions",Wholesale Trade,OSHA
+5136,"Men's and Boy's Clothing and Furnishings (Apparel, Piece Goods, And Notions)","Apparel, Piece Goods, And Notions",Wholesale Trade,OSHA
+5137,"Women's, Children's, and Infants' Clothing and Accessories (Apparel, Piece Goods, And Notions)","Apparel, Piece Goods, And Notions",Wholesale Trade,OSHA
+5139,"Footwear (Apparel, Piece Goods, And Notions)","Apparel, Piece Goods, And Notions",Wholesale Trade,OSHA
+5140,WHOLESALE-GROCERIES & RELATED PRODUCTS,,,SEC
+5141,"Groceries, General Line (Groceries And Related Products)",Groceries And Related Products,Wholesale Trade,OSHA
+5142,Packaged Frozen Foods (Groceries And Related Products),Groceries And Related Products,Wholesale Trade,OSHA
+5143,"Dairy Products, Except Dried or Canned (Groceries And Related Products)",Groceries And Related Products,Wholesale Trade,OSHA
+5144,Poultry and Poultry Products (Groceries And Related Products),Groceries And Related Products,Wholesale Trade,OSHA
+5145,Confectionery (Groceries And Related Products),Groceries And Related Products,Wholesale Trade,OSHA
+5146,Fish and Seafoods (Groceries And Related Products),Groceries And Related Products,Wholesale Trade,OSHA
+5147,Meats and Meat Products (Groceries And Related Products),Groceries And Related Products,Wholesale Trade,OSHA
+5148,Fresh Fruits and Vegetables (Groceries And Related Products),Groceries And Related Products,Wholesale Trade,OSHA
+5149,"Groceries and Related Products, Not Elsewhere Classified (Groceries And Related Products)",Groceries And Related Products,Wholesale Trade,OSHA
+5150,WHOLESALE-FARM PRODUCT RAW MATERIALS,,,SEC
+5153,Grain and Field Beans (Farm-product Raw Materials),Farm-product Raw Materials,Wholesale Trade,OSHA
+5154,Livestock (Farm-product Raw Materials),Farm-product Raw Materials,Wholesale Trade,OSHA
+5159,"Farm-Product Raw Materials, Not Elsewhere Classified (Farm-product Raw Materials)",Farm-product Raw Materials,Wholesale Trade,OSHA
+5160,WHOLESALE-CHEMICALS & ALLIED PRODUCTS,,,SEC
+5162,Plastics Materials and Basic Forms and Shapes (Chemicals And Allied Products),Chemicals And Allied Products,Wholesale Trade,OSHA
+5169,"Chemicals and Allied Products, Not Elsewhere Classified (Chemicals And Allied Products)",Chemicals And Allied Products,Wholesale Trade,OSHA
+5171,Petroleum Bulk stations and Terminals (Petroleum And Petroleum Products),Petroleum And Petroleum Products,Wholesale Trade,OSHA
+5172,"Petroleum and Petroleum Products Wholesalers, Except Bulk Stations and Terminals (Petroleum And Petroleum Products)",Petroleum And Petroleum Products,Wholesale Trade,OSHA
+5180,"WHOLESALE-BEER, WINE & DISTILLED ALCOHOLIC BEVERAGES",,,SEC
+5181,"Beer and Ale (Beer, Wine, And Distilled Alcoholic Beverages)","Beer, Wine, And Distilled Alcoholic Beverages",Wholesale Trade,OSHA
+5182,"Wine and Distilled Alcoholic Beverages (Beer, Wine, And Distilled Alcoholic Beverages)","Beer, Wine, And Distilled Alcoholic Beverages",Wholesale Trade,OSHA
+5190,WHOLESALE-MISCELLANEOUS NONDURABLE GOODS,,,SEC
+5191,Farm Supplies (Miscellaneous Non-durable Goods),Miscellaneous Non-durable Goods,Wholesale Trade,OSHA
+5192,"Books, Periodicals, and Newspapers (Miscellaneous Non-durable Goods)",Miscellaneous Non-durable Goods,Wholesale Trade,OSHA
+5193,"Flowers, Nursery Stock, and Florists' Supplies (Miscellaneous Non-durable Goods)",Miscellaneous Non-durable Goods,Wholesale Trade,OSHA
+5194,Tobacco and Tobacco Products (Miscellaneous Non-durable Goods),Miscellaneous Non-durable Goods,Wholesale Trade,OSHA
+5198,"Paints, Varnishes, and Supplies (Miscellaneous Non-durable Goods)",Miscellaneous Non-durable Goods,Wholesale Trade,OSHA
+5199,"Nondurable Goods, Not Elsewhere Classified (Miscellaneous Non-durable Goods)",Miscellaneous Non-durable Goods,Wholesale Trade,OSHA
+5200,"RETAIL-BUILDING MATERIALS, HARDWARE, GARDEN SUPPLY",,,SEC
+5211,Lumber and Other Building Materials Dealers (Lumber And Other Building Materials Dealers),Lumber And Other Building Materials Dealers,Retail Trade,OSHA
+5231,"Paint, Glass, and Wallpaper Stores (Paint, Glass And Wallpaper Stores)","Paint, Glass And Wallpaper Stores",Retail Trade,OSHA
+5251,Hardware Stores,Hardware Stores,Retail Trade,OSHA
+5261,"Retail Nurseries, Lawn and Garden Supply Stores (Retail Nurseries, Lawn And Garden Supply Stores)","Retail Nurseries, Lawn And Garden Supply Stores",Retail Trade,OSHA
+5271,Mobile Home Dealers,Mobile Home Dealers,Retail Trade,OSHA
+5311,Department Stores,Department Stores,Retail Trade,OSHA
+5331,Variety Stores,Variety Stores,Retail Trade,OSHA
+5399,Miscellaneous General Merchandise Stores,Miscellaneous General Merchandise Stores,Retail Trade,OSHA
+5400,RETAIL-FOOD STORES,,,SEC
+5411,Grocery Stores,Grocery Stores,Retail Trade,OSHA
+5412,RETAIL-CONVENIENCE STORES,,,SEC
+5421,"Meat and Fish (Seafood) Markets, Including Freezer Provisioners (Meat And Fish (seafood) Markets, Including)","Meat And Fish (seafood) Markets, Including",Retail Trade,OSHA
+5431,Fruit and Vegetable Markets (Fruit And Vegetable Markets),Fruit And Vegetable Markets,Retail Trade,OSHA
+5441,"Candy, Nut, and Confectionery Stores (Candy, Nut, And Confectionery Stores)","Candy, Nut, And Confectionery Stores",Retail Trade,OSHA
+5451,Dairy Products Stores,Dairy Products Stores,Retail Trade,OSHA
+5461,Retail Bakeries,Retail Bakeries,Retail Trade,OSHA
+5499,Miscellaneous Food Stores,Miscellaneous Food Stores,Retail Trade,OSHA
+5500,RETAIL-AUTO DEALERS & GASOLINE STATIONS,,,SEC
+5511,Motor Vehicle Dealers (New and Used) (Motor Vehicle Dealers (new And Used)),Motor Vehicle Dealers (new And Used),Retail Trade,OSHA
+5521,Motor Vehicle Dealers (Used Only) (Motor Vehicle Dealers (used Only)),Motor Vehicle Dealers (used Only),Retail Trade,OSHA
+5531,Auto and Home Supply Stores (Auto And Home Supply Stores),Auto And Home Supply Stores,Retail Trade,OSHA
+5541,Gasoline Service Stations,Gasoline Service Stations,Retail Trade,OSHA
+5551,Boat Dealers,Boat Dealers,Retail Trade,OSHA
+5561,Recreational Vehicle Dealers,Recreational Vehicle Dealers,Retail Trade,OSHA
+5571,Motorcycle Dealers,Motorcycle Dealers,Retail Trade,OSHA
+5599,"Automotive Dealers, Not Elsewhere Classified","Automotive Dealers, Not Elsewhere Classified",Retail Trade,OSHA
+5600,RETAIL-APPAREL & ACCESSORY STORES,,,SEC
+5611,Men's and Boys' Clothing and Accessory Stores (Men's And Boys' Clothing And Accessory Stores),Men's And Boys' Clothing And Accessory Stores,Retail Trade,OSHA
+5621,Women's Clothing Stores,Women's Clothing Stores,Retail Trade,OSHA
+5632,Women's Accessory and Specialty Stores (Women's Accessory And Specialty Stores),Women's Accessory And Specialty Stores,Retail Trade,OSHA
+5641,Children's and Infants' Wear Stores (Children's And Infants' Wear Stores),Children's And Infants' Wear Stores,Retail Trade,OSHA
+5651,Family Clothing Stores,Family Clothing Stores,Retail Trade,OSHA
+5661,Shoe Stores,Shoe Stores,Retail Trade,OSHA
+5699,Miscellaneous Apparel and Accessory Stores (Miscellaneous Apparel And Accessory Stores),Miscellaneous Apparel And Accessory Stores,Retail Trade,OSHA
+5700,"RETAIL-HOME FURNITURE, FURNISHINGS & EQUIPMENT STORES",,,SEC
+5712,Furniture Stores (Home Furniture And Furnishings Stores),Home Furniture And Furnishings Stores,Retail Trade,OSHA
+5713,Floor Covering Stores (Home Furniture And Furnishings Stores),Home Furniture And Furnishings Stores,Retail Trade,OSHA
+5714,"Drapery, Curtain, and Upholstery Stores (Home Furniture And Furnishings Stores)",Home Furniture And Furnishings Stores,Retail Trade,OSHA
+5719,Miscellaneous home furnishings Stores (Home Furniture And Furnishings Stores),Home Furniture And Furnishings Stores,Retail Trade,OSHA
+5722,Household Appliance Stores,Household Appliance Stores,Retail Trade,OSHA
+5731,"Radio, Television, and Consumer Electronics Stores (Radio, Television, Consumer Electronics, And Music Stores)","Radio, Television, Consumer Electronics, And Music Stores",Retail Trade,OSHA
+5734,"Computer and Computer Software Stores (Radio, Television, Consumer Electronics, And Music Stores)","Radio, Television, Consumer Electronics, And Music Stores",Retail Trade,OSHA
+5735,"Record and Prerecorded Tape Stores (Radio, Television, Consumer Electronics, And Music Stores)","Radio, Television, Consumer Electronics, And Music Stores",Retail Trade,OSHA
+5736,"Musical Instrument Stores (Radio, Television, Consumer Electronics, And Music Stores)","Radio, Television, Consumer Electronics, And Music Stores",Retail Trade,OSHA
+5810,RETAIL-EATING & DRINKING PLACES,,,SEC
+5812,Eating Places (Eating And Drinking Places),Eating And Drinking Places,Retail Trade,OSHA
+5813,Drinking Places (alcoholic Beverages) (Eating And Drinking Places),Eating And Drinking Places,Retail Trade,OSHA
+5900,RETAIL-MISCELLANEOUS RETAIL,,,SEC
+5912,Drug Stores and Proprietary Stores (Drug Stores And Proprietary Stores),Drug Stores And Proprietary Stores,Retail Trade,OSHA
+5921,Liquor Stores,Liquor Stores,Retail Trade,OSHA
+5932,Used Merchandise Stores,Used Merchandise Stores,Retail Trade,OSHA
+5940,RETAIL-MISCELLANEOUS SHOPPING GOODS STORES,,,SEC
+5941,Sporting Goods Stores and Bicycle Shops (Miscellaneous Shopping Goods Stores),Miscellaneous Shopping Goods Stores,Retail Trade,OSHA
+5942,Book Stores (Miscellaneous Shopping Goods Stores),Miscellaneous Shopping Goods Stores,Retail Trade,OSHA
+5943,Stationery Stores (Miscellaneous Shopping Goods Stores),Miscellaneous Shopping Goods Stores,Retail Trade,OSHA
+5944,Jewelry Stores (Miscellaneous Shopping Goods Stores),Miscellaneous Shopping Goods Stores,Retail Trade,OSHA
+5945,"Hobby, Toy, and Game Shops (Miscellaneous Shopping Goods Stores)",Miscellaneous Shopping Goods Stores,Retail Trade,OSHA
+5946,Camera and Photographic Supply Stores (Miscellaneous Shopping Goods Stores),Miscellaneous Shopping Goods Stores,Retail Trade,OSHA
+5947,"Gift, Novelty, and Souvenir Shops (Miscellaneous Shopping Goods Stores)",Miscellaneous Shopping Goods Stores,Retail Trade,OSHA
+5948,Luggage and Leather Goods Stores (Miscellaneous Shopping Goods Stores),Miscellaneous Shopping Goods Stores,Retail Trade,OSHA
+5949,"Sewing, Needlework, and Piece Goods Stores (Miscellaneous Shopping Goods Stores)",Miscellaneous Shopping Goods Stores,Retail Trade,OSHA
+5960,RETAIL-NONSTORE RETAILERS,,,SEC
+5961,Catalog and Mail-Order Houses (Nonstore Retailers),Nonstore Retailers,Retail Trade,OSHA
+5962,Automatic Merchandising Machine Operators (Nonstore Retailers),Nonstore Retailers,Retail Trade,OSHA
+5963,Direct Selling Establishments (Nonstore Retailers),Nonstore Retailers,Retail Trade,OSHA
+5983,Fuel Oil Dealers (Fuel Dealers),Fuel Dealers,Retail Trade,OSHA
+5984,Liquefied Petroleum Gas (Bottled Gas) Dealers (Fuel Dealers),Fuel Dealers,Retail Trade,OSHA
+5989,"Fuel Dealers, Not Elsewhere Classified (Fuel Dealers)",Fuel Dealers,Retail Trade,OSHA
+5990,"RETAIL-RETAIL STORES, NEC",,,SEC
+5992,"Florists (Retail Stores, Not Elsewhere Classified)","Retail Stores, Not Elsewhere Classified",Retail Trade,OSHA
+5993,"Tobacco Stores and Stands (Retail Stores, Not Elsewhere Classified)","Retail Stores, Not Elsewhere Classified",Retail Trade,OSHA
+5994,"News Dealers and Newsstands (Retail Stores, Not Elsewhere Classified)","Retail Stores, Not Elsewhere Classified",Retail Trade,OSHA
+5995,"Optical Goods Stores (Retail Stores, Not Elsewhere Classified)","Retail Stores, Not Elsewhere Classified",Retail Trade,OSHA
+5999,"Miscellaneous Retail Stores, Not Elsewhere Classified (Retail Stores, Not Elsewhere Classified)","Retail Stores, Not Elsewhere Classified",Retail Trade,OSHA
+6011,Federal Reserve Banks (Central Reserve Depository Institutions),Central Reserve Depository Institutions,"Finance, Insurance, And Real Estate",OSHA
+6019,"Central Reserve Depository Institutions, Not Elsewhere Classified (Central Reserve Depository Institutions)",Central Reserve Depository Institutions,"Finance, Insurance, And Real Estate",OSHA
+6021,National Commercial Banks (Commercial Banks),Commercial Banks,"Finance, Insurance, And Real Estate",OSHA
+6022,State Commercial Banks (Commercial Banks),Commercial Banks,"Finance, Insurance, And Real Estate",OSHA
+6029,"Commercial Banks, Not Elsewhere Classified (Commercial Banks)",Commercial Banks,"Finance, Insurance, And Real Estate",OSHA
+6035,"Savings Institutions, Federally Chartered (Savings Institutions)",Savings Institutions,"Finance, Insurance, And Real Estate",OSHA
+6036,"Savings Institutions, Not Federally Chartered (Savings Institutions)",Savings Institutions,"Finance, Insurance, And Real Estate",OSHA
+6061,"Credit Unions, Federally Chartered (Credit Unions)",Credit Unions,"Finance, Insurance, And Real Estate",OSHA
+6062,"Credit Unions, Not Federally Chartered (Credit Unions)",Credit Unions,"Finance, Insurance, And Real Estate",OSHA
+6081,Branches and Agencies of Foreign Banks (Foreign Banking And Branches And Agencies Of),Foreign Banking And Branches And Agencies Of,"Finance, Insurance, And Real Estate",OSHA
+6082,Foreign Trade and International Banking Institutions (Foreign Banking And Branches And Agencies Of),Foreign Banking And Branches And Agencies Of,"Finance, Insurance, And Real Estate",OSHA
+6091,"Non-deposit Trust Facilities, (Functions Related To Depository Banking)",Functions Related To Depository Banking,"Finance, Insurance, And Real Estate",OSHA
+6099,"Functions Related to Depository Banking, Not Elsewhere Classified (Functions Related To Depository Banking)",Functions Related To Depository Banking,"Finance, Insurance, And Real Estate",OSHA
+6111,Federal and Federally-Sponsored Credit Agencies (Federal And Federally-sponsored Credit Agencies),Federal And Federally-sponsored Credit Agencies,"Finance, Insurance, And Real Estate",OSHA
+6141,Personal Credit Institutions,Personal Credit Institutions,"Finance, Insurance, And Real Estate",OSHA
+6153,"Short-Term Business Credit Institutions, Except Agricultural (Business Credit Institutions)",Business Credit Institutions,"Finance, Insurance, And Real Estate",OSHA
+6159,Miscellaneous business Credit Institutions (Business Credit Institutions),Business Credit Institutions,"Finance, Insurance, And Real Estate",OSHA
+6162,Mortgage Bankers and Loan Correspondents (Mortgage Bankers And Brokers),Mortgage Bankers And Brokers,"Finance, Insurance, And Real Estate",OSHA
+6163,Loan Brokers (Mortgage Bankers And Brokers),Mortgage Bankers And Brokers,"Finance, Insurance, And Real Estate",OSHA
+6172,FINANCE LESSORS,,,SEC
+6189,ASSET-BACKED SECURITIES,,,SEC
+6199,FINANCE SERVICES,,,SEC
+6200,"SECURITY & COMMODITY BROKERS, DEALERS, EXCHANGES & SERVICES",,,SEC
+6211,"Security Brokers, Dealers, and Flotation Companies (Security Brokers, Dealers, And Flotation)","Security Brokers, Dealers, And Flotation","Finance, Insurance, And Real Estate",OSHA
+6221,Commodity Contracts Brokers and Dealers (Commodity Contracts Brokers And Dealers),Commodity Contracts Brokers And Dealers,"Finance, Insurance, And Real Estate",OSHA
+6231,Security and Commodity Exchanges (Security And Commodity Exchanges),Security And Commodity Exchanges,"Finance, Insurance, And Real Estate",OSHA
+6282,Investment Advice (Services Allied With The Exchange Of Securities),Services Allied With The Exchange Of Securities,"Finance, Insurance, And Real Estate",OSHA
+6289,"Services Allied With the Exchange of Securities or Commodities, Not Elsewhere Classified (Services Allied With The Exchange Of Securities)",Services Allied With The Exchange Of Securities,"Finance, Insurance, And Real Estate",OSHA
+6311,Life Insurance,Life Insurance,"Finance, Insurance, And Real Estate",OSHA
+6321,Accident and Health Insurance (Accident And Health Insurance And Medical),Accident And Health Insurance And Medical,"Finance, Insurance, And Real Estate",OSHA
+6324,Hospital and Medical Service Plans (Accident And Health Insurance And Medical),Accident And Health Insurance And Medical,"Finance, Insurance, And Real Estate",OSHA
+6331,"Fire, Marine, and Casualty Insurance (Fire, Marine, And Casualty Insurance)","Fire, Marine, And Casualty Insurance","Finance, Insurance, And Real Estate",OSHA
+6351,Surety Insurance,Surety Insurance,"Finance, Insurance, And Real Estate",OSHA
+6361,Title Insurance,Title Insurance,"Finance, Insurance, And Real Estate",OSHA
+6371,"Pension, Health, and Welfare Funds (Pension, Health, And Welfare Funds)","Pension, Health, And Welfare Funds","Finance, Insurance, And Real Estate",OSHA
+6399,"Insurance Carriers, Not Elsewhere Classified","Insurance Carriers, Not Elsewhere Classified","Finance, Insurance, And Real Estate",OSHA
+6411,"Insurance Agents, Brokers, and Service (Insurance Agents, Brokers, And Service)","Insurance Agents, Brokers, And Service","Finance, Insurance, And Real Estate",OSHA
+6500,REAL ESTATE,,,SEC
+6510,REAL ESTATE OPERATORS (NO DEVELOPERS) & LESSORS,,,SEC
+6512,Operators of Nonresidential Buildings (Real Estate Operators (except Developers) And Lessors),Real Estate Operators (except Developers) And Lessors,"Finance, Insurance, And Real Estate",OSHA
+6513,Operators of Apartment Buildings (Real Estate Operators (except Developers) And Lessors),Real Estate Operators (except Developers) And Lessors,"Finance, Insurance, And Real Estate",OSHA
+6514,Operators of Dwellings Other Than Apartment Buildings (Real Estate Operators (except Developers) And Lessors),Real Estate Operators (except Developers) And Lessors,"Finance, Insurance, And Real Estate",OSHA
+6515,Operators of Residential Mobile Home Sites (Real Estate Operators (except Developers) And Lessors),Real Estate Operators (except Developers) And Lessors,"Finance, Insurance, And Real Estate",OSHA
+6517,Lessors of Railroad Property (Real Estate Operators (except Developers) And Lessors),Real Estate Operators (except Developers) And Lessors,"Finance, Insurance, And Real Estate",OSHA
+6519,"Lessors of Real Property, Not Elsewhere Classified (Real Estate Operators (except Developers) And Lessors)",Real Estate Operators (except Developers) And Lessors,"Finance, Insurance, And Real Estate",OSHA
+6531,Real Estate Agents and Managers (Real Estate Agents And Managers),Real Estate Agents And Managers,"Finance, Insurance, And Real Estate",OSHA
+6532,REAL ESTATE DEALERS (FOR THEIR OWN ACCOUNT),,,SEC
+6541,Title Abstract Offices,Title Abstract Offices,"Finance, Insurance, And Real Estate",OSHA
+6552,"Land Subdividers and Developers, Except Cemeteries (Land Subdividers And Developers)",Land Subdividers And Developers,"Finance, Insurance, And Real Estate",OSHA
+6553,Cemetery Subdividers and Developers (Land Subdividers And Developers),Land Subdividers And Developers,"Finance, Insurance, And Real Estate",OSHA
+6712,Offices of Bank Holding Companies (Holding Offices),Holding Offices,"Finance, Insurance, And Real Estate",OSHA
+6719,"Offices of Holding Companies, Not Elsewhere Classified (Holding Offices)",Holding Offices,"Finance, Insurance, And Real Estate",OSHA
+6722,"Management Investment Offices, Open-End (Investment Offices)",Investment Offices,"Finance, Insurance, And Real Estate",OSHA
+6726,"Unit Investment Trusts, Face-Amount Certificate Offices, and Closed-End Management Investment Offices (Investment Offices)",Investment Offices,"Finance, Insurance, And Real Estate",OSHA
+6732,"Educational, Religious, and Charitable Trusts (Trusts)",Trusts,"Finance, Insurance, And Real Estate",OSHA
+6733,"Trusts, Except Educational, Religious, and Charitable (Trusts)",Trusts,"Finance, Insurance, And Real Estate",OSHA
+6770,BLANK CHECKS,,,SEC
+6792,Oil Royalty Traders (Miscellaneous Investing),Miscellaneous Investing,"Finance, Insurance, And Real Estate",OSHA
+6794,Patent Owners and Lessors (Miscellaneous Investing),Miscellaneous Investing,"Finance, Insurance, And Real Estate",OSHA
+6795,MINERAL ROYALTY TRADERS,,,SEC
+6798,Real Estate Investment Trusts (Miscellaneous Investing),Miscellaneous Investing,"Finance, Insurance, And Real Estate",OSHA
+6799,"Investors, Not Elsewhere Classified (Miscellaneous Investing)",Miscellaneous Investing,"Finance, Insurance, And Real Estate",OSHA
+700,AGRICULTURAL SERVICES,,,SEC
+7000,"HOTELS, ROOMING HOUSES, CAMPS & OTHER LODGING PLACES",,,SEC
+7011,Hotels and Motels (Hotels And Motels),Hotels And Motels,Services,OSHA
+7021,Rooming and Boarding Houses (Rooming And Boarding Houses),Rooming And Boarding Houses,Services,OSHA
+7032,Sporting and Recreational Camps (Camps And Recreational Vehicle Parks),Camps And Recreational Vehicle Parks,Services,OSHA
+7033,Recreational Vehicle Parks and Campsites (Camps And Recreational Vehicle Parks),Camps And Recreational Vehicle Parks,Services,OSHA
+7041,"Organization Hotels and Lodging Houses, on Membership Basis (Organization Hotels And Lodging Houses, On)","Organization Hotels And Lodging Houses, On",Services,OSHA
+711,Soil Preparation Services,Soil Preparation Services,"Agriculture, Forestry, And Fishing",OSHA
+7200,SERVICES-PERSONAL SERVICES,,,SEC
+721,"Crop Planting, Cultivating, and Protecting (Crop Services)",Crop Services,"Agriculture, Forestry, And Fishing",OSHA
+7211,"Power Laundries, Family and Commercial (Laundry, Cleaning, And Garment Services)","Laundry, Cleaning, And Garment Services",Services,OSHA
+7212,"Garment Pressing, and Agents for Laundries and Drycleaners (Laundry, Cleaning, And Garment Services)","Laundry, Cleaning, And Garment Services",Services,OSHA
+7213,"Linen Supply (Laundry, Cleaning, And Garment Services)","Laundry, Cleaning, And Garment Services",Services,OSHA
+7215,"Coin-Operated Laundries and Drycleaning (Laundry, Cleaning, And Garment Services)","Laundry, Cleaning, And Garment Services",Services,OSHA
+7216,"Drycleaning Plants, Except Rug Cleaning (Laundry, Cleaning, And Garment Services)","Laundry, Cleaning, And Garment Services",Services,OSHA
+7217,"Carpet and Upholstery Cleaning (Laundry, Cleaning, And Garment Services)","Laundry, Cleaning, And Garment Services",Services,OSHA
+7218,"Industrial Launderers (Laundry, Cleaning, And Garment Services)","Laundry, Cleaning, And Garment Services",Services,OSHA
+7219,"Laundry and Garment Services, Not Elsewhere Classified (Laundry, Cleaning, And Garment Services)","Laundry, Cleaning, And Garment Services",Services,OSHA
+722,"Crop Harvesting, Primarily by Machine (Crop Services)",Crop Services,"Agriculture, Forestry, And Fishing",OSHA
+7221,"Photographic Studios, Portrait","Photographic Studios, Portrait",Services,OSHA
+723,"Crop Preparation Services for Market, Except Cotton Ginning (Crop Services)",Crop Services,"Agriculture, Forestry, And Fishing",OSHA
+7231,Beauty Shops,Beauty Shops,Services,OSHA
+724,Cotton Ginning (Crop Services),Crop Services,"Agriculture, Forestry, And Fishing",OSHA
+7241,Barber Shops,Barber Shops,Services,OSHA
+7251,Shoe Repair Shops and Shoeshine Parlors (Shoe Repair Shops And Shoeshine Parlors),Shoe Repair Shops And Shoeshine Parlors,Services,OSHA
+7261,Funeral Service and Crematories (Funeral Service And Crematories),Funeral Service And Crematories,Services,OSHA
+7291,Tax Return Preparation Services (Miscellaneous Personal Services),Miscellaneous Personal Services,Services,OSHA
+7299,"Miscellaneous Personal Services, Not Elsewhere Classified (Miscellaneous Personal Services)",Miscellaneous Personal Services,Services,OSHA
+7310,SERVICES-ADVERTISING,,,SEC
+7311,Advertising Agencies (Advertising),Advertising,Services,OSHA
+7312,Outdoor Advertising Services (Advertising),Advertising,Services,OSHA
+7313,"Radio, Television, and Publishers' Advertising Representatives (Advertising)",Advertising,Services,OSHA
+7319,"Advertising, Not Elsewhere Classified (Advertising)",Advertising,Services,OSHA
+7320,"SERVICES-CONSUMER CREDIT REPORTING, COLLECTION AGENCIES",,,SEC
+7322,"Adjustment and Collection Services (Consumer Credit Reporting Agencies, Mercantile)","Consumer Credit Reporting Agencies, Mercantile",Services,OSHA
+7323,"Credit Reporting Services (Consumer Credit Reporting Agencies, Mercantile)","Consumer Credit Reporting Agencies, Mercantile",Services,OSHA
+7330,"SERVICES-MAILING, REPRODUCTION, COMMERCIAL ART & PHOTOGRAPHY",,,SEC
+7331,"Direct Mail Advertising Services (Mailing, Reproduction, Commercial Art And Photography, and Stenographic Services)","Mailing, Reproduction, Commercial Art And Photography, and Stenographic Services",Services,OSHA
+7334,"Photocopying and Duplicating Services (Mailing, Reproduction, Commercial Art And Photography, and Stenographic Services)","Mailing, Reproduction, Commercial Art And Photography, and Stenographic Services",Services,OSHA
+7335,"Commercial Photography (Mailing, Reproduction, Commercial Art And Photography, and Stenographic Services)","Mailing, Reproduction, Commercial Art And Photography, and Stenographic Services",Services,OSHA
+7336,"Commercial Art and Graphic Design (Mailing, Reproduction, Commercial Art And Photography, and Stenographic Services)","Mailing, Reproduction, Commercial Art And Photography, and Stenographic Services",Services,OSHA
+7338,"Secretarial and Court Reporting Services (Mailing, Reproduction, Commercial Art And Photography, and Stenographic Services)","Mailing, Reproduction, Commercial Art And Photography, and Stenographic Services",Services,OSHA
+7340,SERVICES-TO DWELLINGS & OTHER BUILDINGS,,,SEC
+7342,Disinfecting and Pest Control Services (Services To Dwellings And Other Buildings),Services To Dwellings And Other Buildings,Services,OSHA
+7349,"Building Cleaning and Maintenance Services, Not Elsewhere (Services To Dwellings And Other Buildings)",Services To Dwellings And Other Buildings,Services,OSHA
+7350,SERVICES-MISCELLANEOUS EQUIPMENT RENTAL & LEASING,,,SEC
+7352,Medical Equipment Rental and Leasing (Miscellaneous Equipment Rental And Leasing),Miscellaneous Equipment Rental And Leasing,Services,OSHA
+7353,Heavy Construction Equipment Rental and Leasing (Miscellaneous Equipment Rental And Leasing),Miscellaneous Equipment Rental And Leasing,Services,OSHA
+7359,"Equipment Rental and Leasing, Not Elsewhere Classified (Miscellaneous Equipment Rental And Leasing)",Miscellaneous Equipment Rental And Leasing,Services,OSHA
+7361,Employment Agencies (Personnel Supply Services),Personnel Supply Services,Services,OSHA
+7363,Help Supply Services (Personnel Supply Services),Personnel Supply Services,Services,OSHA
+7370,"SERVICES-COMPUTER PROGRAMMING, DATA PROCESSING, ETC.",,,SEC
+7371,"Computer Programming Services (Computer Programming, Data Processing, And Other Computer Related Services)","Computer Programming, Data Processing, And Other Computer Related Services",Services,OSHA
+7372,"Prepackaged Software (Computer Programming, Data Processing, And Other Computer Related Services)","Computer Programming, Data Processing, And Other Computer Related Services",Services,OSHA
+7373,"Computer Integrated Systems Design (Computer Programming, Data Processing, And Other Computer Related Services)","Computer Programming, Data Processing, And Other Computer Related Services",Services,OSHA
+7374,"Computer Processing and Data Preparation and Processing Services (Computer Programming, Data Processing, And Other Computer Related Services)","Computer Programming, Data Processing, And Other Computer Related Services",Services,OSHA
+7375,"Information Retrieval Services (Computer Programming, Data Processing, And Other Computer Related Services)","Computer Programming, Data Processing, And Other Computer Related Services",Services,OSHA
+7376,"Computer Facilities Management Services (Computer Programming, Data Processing, And Other Computer Related Services)","Computer Programming, Data Processing, And Other Computer Related Services",Services,OSHA
+7377,"Computer Rental and Leasing (Computer Programming, Data Processing, And Other Computer Related Services)","Computer Programming, Data Processing, And Other Computer Related Services",Services,OSHA
+7378,"Computer Maintenance and Repair (Computer Programming, Data Processing, And Other Computer Related Services)","Computer Programming, Data Processing, And Other Computer Related Services",Services,OSHA
+7379,"Computer Related Services, Not Elsewhere Classified (Computer Programming, Data Processing, And Other Computer Related Services)","Computer Programming, Data Processing, And Other Computer Related Services",Services,OSHA
+7380,SERVICES-MISCELLANEOUS BUSINESS SERVICES,,,SEC
+7381,"Detective, Guard, and Armored Car Services (Miscellaneous Business Services)",Miscellaneous Business Services,Services,OSHA
+7382,Security Systems Services (Miscellaneous Business Services),Miscellaneous Business Services,Services,OSHA
+7383,News Syndicates (Miscellaneous Business Services),Miscellaneous Business Services,Services,OSHA
+7384,Photofinishing Laboratories (Miscellaneous Business Services),Miscellaneous Business Services,Services,OSHA
+7385,SERVICES-TELEPHONE INTERCONNECT SYSTEMS,,,SEC
+7389,"Business Services, Not Elsewhere Classified (Miscellaneous Business Services)",Miscellaneous Business Services,Services,OSHA
+741,Veterinary Services for Livestock (Veterinary Services),Veterinary Services,"Agriculture, Forestry, And Fishing",OSHA
+742,Veterinary Services for Animal Specialties (Veterinary Services),Veterinary Services,"Agriculture, Forestry, And Fishing",OSHA
+7500,"SERVICES-AUTOMOTIVE REPAIR, SERVICES & PARKING",,,SEC
+751,"Livestock Services, Except Veterinary (Animal Services, Except Veterinary)","Animal Services, Except Veterinary","Agriculture, Forestry, And Fishing",OSHA
+7510,SERVICES-AUTO RENTAL & LEASING (NO DRIVERS),,,SEC
+7513,"Truck Rental and Leasing, Without Drivers (Automotive Rental And Leasing, Without Drivers)","Automotive Rental And Leasing, Without Drivers",Services,OSHA
+7514,"Passenger Car Rental (Automotive Rental And Leasing, Without Drivers)","Automotive Rental And Leasing, Without Drivers",Services,OSHA
+7515,"Passenger Car Leasing (Automotive Rental And Leasing, Without Drivers)","Automotive Rental And Leasing, Without Drivers",Services,OSHA
+7519,"Utility Trailer and Recreational Vehicle Rental (Automotive Rental And Leasing, Without Drivers)","Automotive Rental And Leasing, Without Drivers",Services,OSHA
+752,"Animal Specialty Services, Except Veterinary (Animal Services, Except Veterinary)","Animal Services, Except Veterinary","Agriculture, Forestry, And Fishing",OSHA
+7521,Automobile Parking,Automobile Parking,Services,OSHA
+7532,"Top, Body, and Upholstery Repair Shops and Paint Shops (Automotive Repair Shops)",Automotive Repair Shops,Services,OSHA
+7533,Automotive Exhaust System Repair Shops (Automotive Repair Shops),Automotive Repair Shops,Services,OSHA
+7534,Tire Retreading and Repair Shops (Automotive Repair Shops),Automotive Repair Shops,Services,OSHA
+7536,Automotive Glass Replacement Shops (Automotive Repair Shops),Automotive Repair Shops,Services,OSHA
+7537,Automotive Transmission Repair Shops (Automotive Repair Shops),Automotive Repair Shops,Services,OSHA
+7538,General Automotive Repair Shops (Automotive Repair Shops),Automotive Repair Shops,Services,OSHA
+7539,"Automotive Repair Shops, Not Elsewhere Classified (Automotive Repair Shops)",Automotive Repair Shops,Services,OSHA
+7542,"Carwashes (Automotive Services, Except Repair)","Automotive Services, Except Repair",Services,OSHA
+7549,"Automotive Services, Except Repair and Carwashes (Automotive Services, Except Repair)","Automotive Services, Except Repair",Services,OSHA
+7600,SERVICES-MISCELLANEOUS REPAIR SERVICES,,,SEC
+761,Farm Labor Contractors and Crew Leaders (Farm Labor And Management Services),Farm Labor And Management Services,"Agriculture, Forestry, And Fishing",OSHA
+762,Farm Management Services (Farm Labor And Management Services),Farm Labor And Management Services,"Agriculture, Forestry, And Fishing",OSHA
+7622,Radio and Television Repair Shops (Electrical Repair Shops),Electrical Repair Shops,Services,OSHA
+7623,Refrigeration and Air-Conditioning Service and Repair Shops (Electrical Repair Shops),Electrical Repair Shops,Services,OSHA
+7629,"Electrical and Electronic Repair Shops, Not Elsewhere Classified (Electrical Repair Shops)",Electrical Repair Shops,Services,OSHA
+7631,"Watch, Clock, and Jewelry Repair (Watch, Clock, And Jewelry Repair)","Watch, Clock, And Jewelry Repair",Services,OSHA
+7641,Reupholstery and Furniture Repair (Reupholstery And Furniture Repair),Reupholstery And Furniture Repair,Services,OSHA
+7692,Welding Repair (Miscellaneous Repair Shops And Related Services),Miscellaneous Repair Shops And Related Services,Services,OSHA
+7694,Armature Rewinding Shops (Miscellaneous Repair Shops And Related Services),Miscellaneous Repair Shops And Related Services,Services,OSHA
+7699,"Repair Shops and Related Services, Not Elsewhere Classified (Miscellaneous Repair Shops And Related Services)",Miscellaneous Repair Shops And Related Services,Services,OSHA
+781,Landscape Counseling and Planning (Landscape And Horticultural Services),Landscape And Horticultural Services,"Agriculture, Forestry, And Fishing",OSHA
+7812,Motion Picture and Video Tape Production (Motion Picture Production And Allied Services),Motion Picture Production And Allied Services,Services,OSHA
+7819,Services Allied to Motion Picture Production (Motion Picture Production And Allied Services),Motion Picture Production And Allied Services,Services,OSHA
+782,Lawn and Garden Services (Landscape And Horticultural Services),Landscape And Horticultural Services,"Agriculture, Forestry, And Fishing",OSHA
+7822,Motion Picture and Video Tape Distribution (Motion Picture Distribution And Allied Services),Motion Picture Distribution And Allied Services,Services,OSHA
+7829,Services Allied to Motion Picture Distribution (Motion Picture Distribution And Allied Services),Motion Picture Distribution And Allied Services,Services,OSHA
+783,Ornamental Shrub and Tree Services (Landscape And Horticultural Services),Landscape And Horticultural Services,"Agriculture, Forestry, And Fishing",OSHA
+7830,SERVICES-MOTION PICTURE THEATERS,,,SEC
+7832,"Motion Picture Theaters, Except Drive-In (Motion Picture Theaters)",Motion Picture Theaters,Services,OSHA
+7833,Drive-In Motion Picture Theaters (Motion Picture Theaters),Motion Picture Theaters,Services,OSHA
+7841,Video Tape Rental,Video Tape Rental,Services,OSHA
+7900,SERVICES-AMUSEMENT & RECREATION SERVICES,,,SEC
+7911,"Dance Studios, Schools, and Halls (Dance Studios, Schools, And Halls)","Dance Studios, Schools, And Halls",Services,OSHA
+7922,"Theatrical Producers (Except Motion Picture) and Miscellaneous Theatrical Services (Theatrical Producers (except Motion Picture),)","Theatrical Producers (except Motion Picture),",Services,OSHA
+7929,"Bands, Orchestras, Actors, and Other Entertainers and Entertainment Groups (Theatrical Producers (except Motion Picture),)","Theatrical Producers (except Motion Picture),",Services,OSHA
+7933,Bowling Centers,Bowling Centers,Services,OSHA
+7941,Professional Sports Clubs and Promoters (Commercial Sports),Commercial Sports,Services,OSHA
+7948,"Racing, Including Track Operation (Commercial Sports)",Commercial Sports,Services,OSHA
+7990,SERVICES-MISCELLANEOUS AMUSEMENT & RECREATION,,,SEC
+7991,Physical Fitness Facilities (Miscellaneous Amusement And Recreation),Miscellaneous Amusement And Recreation,Services,OSHA
+7992,Public Golf Courses (Miscellaneous Amusement And Recreation),Miscellaneous Amusement And Recreation,Services,OSHA
+7993,Coin-Operated Amusement Devices (Miscellaneous Amusement And Recreation),Miscellaneous Amusement And Recreation,Services,OSHA
+7996,Amusement Parks (Miscellaneous Amusement And Recreation),Miscellaneous Amusement And Recreation,Services,OSHA
+7997,Membership Sports and Recreation Clubs (Miscellaneous Amusement And Recreation),Miscellaneous Amusement And Recreation,Services,OSHA
+7999,"Amusement and Recreation Services, Not Elsewhere Classified (Miscellaneous Amusement And Recreation)",Miscellaneous Amusement And Recreation,Services,OSHA
+800,FORESTRY,,,SEC
+8000,SERVICES-HEALTH SERVICES,,,SEC
+8011,Offices and Clinics of Doctors of Medicine (Offices And Clinics Of Doctors Of Medicine),Offices And Clinics Of Doctors Of Medicine,Services,OSHA
+8021,Offices and Clinics of Dentists (Offices And Clinics Of Dentists),Offices And Clinics Of Dentists,Services,OSHA
+8031,Offices and Clinics of Doctors of Osteopathy (Offices And Clinics Of Doctors Of Osteopathy),Offices And Clinics Of Doctors Of Osteopathy,Services,OSHA
+8041,Offices and Clinics of Chiropractors (Offices And Clinics Of Other Health Practitioners),Offices And Clinics Of Other Health Practitioners,Services,OSHA
+8042,Offices and Clinics of Optometrists (Offices And Clinics Of Other Health Practitioners),Offices And Clinics Of Other Health Practitioners,Services,OSHA
+8043,Offices and Clinics of Podiatrists (Offices And Clinics Of Other Health Practitioners),Offices And Clinics Of Other Health Practitioners,Services,OSHA
+8049,"Offices and Clinics of Health Practitioners, Not Elsewhere Classified (Offices And Clinics Of Other Health Practitioners)",Offices And Clinics Of Other Health Practitioners,Services,OSHA
+8050,SERVICES-NURSING & PERSONAL CARE FACILITIES,,,SEC
+8051,Skilled Nursing Care Facilities (Nursing And Personal Care Facilities),Nursing And Personal Care Facilities,Services,OSHA
+8052,Intermediate Care Facilities (Nursing And Personal Care Facilities),Nursing And Personal Care Facilities,Services,OSHA
+8059,"Nursing and Personal Care Facilities, Not Elsewhere Classified (Nursing And Personal Care Facilities)",Nursing And Personal Care Facilities,Services,OSHA
+8060,SERVICES-HOSPITALS,,,SEC
+8062,General Medical and Surgical Hospitals (Hospitals),Hospitals,Services,OSHA
+8063,Psychiatric Hospitals (Hospitals),Hospitals,Services,OSHA
+8069,"Specialty Hospitals, Except Psychiatric (Hospitals)",Hospitals,Services,OSHA
+8071,Medical Laboratories (Medical And Dental Laboratories),Medical And Dental Laboratories,Services,OSHA
+8072,Dental Laboratories (Medical And Dental Laboratories),Medical And Dental Laboratories,Services,OSHA
+8082,Home Health Care Services,Home Health Care Services,Services,OSHA
+8090,"SERVICES-MISC HEALTH & ALLIED SERVICES, NEC",,,SEC
+8092,"Kidney Dialysis Centers (Miscellaneous Health And Allied Services, Not)","Miscellaneous Health And Allied Services, Not",Services,OSHA
+8093,"Specialty Outpatient Facilities, Not Elsewhere Classified (Miscellaneous Health And Allied Services, Not)","Miscellaneous Health And Allied Services, Not",Services,OSHA
+8099,"Health and Allied Services, Not Elsewhere Classified (Miscellaneous Health And Allied Services, Not)","Miscellaneous Health And Allied Services, Not",Services,OSHA
+811,Timber Tracts,Timber Tracts,"Agriculture, Forestry, And Fishing",OSHA
+8111,Legal Services,Legal Services,Services,OSHA
+8200,SERVICES-EDUCATIONAL SERVICES,,,SEC
+8211,Elementary and Secondary Schools (Elementary And Secondary Schools),Elementary And Secondary Schools,Services,OSHA
+8221,"Colleges, Universities, and Professional Schools (Colleges, Universities, Professional Schools, And)","Colleges, Universities, Professional Schools, And",Services,OSHA
+8222,"Junior Colleges and Technical Institutes (Colleges, Universities, Professional Schools, And)","Colleges, Universities, Professional Schools, And",Services,OSHA
+8231,Libraries,Libraries,Services,OSHA
+8243,Data Processing Schools (Vocational Schools),Vocational Schools,Services,OSHA
+8244,Business and Secretarial Schools (Vocational Schools),Vocational Schools,Services,OSHA
+8249,"Vocational Schools, Not Elsewhere Classified (Vocational Schools)",Vocational Schools,Services,OSHA
+8299,"Schools and Educational Services, Not Elsewhere Classified (Schools And Educational Services, Not Elsewhere)","Schools And Educational Services, Not Elsewhere",Services,OSHA
+8300,SERVICES-SOCIAL SERVICES,,,SEC
+831,Forest Nurseries and Gathering of Forest Products (Forest Nurseries And Gathering Of Forest),Forest Nurseries And Gathering Of Forest,"Agriculture, Forestry, And Fishing",OSHA
+8322,Individual and Family Social Services (Individual And Family Social Services),Individual And Family Social Services,Services,OSHA
+8331,Job Training and Vocational Rehabilitation Services (Job Training And Vocational Rehabilitation),Job Training And Vocational Rehabilitation,Services,OSHA
+8351,Child Day Care Services,Child Day Care Services,Services,OSHA
+8361,Residential Care,Residential Care,Services,OSHA
+8399,"Social Services, Not Elsewhere Classified","Social Services, Not Elsewhere Classified",Services,OSHA
+8412,Museums and Art Galleries (Museums And Art Galleries),Museums And Art Galleries,Services,OSHA
+8422,Arboreta and Botanical or Zoological Gardens (Arboreta And Botanical Or Zoological Gardens),Arboreta And Botanical Or Zoological Gardens,Services,OSHA
+851,Forestry Services,Forestry Services,"Agriculture, Forestry, And Fishing",OSHA
+8600,SERVICES-MEMBERSHIP ORGANIZATIONS,,,SEC
+8611,Business Associations,Business Associations,Services,OSHA
+8621,Professional Membership Organizations,Professional Membership Organizations,Services,OSHA
+8631,Labor Unions and Similar Labor Organizations (Labor Unions And Similar Labor Organizations),Labor Unions And Similar Labor Organizations,Services,OSHA
+8641,"Civic, Social, and Fraternal Associations (Civic, Social, And Fraternal Associations)","Civic, Social, And Fraternal Associations",Services,OSHA
+8651,Political Organizations,Political Organizations,Services,OSHA
+8661,Religious Organizations,Religious Organizations,Services,OSHA
+8699,"Membership Organizations, Not Elsewhere Classified (Membership Organizations, Not Elsewhere)","Membership Organizations, Not Elsewhere",Services,OSHA
+8700,"SERVICES-ENGINEERING, ACCOUNTING, RESEARCH, MANAGEMENT",,,SEC
+8711,"Engineering Services (Engineering, Architectural, And Surveying)","Engineering, Architectural, And Surveying",Services,OSHA
+8712,"Architectural Services (Engineering, Architectural, And Surveying)","Engineering, Architectural, And Surveying",Services,OSHA
+8713,"Surveying Services (Engineering, Architectural, And Surveying)","Engineering, Architectural, And Surveying",Services,OSHA
+8721,"Accounting, Auditing, and Bookkeeping Services (Accounting, Auditing, And Bookkeeping Services)","Accounting, Auditing, And Bookkeeping Services",Services,OSHA
+8731,"Commercial Physical and Biological Research (Research, Development, And Testing Services)","Research, Development, And Testing Services",Services,OSHA
+8732,"Commercial Economic, Sociological, and Educational Research (Research, Development, And Testing Services)","Research, Development, And Testing Services",Services,OSHA
+8733,"Noncommercial Research Organizations (Research, Development, And Testing Services)","Research, Development, And Testing Services",Services,OSHA
+8734,"Testing Laboratories (Research, Development, And Testing Services)","Research, Development, And Testing Services",Services,OSHA
+8741,Management Services (Management And Public Relations Services),Management And Public Relations Services,Services,OSHA
+8742,Management Consulting Services (Management And Public Relations Services),Management And Public Relations Services,Services,OSHA
+8743,Public Relations Services (Management And Public Relations Services),Management And Public Relations Services,Services,OSHA
+8744,Facilities Support Management Services (Management And Public Relations Services),Management And Public Relations Services,Services,OSHA
+8748,"Business Consulting Services, Not Elsewhere Classified (Management And Public Relations Services)",Management And Public Relations Services,Services,OSHA
+8811,Private Households,Private Households,Services,OSHA
+8880,AMERICAN DEPOSITARY RECEIPTS,,,SEC
+8888,FOREIGN GOVERNMENTS,,,SEC
+8900,"SERVICES-SERVICES, NEC",,,SEC
+8999,"Services, Not Elsewhere Classified (Miscellaneous Services)",Miscellaneous Services,Services,OSHA
+900,"FISHING, HUNTING AND TRAPPING",,,SEC
+9111,Executive Offices,Executive Offices,Public Administration,OSHA
+912,Finfish (Commercial Fishing),Commercial Fishing,"Agriculture, Forestry, And Fishing",OSHA
+9121,Legislative Bodies,Legislative Bodies,Public Administration,OSHA
+913,Shellfish (Commercial Fishing),Commercial Fishing,"Agriculture, Forestry, And Fishing",OSHA
+9131,Executive and Legislative Offices Combined (Executive And Legislative Offices Combined),Executive And Legislative Offices Combined,Public Administration,OSHA
+919,Miscellaneous Marine Products (Commercial Fishing),Commercial Fishing,"Agriculture, Forestry, And Fishing",OSHA
+9199,"General Government, Not Elsewhere Classified","General Government, Not Elsewhere Classified",Public Administration,OSHA
+921,Fish Hatcheries and Preserves (Fish Hatcheries And Preserves),Fish Hatcheries And Preserves,"Agriculture, Forestry, And Fishing",OSHA
+9211,Courts,Courts,Public Administration,OSHA
+9221,Police Protection (Public Order And Safety),Public Order And Safety,Public Administration,OSHA
+9222,Legal Counsel and Prosecution (Public Order And Safety),Public Order And Safety,Public Administration,OSHA
+9223,Correctional Institutions (Public Order And Safety),Public Order And Safety,Public Administration,OSHA
+9224,Fire Protection (Public Order And Safety),Public Order And Safety,Public Administration,OSHA
+9229,"Public Order and Safety, Not Elsewhere Classified (Public Order And Safety)",Public Order And Safety,Public Administration,OSHA
+9311,"Public Finance, Taxation, and Monetary Policy (Public Finance, Taxation, And Monetary Policy)","Public Finance, Taxation, And Monetary Policy",Public Administration,OSHA
+9411,Administration of Educational Programs (Administration Of Educational Programs),Administration Of Educational Programs,Public Administration,OSHA
+9431,Administration of Public Health Programs (Administration Of Public Health Programs),Administration Of Public Health Programs,Public Administration,OSHA
+9441,"Administration of Social, Human Resource and Income Maintenance Programs (Administration Of Social, Human Resource And)","Administration Of Social, Human Resource And",Public Administration,OSHA
+9451,"Administration of Veterans' Affairs, Except Health and Insurance (Administration Of Veteran's Affairs, Except)","Administration Of Veteran's Affairs, Except",Public Administration,OSHA
+9511,Air and Water Resource and Solid Waste Management (Administration Of Environmental Quality),Administration Of Environmental Quality,Public Administration,OSHA
+9512,"Land, Mineral, Wildlife, and Forest Conservation (Administration Of Environmental Quality)",Administration Of Environmental Quality,Public Administration,OSHA
+9531,Administration of Housing Programs (Administration Of Housing And Urban),Administration Of Housing And Urban,Public Administration,OSHA
+9532,Administration of Urban Planning and Community and Rural Development (Administration Of Housing And Urban),Administration Of Housing And Urban,Public Administration,OSHA
+9611,Administration of General Economic Programs (Administration Of General Economic Programs),Administration Of General Economic Programs,Public Administration,OSHA
+9621,Regulation and Administration of Transportation Programs (Regulation And Administration Of Transportation),Regulation And Administration Of Transportation,Public Administration,OSHA
+9631,"Regulation and Administration of Communications, Electric, Gas, and Other Utilities (Regulation And Administration Of)",Regulation And Administration Of,Public Administration,OSHA
+9641,Regulation of Agricultural Marketing and Commodities (Regulation Of Agricultural Marketing And),Regulation Of Agricultural Marketing And,Public Administration,OSHA
+9651,"Regulation, Licensing, and Inspection of Miscellaneous Commercial Sectors (Regulation, Licensing, And Inspection Of)","Regulation, Licensing, And Inspection Of",Public Administration,OSHA
+9661,Space and Research and Technology (Space Research And Technology),Space Research And Technology,Public Administration,OSHA
+971,"Hunting and Trapping, and Game Propagation (Hunting And Trapping, And Game Propagation)","Hunting And Trapping, And Game Propagation","Agriculture, Forestry, And Fishing",OSHA
+9711,National Security,National Security,Public Administration,OSHA
+9721,International Affairs,International Affairs,Public Administration,OSHA
+9995,NON-OPERATING ESTABLISHMENTS,,,SEC
+9999,Nonclassifiable Establishments,Nonclassifiable Establishments,Public Administration,OSHA

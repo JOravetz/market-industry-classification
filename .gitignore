@@ -1,0 +1,49 @@
+# Environment and secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Testing/Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+coverage.xml
+
+# mypy
+.mypy_cache/
+
+# Logs
+logs/
+*.log
+
+# Database caches (keep schema, not generated DBs)
+data/cache/*.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Serena
+.serena/
+
+# Tox
+.tox/

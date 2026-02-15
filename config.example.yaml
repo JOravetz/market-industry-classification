@@ -1,0 +1,110 @@
+# JJO Industry Classification - Configuration File
+# This is an example configuration file showing all available options
+# Copy this file to config.yaml and modify as needed
+
+# Application Environment
+# Supported values: development, testing, staging, production
+environment: development
+
+# Debug and Testing Modes
+debug: true
+testing: false
+
+# Application Metadata
+project_name: "JJO Industry Classification"
+version: "1.0.0"
+description: "Industry classification system using SIC codes"
+
+# Database Configuration
+database:
+  # Database connection URL
+  # Examples:
+  #   SQLite: sqlite:///data/cache/sic_database.db
+  #   PostgreSQL: postgresql://user:password@localhost:5432/dbname
+  #   MySQL: mysql://user:password@localhost:3306/dbname
+  url: "sqlite:///data/cache/sic_database.db"
+  
+  # Connection pool settings
+  pool_size: 10
+  max_overflow: 20
+  pool_timeout: 30
+  pool_recycle: 3600
+  
+  # Logging settings
+  echo: false         # Log SQL queries
+  echo_pool: false    # Log connection pool events
+
+# API Configuration
+api:
+  # SEC API settings
+  sec_api_key: null                           # Optional: Your SEC API key
+  sec_base_url: "https://data.sec.gov"
+  sec_rate_limit: 10                          # Requests per second
+  
+  # OSHA settings
+  osha_base_url: "https://www.osha.gov"
+  
+  # Request settings
+  request_timeout: 30                         # Timeout in seconds
+  max_retries: 3
+  retry_backoff_factor: 0.3
+  user_agent: "JJO-Industry-Classification/1.0"
+
+# Web Scraping Configuration
+scraping:
+  # Selenium settings
+  selenium_timeout: 30
+  selenium_implicit_wait: 10
+  selenium_page_load_timeout: 30
+  selenium_headless: true
+  selenium_window_size: [1920, 1080]
+  
+  # Requests settings
+  requests_timeout: 30
+  requests_max_retries: 3
+  requests_backoff_factor: 0.3
+  
+  # Scraping behavior
+  respect_robots_txt: true
+  concurrent_requests: 5
+  delay_between_requests: 1.0                 # Seconds
+
+# Data Processing Configuration
+processing:
+  # Performance settings
+  batch_size: 1000
+  chunk_size: 10000
+  max_workers: 4
+  memory_limit_mb: 1024
+  
+  # Storage settings
+  temp_dir: "/tmp/jjo_industry_classification"
+  
+  # Caching settings
+  enable_caching: true
+  cache_ttl_seconds: 3600                     # 1 hour
+
+# Logging Configuration
+logging:
+  level: "INFO"                               # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+  file_path: "logs/application.log"
+  max_file_size_mb: 10
+  backup_count: 5
+  console_output: true
+
+# Security Configuration
+security:
+  # Encryption settings
+  api_key_encryption: false
+  encryption_key: null                        # Required if api_key_encryption is true
+  
+  # Access control
+  allowed_hosts:
+    - "localhost"
+    - "127.0.0.1"
+  
+  # Rate limiting
+  max_request_size_mb: 100
+  rate_limit_per_minute: 60

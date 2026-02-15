@@ -1,0 +1,13 @@
+{
+  "high_volume_threshold": 2.5,
+  "extreme_volume_threshold": 6.0,
+  "high_volatility_threshold": 4.0,
+  "extreme_volatility_threshold": 10.0,
+  "strong_momentum_threshold": 0.015,
+  "extreme_momentum_threshold": 0.04,
+  "significant_zscore": 2.5,
+  "extreme_zscore": 3.5,
+  "consolidation_range_threshold": 0.015,
+  "consolidation_volume_ratio": 0.7,
+  "breakout_volume_multiplier": 2.0
+}

@@ -1,0 +1,44 @@
+# Staging Environment Configuration
+# Similar to production but with more debugging capabilities
+
+environment: staging
+debug: false
+testing: false
+
+database:
+  url: "sqlite:///data/cache/sic_database_staging.db"
+  echo: false
+  pool_size: 15
+  max_overflow: 25
+
+api:
+  # Use staging API keys if available
+  sec_api_key: null
+  sec_rate_limit: 10
+  request_timeout: 30
+
+scraping:
+  selenium_headless: true
+  selenium_timeout: 30
+  delay_between_requests: 1.0
+  concurrent_requests: 3        # Slightly conservative for staging
+
+processing:
+  batch_size: 2000              # Medium batch size
+  max_workers: 4
+  memory_limit_mb: 2048
+  enable_caching: true
+  cache_ttl_seconds: 3600
+
+logging:
+  level: "INFO"                 # More verbose than production
+  console_output: true
+  file_path: "logs/staging.log"
+  max_file_size_mb: 20
+
+security:
+  api_key_encryption: false     # Disabled for easier debugging
+  allowed_hosts:
+    - "staging.yourdomain.com"
+    - "localhost"
+  rate_limit_per_minute: 60
