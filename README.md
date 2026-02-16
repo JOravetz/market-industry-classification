@@ -188,6 +188,94 @@ The `.lis` files this project produces feed into **130+ purpose-built trading to
 | `bb-orderflow` | Order flow analysis -- bid/ask imbalance, order book microstructure |
 | `bb-info-bars` | Information bar aggregation (Lopez de Prado's advances in financial ML) |
 
+### The MCP Orchestration Layer
+
+The Rust/C tools above run from the command line. The **Alpaca MCP Server** wraps the entire trading pipeline in **106 AI-accessible tools** that any MCP-compatible LLM can call directly — scanning SIC sectors, computing support/resistance, placing orders, and monitoring positions through natural language.
+
+The server accepts `.lis` files as input. A single LLM prompt can scan an entire SIC sector, identify entry levels, set price triggers, and monitor the resulting positions — all through MCP tool calls.
+
+**Scanning and Market Analysis (8 tools):**
+
+| Tool | What It Does |
+|-----:|:-------------|
+| `scan_day_trading_opportunities` | UP-ONLY stock filter; accepts `.lis` file input for SIC sector scanning |
+| `scan_explosive_momentum` | Extreme movers (15%+ default) across a symbol list |
+| `scan_explosive_stocks_fast` | C-optimized penny stock detection (10x faster than Python) |
+| `scan_after_hours_opportunities` | Extended hours gap and momentum analysis |
+| `analyze_market_activity_fast` | C-optimized full market activity scanner |
+| `get_stock_snapshots` | Bulk real-time quotes with bid/ask/volume for any symbol list |
+| `get_enhanced_streaming_analytics` | Live streaming analytics with buffer statistics |
+| `compare_analyzer_performance` | Python vs C benchmark for scanner selection |
+
+**Technical Analysis — Peak/Trough and Support/Resistance (8 tools):**
+
+| Tool | What It Does |
+|-----:|:-------------|
+| `get_stock_peak_trough_analysis` | Zero-phase Hanning filter + scipy peak detection |
+| `analyze_peaks_troughs_fast` | C-optimized peak/trough (5-10x faster) |
+| `get_support_resistance_comprehensive` | All methods: peaks, fractals, volume profile, VWAP |
+| `get_intraday_sr_levels` | Day trading S/R (5-minute bars, 8 clusters) |
+| `get_swing_sr_levels` | Swing trading S/R (hourly bars, 60 days) |
+| `get_daily_sr_levels` | Position trading S/R (daily bars, 252 days) |
+| `get_volume_profile` | Institutional-grade volume analysis with Point of Control and Value Area |
+| `get_volume_bars_from_history` | Lopez de Prado volume bars with auto-threshold |
+
+**Real-Time Streaming (7 tools):**
+
+| Tool | What It Does |
+|-----:|:-------------|
+| `start_global_stock_stream` | WebSocket streaming with persistent buffers |
+| `get_stock_stream_data` | Access buffered trade/quote data by symbol |
+| `add_symbols_to_stock_stream` | Dynamically add symbols to a running stream |
+| `stream_aware_price_monitor` | Real-time price tracking with concurrent analysis |
+| `stream_optimized_order_placement` | Uses stream data for optimal fill prices |
+| `get_stock_stream_buffer_stats` | Memory and performance metrics |
+| `start_volume_bar_streaming` | Real-time volume bar aggregation |
+
+**Order Execution and Position Management (11 tools):**
+
+| Tool | What It Does |
+|-----:|:-------------|
+| `place_stock_order` | Market, limit, stop, and trailing stop orders |
+| `place_extended_hours_order` | Pre-market and after-hours execution with session auto-detection |
+| `place_option_market_order` | Multi-leg option orders |
+| `get_positions` | All current positions with live P&L |
+| `close_position` | Exit by symbol with quantity or percentage |
+| `get_orders` | Current and recent order status |
+| `cancel_order_by_id` | Cancel specific pending order |
+| `cancel_all_orders` | Liquidate all pending orders |
+| `get_account_info` | Account equity, buying power, day trade count |
+| `get_single_day_pnl` | Day-specific P&L (not cumulative) |
+| `get_option_snapshot` | Full option snapshot with Greeks (delta, gamma, theta, vega) |
+
+**Monitoring and Alerts (12 tools):**
+
+| Tool | What It Does |
+|-----:|:-------------|
+| `start_hybrid_monitoring` | Real-time signal detection with configurable confidence thresholds |
+| `start_fastapi_monitoring_service` | Web dashboard at localhost:8001 for live position tracking |
+| `setup_price_trigger_for_entry` | Desktop notification when price hits target level |
+| `get_current_trading_signals` | Active trading signals from the monitoring engine |
+| `get_profit_spike_alerts` | Profit milestone notifications |
+| `get_hybrid_monitoring_status` | Service health, watchlist, and detected signals |
+| `get_fastapi_positions` | Live position data with real-time P&L |
+| `add_symbols_to_watchlist` | Add symbols to the monitoring watchlist |
+| `verify_monitoring_active` | Confirm monitoring service is running |
+| `get_monitoring_alerts` | Recent system and trading alerts |
+| `get_active_price_triggers` | View pending, triggered, and executed price triggers |
+| `ping_monitoring_service` | Health check with uptime and response time |
+
+**Integration with this project:**
+
+```
+StockMiner (.lis file)  →  MCP Scanner  →  S/R Levels  →  Price Triggers  →  Execution  →  Monitoring
+         |                      |                |               |                |              |
+   sic_2834.lis     scan_day_trading    get_intraday    setup_price     place_stock    get_fastapi
+                    _opportunities()    _sr_levels()    _trigger()       _order()      _positions()
+```
+
+The `.lis` files this project generates are the entry point. Every downstream tool — from scanning to execution to monitoring — operates on those same ticker symbols.
+
 ### Example: From .lis File to Volatility Rankings
 
 The `sic_2834.lis` file this project generates feeds directly into `bb-fast-slope-ranker`, a Rust binary that ranks stocks by slope, volatility, volume surge, and trade frequency:
