@@ -117,9 +117,9 @@ trap cleanup EXIT
 main() {
     log "Starting analysis for SIC number: ${SIC}"
 
-    # Check requirements - simplified to just check Python
-    if ! command -v python &> /dev/null; then
-        log "Error: Python not found"
+    # Check requirements - simplified to just check uv
+    if ! command -v uv &> /dev/null; then
+        log "Error: uv not found"
         exit 1
     fi
 
@@ -129,7 +129,7 @@ main() {
     # Use the working process_snapshot.py script instead of the broken logic
     log "Running analysis using process_snapshot.py..."
 
-    if python "$PROCESS_SNAPSHOT_SCRIPT" -s "$SIC" -i "$INPUT_DIR" -o "$OUTPUT_FILE"; then
+    if uv run python "$PROCESS_SNAPSHOT_SCRIPT" -s "$SIC" -i "$INPUT_DIR" -o "$OUTPUT_FILE"; then
         log "Analysis complete. Output saved to: ${OUTPUT_FILE}"
 
         # Show summary if output file exists and has content
