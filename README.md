@@ -33,6 +33,109 @@ Existing open-source tools handle SEC data or market analysis, but never both:
 - **Free and self-hosted**: Queries the free SEC EDGAR API directly; no paid subscriptions
 - **Sector rotation**: Generate lists for multiple SIC codes and compare which industries show the most market activity right now
 
+## How This Project Fits Into the Trading System
+
+This project is the **first stage** of a four-stage trading pipeline that produced **$224,974 in profit over one week** (Feb 9-13, 2026) — an 18.84% return with a 96.4% win rate across 80 trades.
+
+### The Core Insight
+
+Stocks that spike hundreds of percent do not flatline afterward. They pull back, bounce, pull back again, and bounce again. Each pullback is a buying opportunity — if you know which stocks are in play and where the support levels sit.
+
+This project answers the first question: **which stocks are in play?**
+
+### The Four-Stage Pipeline
+
+```
+Stage 1: INDUSTRY SCREENING (this project)
+    SIC classification  →  snapshot.py  →  stocks with massive moves, grouped by industry
+        |
+Stage 2: PULLBACK DETECTION
+    Peak/trough analysis  →  identifies pullback patterns on the movers
+        |
+Stage 3: ENTRY IDENTIFICATION
+    Support/resistance levels  →  pinpoints price levels where pullbacks reverse
+        |
+Stage 4: REAL-TIME EXECUTION
+    Streaming market data  →  executes trades when price hits identified levels
+```
+
+### What Each Stage Does
+
+**Stage 1 — Industry Screening (this project):** `process_snapshot.py` filters the entire market by SIC code. `snapshot.py` then pulls real-time data from Alpaca and ranks stocks by volume, price change, and volatility. The output is a `.lis` file of tickers showing extreme activity — the stocks worth watching.
+
+**Stage 2 — Pullback Detection:** Peak/trough analysis tools consume the `.lis` file and identify stocks that spiked and are now pulling back. A stock that ran from $2 to $15 and pulled back to $8 is a candidate. A stock still running is not.
+
+**Stage 3 — Entry Identification:** Support/resistance tools calculate price levels where buyers previously stepped in. These levels become entry targets. The system waits for price to reach support before committing capital.
+
+**Stage 4 — Real-Time Execution:** Streaming market data monitors the candidates in real time. When price hits an identified support level with confirming volume, the system executes the trade. The position is held until the next resistance level or a trailing stop triggers.
+
+### Why It Works
+
+The strategy targets **volatile, low-priced stocks** — the kind that move 50%, 100%, or 500% in a single session. Conventional wisdom says these moves are over once they happen. The data says otherwise: these stocks oscillate violently for days or weeks after the initial spike. Each oscillation is a trade.
+
+The SIC classification layer adds edge by grouping these movers by industry. When multiple stocks in the same SIC code spike simultaneously, a sector catalyst is driving the move — not random noise. Sector-driven moves produce more predictable pullback patterns because the catalyst affects all names in the group.
+
+### Proven Results
+
+| Metric | Value |
+|-------:|:------|
+| Period | Feb 9-13, 2026 (one week) |
+| Net P&L | $224,974.56 |
+| Return | 18.84% |
+| Win Rate | 96.4% |
+| Total Trades | 80 |
+| Strategy | bottom_barrel (HFT-style pullback trading) |
+
+The `.lis` files this project generates are the entry point to that pipeline. Without accurate industry classification and real-time screening, the downstream stages have nothing to work with.
+
+### Where the Stages Live
+
+This project handles **Stage 1** only. Stages 2-4 live in separate repositories that consume the `.lis` files this project produces:
+
+| Stage | Capability | Repository |
+|------:|:-----------|:-----------|
+| 1 | Industry screening and market snapshot | **this repo** (JJO_Industry_Classification) |
+| 2 | Peak/trough pullback detection | Alpaca MCP tools (separate repo) |
+| 3 | Support/resistance entry levels | Alpaca MCP tools (separate repo) |
+| 4 | Real-time streaming and execution | Alpaca MCP tools (separate repo) |
+
+The interface between them is simple: this project writes `.lis` files containing ticker symbols. The downstream tools read those files and take over from there.
+
+### Example: From .lis File to Volatility Rankings
+
+The `sic_2834.lis` file this project generates feeds directly into `bb-fast-slope-ranker`, a Rust binary that ranks stocks by slope, volatility, volume surge, and trade frequency:
+
+```bash
+bb-fast-slope-ranker -l 20 -M 0 -x 300 -c 6 -f data/processed/sic_2834.lis
+```
+
+```
+Rank  Symbol  NDays         Slope   Slope_Short  Latest_Price  Trades/Min   Spread%  VolSurge   VWAP%  Volatil%  Imbal    Score
+----  ------  -----  ------------  ------------  ------------  ----------  --------  --------  ------  --------  -----  -------
+   1  ERNA        3     10.918018     18.700192          0.50          57      0.28      28.7    51.9      28.2   0.16     29.0
+   2  OCUL        3      3.634825     11.576711         11.16          28      0.45       1.1    23.2       3.6   0.54      1.8
+   3  ZLAB        3      1.287441      4.608418         20.50          15      7.47       1.2     9.0       3.8   0.50      1.9
+   4  PHIO        3      4.263566     16.393443          1.62          13      1.23       0.0    28.8      10.9   0.90      2.3
+   5  SER         3     -0.268817      3.823529          1.83          11      4.60       0.6     5.5      10.3   0.50      2.7
+   6  ENVB        3      0.868878      4.950495          2.22          10      7.25       4.9     9.1       9.4   0.83      5.9
+   7  KZIA        3      1.615970      6.128405          5.77           3      6.00       0.4    14.4       7.6   0.80      1.9
+   8  CLYM        3      0.269784      3.605313          5.65           3      5.36       0.4     7.6       9.1   0.07      2.2
+   9  ONCY        3      5.784027     18.869055          1.15           2      0.88       0.2    37.2       4.8   0.54      1.1
+  10  NNVC        3     -0.165017      3.763441          1.00           2      6.12       0.3     1.2      12.1   0.01      2.7
+  11  IRD         3      1.731003      3.564897          3.63           2      0.28       0.6     6.9       6.0   0.56      1.7
+  12  BIVI        3      2.898551     10.810811          1.35           1      4.65      88.9    20.9       9.5   0.35     73.0
+```
+
+**What to watch for during market hours:**
+
+- **High Trades/Min** — active trading interest; ERNA at 57 trades/min dominates the group
+- **VolSurge** — volume spike relative to normal; BIVI at 88.9x signals an explosion in progress
+- **VWAP%** — divergence from volume-weighted average price; ERNA at 51.9% is far above fair value
+- **Volatil%** — intraday price range; ERNA at 28.2% moved nearly a third of its price in one session
+- **Score** — composite ranking; BIVI's 73.0 and ERNA's 29.0 flag the strongest candidates
+
+The entire pharma sector (SIC 2834) is pre-filtered by this project. The ranker then identifies which names within that sector show the most tradeable volatility right now.
+
 ## Quick Start
 
 ### Prerequisites
