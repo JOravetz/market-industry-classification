@@ -1,19 +1,9 @@
+#!/usr/bin/env python3
 """Utility to fetch and save list of active assets from Alpaca API.
 
 This module provides tools to retrieve all active ticker symbols from the
 Alpaca Markets API and save them to a file for later use.
 """
-
-import sys
-
-sys.path.insert(0, "/home/jjoravet/autotrade")
-import sys
-
-sys.path.insert(0, "/home/jjoravet/autotrade")
-import sys
-
-sys.path.insert(0, "/home/jjoravet/autotrade")
-#!/usr/bin/env python3
 
 import argparse
 import os
@@ -25,14 +15,14 @@ from alpaca_trade_api.rest import REST
 
 
 class TickerList:
-    """Fetches a list of all active assets from the Alpaca API and stores it in a user-defined file"""
+    """Fetch all active assets from the Alpaca API and store in a user-defined file."""
 
     def __init__(self, api_key, secret_key, base_url):
-        """Initializes the Alpaca REST API client with provided API keys and base URL"""
+        """Initialize the Alpaca REST API client with provided API keys and base URL."""
         self.rest_api = REST(api_key, secret_key, base_url)
 
     def fetch_and_save(self, file_name):
-        """Fetches the list of active assets, saves it to a text file with the provided file name"""
+        """Fetch the list of active assets and save to a text file."""
         # Fetch the list of active assets from Alpaca API
         assets = self.rest_api.list_assets(status="active")
 

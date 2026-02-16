@@ -37,6 +37,7 @@ logs/
 
 # Database caches (keep schema, not generated DBs)
 data/cache/*.db
+examples/data/cache/*.db
 
 # OS
 .DS_Store
@@ -45,9 +46,40 @@ Thumbs.db
 # Serena
 .serena/
 
-# Audit reports
+# Audit and CI reports
 audit-report-*.txt
 ci-report-*.txt
 
 # Tox
 .tox/
+
+# Backup, working, and original files
+*.bak
+*.bak.*
+*.backup
+*.orig
+*.working
+*.working.*
+
+# Generated output directories
+output/
+input/
+scripts/output/
+
+# Generated processed data (keep sic_2834.lis as example)
+data/processed/*.bak.*
+
+# Debug scripts
+debug_*.py
+
+# Data file duplicates and variants
+data/raw/*.ORIG*
+data/raw/*.ORIGINAL*
+data/raw/*.GOOD*
+data/raw/*.curated*
+data/raw/*.partial
+data/raw/update_summary.txt
+data/raw/sic_download_report.txt
+data/raw/R_orig_source_code.txt
+data/raw/test_sic_codes.csv
+data/raw/nasdaq_screener_*.csv
