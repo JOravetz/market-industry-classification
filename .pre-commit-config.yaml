@@ -5,7 +5,9 @@ repos:
     rev: v4.4.0
     hooks:
       - id: trailing-whitespace
+        exclude: '\.(pdf|png|jpg|jpeg|gif|ico|zip|gz|tar|whl|pyc|db|sqlite)$'
       - id: end-of-file-fixer
+        exclude: '\.(pdf|png|jpg|jpeg|gif|ico|zip|gz|tar|whl|pyc|db|sqlite)$'
       - id: check-yaml
       - id: check-added-large-files
       - id: check-case-conflict
@@ -14,6 +16,7 @@ repos:
       - id: check-toml
       - id: debug-statements
       - id: mixed-line-ending
+        exclude: '\.(pdf|png|jpg|jpeg|gif|ico|zip|gz|tar|whl|pyc|db|sqlite)$'
 
   # Black code formatting (must match pyproject.toml dev dep version)
   - repo: https://github.com/psf/black
