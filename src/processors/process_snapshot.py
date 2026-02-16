@@ -22,6 +22,7 @@ Updated: January 2025
 
 import argparse
 import logging
+import sqlite3
 import subprocess  # nosec B404
 import sys
 import time
@@ -88,7 +89,10 @@ class SnapshotProcessor:
 
         # Required input files
         self.sec_data_file = "sec_data_complete_20241116_101944.csv"
-        self.sic_codes_file = "sic_code_list_from_sec.txt"
+
+        # SIC database path
+        project_root = Path(__file__).parent.parent.parent
+        self.sic_db_path = project_root / "data" / "cache" / "sic_database.db"
 
         # Data containers
         self.sic_metadata: Dict[str, str] = {}  # SIC -> SIC_Name
@@ -108,11 +112,14 @@ class SnapshotProcessor:
         if not self.input_dir.is_dir():
             raise FileNotFoundError(f"Input directory not found: {self.input_dir}")
 
-        required_files = [self.sec_data_file, self.sic_codes_file]
-        for file in required_files:
-            file_path = self.input_dir / file
-            if not file_path.is_file():
-                raise FileNotFoundError(f"Required input file not found: {file_path}")
+        sec_file_path = self.input_dir / self.sec_data_file
+        if not sec_file_path.is_file():
+            raise FileNotFoundError(f"Required input file not found: {sec_file_path}")
+
+        if not self.sic_db_path.is_file():
+            raise FileNotFoundError(
+                f"SIC database not found: {self.sic_db_path}. Run 'just init-db' first."
+            )
 
         if not self.snapshot_script.is_file():
             self.logger.warning(f"Snapshot script not found: {self.snapshot_script}")
@@ -125,72 +132,34 @@ class SnapshotProcessor:
 
     def load_sic_metadata(self) -> None:
         """
-        Load SIC code metadata from the reference file.
+        Load SIC code metadata from the sqlite3 database.
 
-        Parses the SIC codes file to build a mapping of SIC codes to descriptions.
-        Expected format: SIC_Code\tOffice\tIndustry_Title (tab-separated)
+        Queries the sic_database.db for all SIC code-to-description mappings.
 
         Raises:
-            RuntimeError: If there's an error reading or parsing the SIC metadata file
+            RuntimeError: If there's an error reading the SIC database
         """
-        sic_file = self.input_dir / self.sic_codes_file
-
         try:
-            with open(sic_file, "r", encoding="utf-8") as f:
-                for line_num, line in enumerate(f, 1):
-                    self._parse_sic_line(line, line_num)
+            conn = sqlite3.connect(str(self.sic_db_path))
+            cursor = conn.execute("SELECT sic_code, sic_name FROM sic_codes")
+            for row in cursor:
+                code = str(row[0]).zfill(4)
+                name = row[1]
+                if name:
+                    self.sic_metadata[code] = name
+            conn.close()
 
-            self.logger.info(f"Loaded {len(self.sic_metadata)} SIC code definitions")
+            self.logger.info(
+                f"Loaded {len(self.sic_metadata)} SIC code definitions from database"
+            )
 
             if not self.sic_metadata:
-                raise RuntimeError("No valid SIC codes found in metadata file")
+                raise RuntimeError("No valid SIC codes found in database")
 
-        except Exception as e:
-            raise RuntimeError(f"Error loading SIC metadata from {sic_file}: {e}")
-
-    def _parse_sic_line(self, line: str, line_num: int) -> None:
-        """
-        Parse a single line from the SIC metadata file.
-
-        Args:
-            line: The line to parse
-            line_num: The line number (for logging)
-        """
-        line = line.strip()
-        if not line:
-            return
-
-        # Skip header line
-        if line_num == 1 and "SIC Code" in line:
-            return
-
-        # Parse tab-separated values: SIC_Code\tOffice\tIndustry_Title
-        parts = line.split("\t")
-
-        if len(parts) >= 3:
-            sic_code = parts[0].strip()
-            industry_title = parts[2].strip()
-
-            if self._is_valid_sic_entry(sic_code, industry_title):
-                # Use industry title as the description
-                self.sic_metadata[sic_code.zfill(4)] = industry_title
-            else:
-                self.logger.debug(f"Skipping invalid line {line_num}: {line}")
-        else:
-            self.logger.debug(f"Skipping malformed line {line_num}: {line}")
-
-    def _is_valid_sic_entry(self, sic_code: str, industry_title: str) -> bool:
-        """
-        Validate SIC code entry format.
-
-        Args:
-            sic_code: The SIC code to validate
-            industry_title: The industry title to validate
-
-        Returns:
-            True if the entry is valid, False otherwise
-        """
-        return sic_code.isdigit() and len(sic_code) >= 3 and industry_title
+        except sqlite3.Error as e:
+            raise RuntimeError(
+                f"Error loading SIC metadata from {self.sic_db_path}: {e}"
+            )
 
     def generate_snapshot(self) -> None:
         """
