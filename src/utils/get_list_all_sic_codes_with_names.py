@@ -4,20 +4,16 @@ import sqlite3
 
 
 def list_sic_codes_and_names():
-    """
-    Get and display all SIC codes and their names from the database.
-    """
+    """Get and display all SIC codes and their names from the database."""
     conn = sqlite3.connect("sic_database.db")
     cursor = conn.cursor()
 
     # Query to get codes and names
-    cursor.execute(
-        """
-        SELECT sic_code, sic_name 
-        FROM sic_codes 
+    cursor.execute("""
+        SELECT sic_code, sic_name
+        FROM sic_codes
         ORDER BY sic_code
-    """
-    )
+    """)
 
     # Get results
     results = cursor.fetchall()

@@ -1,3 +1,5 @@
+"""Simple SIC Data Scraper using E2B."""
+
 import asyncio
 import json
 import logging
@@ -21,7 +23,7 @@ logging.basicConfig(
 
 
 class SICEntry(BaseModel):
-    """Data model for SIC code entries"""
+    """Data model for SIC code entries."""
 
     sic_code: str
     description: str
@@ -29,22 +31,22 @@ class SICEntry(BaseModel):
 
 
 class SimpleSICOSHAScraper:
-    """Simple OSHA SIC Data Scraper using direct HTTP requests and E2B"""
+    """Simple OSHA SIC Data Scraper using direct HTTP requests and E2B."""
 
     def __init__(self):
+        """Initialize the simple SIC OSHA scraper."""
         self.base_url = "https://www.osha.gov/data/sic-manual"
         self.all_data: List[SICEntry] = []
         self.sandbox = None
 
     async def setup_e2b_environment(self):
-        """Setup E2B sandbox with required dependencies"""
+        """Setup E2B sandbox with required dependencies."""
         try:
             logging.info("🚀 Setting up E2B environment...")
 
             # Install required dependencies in E2B environment
             logging.info("📦 Installing dependencies in E2B sandbox...")
-            install_result = self.sandbox.run_code(
-                """
+            install_result = self.sandbox.run_code("""
 # Install required packages
 import subprocess
 import sys
@@ -66,8 +68,7 @@ for package in packages:
         print(f"❌ Failed to install {package}: {e}")
 
 print("🎉 All dependencies installed successfully!")
-            """
-            )
+            """)
 
             if install_result.error:
                 logging.error(f"Error installing dependencies: {install_result.error}")
@@ -83,13 +84,12 @@ print("🎉 All dependencies installed successfully!")
             raise
 
     async def run_simple_scraper(self):
-        """Execute the simple scraper directly in E2B cloud environment"""
+        """Execute the simple scraper directly in E2B cloud environment."""
         try:
             logging.info("🚀 Executing simple scraper in E2B cloud environment...")
 
             # Execute the scraper code directly
-            result = self.sandbox.run_code(
-                '''
+            result = self.sandbox.run_code('''
 import requests
 import json
 import pandas as pd
@@ -112,19 +112,19 @@ class SimpleScraper:
         self.session.headers.update({
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
         })
-    
+
     def get_division_links(self):
         """Get all division links from the main SIC manual page"""
         try:
             print(f"🔍 Fetching main page: {self.base_url}")
             response = self.session.get(self.base_url, timeout=30)
             response.raise_for_status()
-            
+
             soup = BeautifulSoup(response.content, 'html.parser')
-            
+
             # Look for links that might contain SIC divisions
             division_links = []
-            
+
             # Method 1: Look for specific SIC division patterns
             for link in soup.find_all('a', href=True):
                 href = link.get('href')
@@ -134,12 +134,12 @@ class SimpleScraper:
                         href = 'https://www.osha.gov' + href
                     elif href.startswith('../'):
                         href = href.replace('../', 'https://www.osha.gov/')
-                    
+
                     # Look for SIC-related URLs
                     if any(pattern in href.lower() for pattern in ['/sic/', 'sic-', 'division', 'industry']):
                         division_links.append(href)
                         print(f"Found potential division link: {href}")
-            
+
             # Method 2: Look for downloadable documents
             for link in soup.find_all('a', href=True):
                 href = link.get('href')
@@ -150,27 +150,27 @@ class SimpleScraper:
                             href = 'https://www.osha.gov' + href
                         division_links.append(href)
                         print(f"Found document: {href}")
-            
+
             # Remove duplicates
             division_links = list(set(division_links))
             print(f"✅ Found {len(division_links)} potential division links")
-            
+
             return division_links
-            
+
         except Exception as e:
             print(f"❌ Error fetching division links: {e}")
             return []
-    
+
     def extract_sic_from_page(self, url):
         """Extract SIC codes from a specific page"""
         try:
             print(f"🔍 Extracting SIC codes from: {url}")
             response = self.session.get(url, timeout=30)
             response.raise_for_status()
-            
+
             soup = BeautifulSoup(response.content, 'html.parser')
             sic_entries = []
-            
+
             # Method 1: Look for tables with SIC codes
             tables = soup.find_all('table')
             for table in tables:
@@ -180,7 +180,7 @@ class SimpleScraper:
                     if len(cells) >= 2:
                         first_cell = cells[0].get_text().strip()
                         second_cell = cells[1].get_text().strip()
-                        
+
                         # Check if first cell looks like a SIC code (4 digits)
                         if re.match(r'^\\d{4}$', first_cell):
                             sic_entries.append(SICEntry(
@@ -188,7 +188,7 @@ class SimpleScraper:
                                 description=second_cell,
                                 source_url=url
                             ))
-            
+
             # Method 2: Look for structured lists
             lists = soup.find_all(['ul', 'ol', 'dl'])
             for list_elem in lists:
@@ -204,7 +204,7 @@ class SimpleScraper:
                             description=desc.strip(),
                             source_url=url
                         ))
-            
+
             # Method 3: Look for paragraph text with SIC patterns
             paragraphs = soup.find_all('p')
             for p in paragraphs:
@@ -218,19 +218,19 @@ class SimpleScraper:
                         description=desc.strip(),
                         source_url=url
                     ))
-            
+
             print(f"✅ Extracted {len(sic_entries)} SIC codes from {url}")
             return sic_entries
-            
+
         except Exception as e:
             print(f"❌ Error extracting from {url}: {e}")
             return []
-    
+
     def run_scraper(self):
         """Main scraper execution"""
         try:
             print("🚀 Starting simple OSHA SIC scraper")
-            
+
             # Get division links
             division_links = self.get_division_links()
             if not division_links:
@@ -241,40 +241,40 @@ class SimpleScraper:
                     "https://www.osha.gov/pls/imis/sic_manual.html",
                     "https://www.osha.gov/data/sic-search"
                 ]
-            
+
             print(f"📋 Processing {len(division_links)} links")
-            
+
             # Process each link
             all_entries = []
             for i, url in enumerate(division_links[:10], 1):  # Limit to first 10 to avoid timeout
                 print(f"🔄 Processing link {i}/{min(10, len(division_links))}: {url}")
-                
+
                 entries = self.extract_sic_from_page(url)
                 if entries:
                     all_entries.extend(entries)
-                
+
                 # Respectful delay
                 time.sleep(1)
-            
+
             # Save results
             if all_entries:
                 # Convert to dictionaries for JSON serialization
                 data_dicts = [entry.dict() for entry in all_entries]
-                
+
                 # Save as JSON
                 with open('sic_data_results.json', 'w') as f:
                     json.dump(data_dicts, f, indent=2)
-                
-                # Save as CSV  
+
+                # Save as CSV
                 df = pd.DataFrame(data_dicts)
                 df.to_csv('sic_data_results.csv', index=False)
-                
+
                 print(f"✅ Scraping complete! Extracted {len(all_entries)} SIC entries")
                 return data_dicts
             else:
                 print("⚠️ No SIC data was extracted")
                 return []
-                
+
         except Exception as e:
             print(f"❌ Scraper error: {e}")
             return []
@@ -292,8 +292,7 @@ if results:
         print(f"{i+1}. SIC {entry['sic_code']}: {entry['description']}")
 
 print(f"\\n✅ Final result: {len(results)} entries extracted")
-            '''
-            )
+            ''')
 
             if result.error:
                 logging.error(f"❌ Scraper execution error: {result.error}")
@@ -390,8 +389,7 @@ print(f"\\n✅ Final result: {len(results)} entries extracted")
             start_marker = f"{content_type}_CONTENT_START"
             end_marker = f"{content_type}_CONTENT_END"
 
-            result = self.sandbox.run_code(
-                f"""
+            result = self.sandbox.run_code(f"""
 try:
     with open('{remote_filename}', 'r') as f:
         content = f.read()
@@ -400,8 +398,7 @@ try:
     print("{end_marker}")
 except Exception as e:
     print(f"Error reading {content_type}: {{e}}")
-                """
-            )
+                """)
 
             stdout_text = self._get_stdout_text(result)
             content = self._extract_content_between_markers(
@@ -440,7 +437,7 @@ except Exception as e:
             return False
 
     async def download_results(self):
-        """Download results from E2B environment"""
+        """Download results from E2B environment."""
         try:
             logging.info("⬇️ Downloading results from E2B...")
 
@@ -470,7 +467,7 @@ except Exception as e:
             return False
 
     async def generate_summary_report(self):
-        """Generate a summary report of the scraped data"""
+        """Generate a summary report of the scraped data."""
         try:
             if not self.all_data:
                 logging.warning("⚠️ No data available for report generation")
@@ -512,7 +509,7 @@ Division Distribution:
             report += """
 Sample Entries:
 """
-            for i, entry in enumerate(self.all_data[:10]):
+            for _i, entry in enumerate(self.all_data[:10]):
                 report += f"- SIC {entry.sic_code}: {entry.description[:60]}...\n"
 
             # Save report
@@ -526,7 +523,7 @@ Sample Entries:
             logging.error(f"❌ Error generating summary report: {e}")
 
     async def run(self):
-        """Main execution method"""
+        """Main execution method."""
         try:
             # Use E2B with proper context manager
             with Sandbox() as sandbox:
@@ -559,7 +556,7 @@ Sample Entries:
 
 
 async def main():
-    """Main function to run the simple scraper"""
+    """Main function to run the simple scraper."""
     try:
         # Check for required API key
         if not os.getenv("E2B_API_KEY"):

@@ -1,3 +1,5 @@
+"""OSHA SIC Data Scraper using E2B and Browser Use."""
+
 import asyncio
 import json
 import logging
@@ -24,7 +26,7 @@ logging.basicConfig(
 
 
 class SICEntry(BaseModel):
-    """Data model for SIC code entries"""
+    """Data model for SIC code entries."""
 
     sic_code: str
     description: str
@@ -32,29 +34,29 @@ class SICEntry(BaseModel):
 
 
 class E2BOSHABrowserUseScraper:
-    """OSHA SIC Data Scraper using E2B + Browser Use for cloud execution"""
+    """OSHA SIC Data Scraper using E2B + Browser Use for cloud execution."""
 
     def __init__(self):
+        """Initialize the E2B OSHA Browser Use scraper."""
         self.base_url = "https://www.osha.gov/data/sic-manual"
         self.all_data: List[SICEntry] = []
         self.sandbox = None
 
     async def setup_e2b_environment(self):
-        """Setup E2B sandbox with Browser Use and dependencies"""
+        """Setup E2B sandbox with Browser Use and dependencies."""
         try:
             logging.info("🚀 Setting up E2B environment...")
 
             # Install required dependencies in E2B environment
             logging.info("📦 Installing dependencies in E2B sandbox...")
-            install_result = self.sandbox.run_code(
-                """
+            install_result = self.sandbox.run_code("""
 # Install all required packages
 import subprocess
 import sys
 
 packages = [
     'browser-use',
-    'langchain-openai', 
+    'langchain-openai',
     'langchain-anthropic',
     'pandas',
     'pydantic',
@@ -75,7 +77,7 @@ try:
     # Install Playwright browser binaries
     subprocess.check_call([sys.executable, '-m', 'playwright', 'install'])
     print("✅ Installed Playwright browsers")
-    
+
     # Install system dependencies for Playwright
     subprocess.check_call([sys.executable, '-m', 'playwright', 'install-deps'])
     print("✅ Installed Playwright system dependencies")
@@ -85,7 +87,7 @@ except Exception as e:
     try:
         import subprocess
         subprocess.check_call(['apt-get', 'update'])
-        subprocess.check_call(['apt-get', 'install', '-y', 
+        subprocess.check_call(['apt-get', 'install', '-y',
                              'libnss3', 'libnspr4', 'libatk1.0-0', 'libatk-bridge2.0-0',
                              'libcups2', 'libxkbcommon0', 'libatspi2.0-0', 'libxcomposite1',
                              'libxdamage1', 'libxfixes3', 'libxrandr2', 'libgbm1', 'libasound2'])
@@ -94,8 +96,7 @@ except Exception as e:
         print(f"⚠️ Could not install system dependencies: {apt_error}")
 
 print("🎉 All dependencies installed successfully!")
-            """
-            )
+            """)
 
             if install_result.error:
                 logging.error(f"Error installing dependencies: {install_result.error}")
@@ -124,8 +125,7 @@ print("🎉 All dependencies installed successfully!")
         Returns:
             True if setup succeeded, False otherwise
         """
-        setup_result = self.sandbox.run_code(
-            '''
+        setup_result = self.sandbox.run_code('''
 import logging
 import time
 import json
@@ -370,8 +370,7 @@ class CloudOSHAScraper:
             return []
 
 print("✅ Scraper classes and functions defined successfully")
-            '''
-        )
+            ''')
 
         if setup_result.error:
             logging.error(f"❌ Setup error: {setup_result.error}")
@@ -385,8 +384,7 @@ print("✅ Scraper classes and functions defined successfully")
         Returns:
             True if execution succeeded, False otherwise
         """
-        execution_result = self.sandbox.run_code(
-            """
+        execution_result = self.sandbox.run_code("""
 # Create the scraper instance
 scraper = CloudOSHAScraper()
 
@@ -419,8 +417,7 @@ except Exception as e:
     results = []
 
 print(f"\\n✅ Final result: {len(results)} entries extracted")
-            """
-        )
+            """)
 
         if execution_result.error:
             logging.error(f"❌ Execution error: {execution_result.error}")
@@ -455,7 +452,7 @@ print(f"\\n✅ Final result: {len(results)} entries extracted")
             logging.info(f"📋 Output: {execution_result.output}")
 
     async def run_cloud_scraper(self):
-        """Execute the scraper directly in E2B cloud environment"""
+        """Execute the scraper directly in E2B cloud environment."""
         try:
             logging.info("🚀 Executing scraper in E2B cloud environment...")
 
@@ -543,8 +540,7 @@ print(f"\\n✅ Final result: {len(results)} entries extracted")
             start_marker = f"{content_type}_CONTENT_START"
             end_marker = f"{content_type}_CONTENT_END"
 
-            result = self.sandbox.run_code(
-                f"""
+            result = self.sandbox.run_code(f"""
 try:
     with open('{remote_filename}', 'r') as f:
         content = f.read()
@@ -553,8 +549,7 @@ try:
     print("{end_marker}")
 except Exception as e:
     print(f"Error reading {content_type}: {{e}}")
-                """
-            )
+                """)
 
             stdout_text = self._get_stdout_text(result)
             content = self._extract_content_between_markers(
@@ -593,7 +588,7 @@ except Exception as e:
             return False
 
     async def download_results(self):
-        """Download results from E2B environment"""
+        """Download results from E2B environment."""
         try:
             logging.info("⬇️ Downloading results from E2B...")
 
@@ -623,7 +618,7 @@ except Exception as e:
             return False
 
     async def generate_summary_report(self):
-        """Generate a summary report of the scraped data"""
+        """Generate a summary report of the scraped data."""
         try:
             if not self.all_data:
                 logging.warning("⚠️ No data available for report generation")
@@ -664,7 +659,7 @@ Division Distribution:
             report += """
 Sample Entries:
 """
-            for i, entry in enumerate(self.all_data[:5]):
+            for _i, entry in enumerate(self.all_data[:5]):
                 report += f"- SIC {entry.sic_code}: {entry.description[:60]}...\n"
 
             # Save report
@@ -678,7 +673,7 @@ Sample Entries:
             logging.error(f"❌ Error generating summary report: {e}")
 
     async def run(self):
-        """Main execution method"""
+        """Main execution method."""
         try:
             # Use E2B with proper context manager
             with Sandbox() as sandbox:
@@ -711,7 +706,7 @@ Sample Entries:
 
 
 async def main():
-    """Main function to run the E2B scraper"""
+    """Main function to run the E2B scraper."""
     try:
         # Check for required API keys
         if not os.getenv("ANTHROPIC_API_KEY"):

@@ -1,4 +1,4 @@
-"""SIC Code Listing Utilities
+"""SIC Code Listing Utilities.
 
 Provides functionality to list and display SIC codes from the database.
 """
@@ -38,13 +38,11 @@ class SICCodeLister:
                 cursor = conn.cursor()
 
                 if include_names:
-                    cursor.execute(
-                        """
-                        SELECT sic_code, sic_name 
-                        FROM sic_codes 
+                    cursor.execute("""
+                        SELECT sic_code, sic_name
+                        FROM sic_codes
                         ORDER BY sic_code
-                    """
-                    )
+                    """)
                     return cursor.fetchall()
                 else:
                     cursor.execute("SELECT sic_code FROM sic_codes ORDER BY sic_code")
@@ -139,8 +137,8 @@ class SICCodeLister:
                 cursor = conn.cursor()
                 cursor.execute(
                     """
-                    SELECT sic_code, sic_name 
-                    FROM sic_codes 
+                    SELECT sic_code, sic_name
+                    FROM sic_codes
                     WHERE sic_name LIKE ? OR sic_description LIKE ?
                     ORDER BY sic_code
                 """,
@@ -173,30 +171,28 @@ def print_sql_examples() -> None:
     """Print example SQL queries for working with SIC codes."""
     print("\nSQL Query Examples:")
     print("-" * 40)
-    print(
-        """
+    print("""
     -- List all SIC codes
     SELECT sic_code FROM sic_codes ORDER BY sic_code;
 
     -- List codes with names
     SELECT sic_code, sic_name FROM sic_codes ORDER BY sic_code;
-    
+
     -- Get total count
     SELECT COUNT(*) FROM sic_codes;
-    
+
     -- Search by industry name
-    SELECT sic_code, sic_name 
-    FROM sic_codes 
-    WHERE sic_name LIKE '%technology%' 
+    SELECT sic_code, sic_name
+    FROM sic_codes
+    WHERE sic_name LIKE '%technology%'
     ORDER BY sic_code;
-    
+
     -- Get codes by division
-    SELECT sic_code, sic_name, division_name 
-    FROM sic_codes 
-    WHERE division_code = 'D' 
+    SELECT sic_code, sic_name, division_name
+    FROM sic_codes
+    WHERE division_code = 'D'
     ORDER BY sic_code;
-    """
-    )
+    """)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""SIC Database Creation Module
+"""SIC Database Creation Module.
 
 This module handles the creation and initialization of the SIC (Standard Industrial Classification)
 database schema using SQLite.
@@ -32,8 +32,7 @@ class SICDatabaseManager:
                 cursor = conn.cursor()
 
                 # Create the main SIC codes table
-                cursor.execute(
-                    """
+                cursor.execute("""
                     CREATE TABLE IF NOT EXISTS sic_codes (
                         sic_code TEXT PRIMARY KEY CHECK(LENGTH(sic_code) = 4 AND sic_code GLOB '[0-9][0-9][0-9][0-9]'),
                         sic_name TEXT NOT NULL,
@@ -47,8 +46,7 @@ class SICDatabaseManager:
                         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                     )
-                """
-                )
+                """)
 
                 # Create performance indexes
                 cursor.execute(
@@ -62,8 +60,7 @@ class SICDatabaseManager:
                 )
 
                 # Create companies table for tracking company-SIC relationships
-                cursor.execute(
-                    """
+                cursor.execute("""
                     CREATE TABLE IF NOT EXISTS companies (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
                         cik TEXT UNIQUE,
@@ -75,8 +72,7 @@ class SICDatabaseManager:
                         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                         FOREIGN KEY (sic_code) REFERENCES sic_codes (sic_code)
                     )
-                """
-                )
+                """)
 
                 # Create indexes for companies table
                 cursor.execute(
@@ -121,8 +117,8 @@ class SICDatabaseManager:
 
                     insert_sql = """
                         INSERT OR REPLACE INTO sic_codes (
-                            sic_code, sic_name, group_code, group_name, 
-                            division_code, division_name, url, 
+                            sic_code, sic_name, group_code, group_name,
+                            division_code, division_name, url,
                             sic_description, sic_examples
                         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """

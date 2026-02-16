@@ -15,9 +15,9 @@ repos:
       - id: debug-statements
       - id: mixed-line-ending
 
-  # Black code formatting
+  # Black code formatting (must match pyproject.toml dev dep version)
   - repo: https://github.com/psf/black
-    rev: 23.7.0
+    rev: 26.1.0
     hooks:
       - id: black
         language_version: python3
@@ -25,20 +25,21 @@ repos:
 
   # isort import sorting
   - repo: https://github.com/pycqa/isort
-    rev: 5.12.0
+    rev: 5.13.2
     hooks:
       - id: isort
         args: [--profile=black, --line-length=88]
 
-  # flake8 linting
+  # flake8 linting (verbose: non-blocking, CI is the strict gate)
   - repo: https://github.com/pycqa/flake8
-    rev: 6.0.0
+    rev: 7.3.0
     hooks:
       - id: flake8
         additional_dependencies:
           - flake8-docstrings
           - flake8-bugbear
           - flake8-type-checking
+        verbose: true
 
   # bandit security linting
   - repo: https://github.com/pycqa/bandit
@@ -48,19 +49,11 @@ repos:
         args: [-c, pyproject.toml]
         additional_dependencies: ["bandit[toml]"]
 
-  # mypy type checking
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.5.1
-    hooks:
-      - id: mypy
-        additional_dependencies:
-          - types-requests
-          - types-PyYAML
-        args: [--config-file=pyproject.toml]
+  # mypy: removed from pre-commit (runs in `just ci` with full project context)
 
   # Remove unused imports
   - repo: https://github.com/pycqa/autoflake
-    rev: v2.2.0
+    rev: v2.3.1
     hooks:
       - id: autoflake
         args:
