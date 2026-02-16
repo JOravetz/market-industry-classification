@@ -18,7 +18,7 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from core.logging_config import (
+from core.logging_config import (  # noqa: E402
     get_database_logger,
     get_logger,
     get_processor_logger,
@@ -33,7 +33,7 @@ def demonstrate_basic_logging():
     print("=== Basic Logging Demo ===")
 
     # Initialize logging with default settings
-    config = init_logging(log_level="DEBUG", format_type="text", log_dir="demo_logs")
+    init_logging(log_level="DEBUG", format_type="text", log_dir="demo_logs")
 
     # Get a basic logger
     logger = get_logger(__name__)
@@ -100,7 +100,7 @@ def demonstrate_json_logging():
     print("\n=== JSON Logging Demo ===")
 
     # Initialize with JSON format
-    config = init_logging(log_level="INFO", format_type="json", log_dir="demo_logs")
+    init_logging(log_level="INFO", format_type="json", log_dir="demo_logs")
 
     logger = get_logger("json_demo")
 

@@ -13,8 +13,8 @@ from typing import Any, Dict, Optional
 
 try:
     from .connection_manager import DatabaseManager, get_database_manager
-    from .extract_sic_data import SICDataExtractor
-    from .import_sic_data import SICDataImporter
+    from .extract_sic_data import SICDataExtractor  # noqa: F401
+    from .import_sic_data import SICDataImporter  # noqa: F401
     from .migrations import get_migration_runner
 except ImportError:
     # Handle case when running directly

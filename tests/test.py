@@ -38,7 +38,7 @@ def sec_parse_html(html_content, keyword):
 
 
 def get_ind(id, code):
-    url = f"https://www.osha.gov/pls/imis/sic_manual"
+    url = "https://www.osha.gov/pls/imis/sic_manual"
     webpage_content = sec_get_webpage(url)
     print(webpage_content)
     import sys

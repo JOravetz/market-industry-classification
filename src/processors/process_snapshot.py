@@ -151,7 +151,7 @@ class SnapshotProcessor:
 
                     if len(parts) >= 3:
                         sic_code = parts[0].strip()
-                        office = parts[1].strip()
+                        _ = parts[1].strip()
                         industry_title = parts[2].strip()
 
                         # Validate SIC code format

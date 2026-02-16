@@ -345,7 +345,7 @@ def validate_config_file(config_file: Union[str, Path]) -> bool:
         bool: True if valid, False otherwise
     """
     try:
-        config_schema = ConfigSchema.from_file(config_file)
+        ConfigSchema.from_file(config_file)
         logger.info(f"Configuration file {config_file} is valid")
         return True
     except Exception as e:

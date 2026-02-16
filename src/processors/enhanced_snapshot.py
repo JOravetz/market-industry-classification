@@ -196,7 +196,6 @@ class EnhancedPatternAnalyzer:
         minute_vel = velocity_data.get("minute_velocity", 0)
         daily_vel = velocity_data.get("daily_velocity", 0)
         vol_ratio = volume_data.get("vol_ratio", 1)
-        volatility = volatility_data.get("volatility", 0)
 
         # Strong momentum with volume confirmation
         if abs(minute_vel) > self.config.strong_momentum_threshold:
@@ -615,7 +614,6 @@ class EnhancedStockAnalyzer:
             # Volume-confirmed momentum signals
             if velocity_data and volume_data:
                 minute_vel = velocity_data["minute_velocity"]
-                vol_intensity = volume_data.get("volume_intensity", 0)
                 vol_class = volume_data.get("volume_class", "NORMAL")
 
                 if abs(minute_vel) > self.config.strong_momentum_threshold:

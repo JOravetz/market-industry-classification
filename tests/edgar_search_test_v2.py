@@ -2,7 +2,6 @@ import argparse
 import csv
 import json
 import logging
-import os
 
 import requests
 from bs4 import BeautifulSoup
