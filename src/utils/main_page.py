@@ -1,13 +1,22 @@
+"""OSHA SIC Manual data fetcher and parser.
+
+This module scrapes the OSHA SIC Manual website to extract division,
+major group, and industry code information.
+"""
+
 import json
-import re  # Import the regular expressions library
+import re
 
 import requests
 from bs4 import BeautifulSoup
 
 
 class OSHADataFetcher:
+    """Fetcher for OSHA SIC Manual data."""
+
     def __init__(self):
-        self.base_url = "https://www.osha.gov"  # Define base_url here
+        """Initialize OSHA data fetcher with base URL and headers."""
+        self.base_url = "https://www.osha.gov"
         self.headers = {
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
             "Accept-Language": "en-US,en;q=0.9",
@@ -139,22 +148,20 @@ class OSHADataFetcher:
         if content:
             print(f"Parsing data for URL: {url}")
             soup = BeautifulSoup(content, "html.parser")
-
             paragraphs = soup.find_all("p")
             result = []
             for para in paragraphs:
                 next_sibling = para.find_next_sibling()
                 if next_sibling and next_sibling.name == "ul":
                     group_title = para.get_text(strip=True)
-                    industries = []
-                    for li in next_sibling.find_all("li"):
-                        industry_text = re.sub(
-                            r"(\d+)([A-Z])", r"\1 \2", li.get_text(strip=True)
-                        )
-                        code, name = industry_text.split(
-                            " ", 1
-                        )  # Splits on the first space
-                        industries.append({"Code": code, "Name": name})
+                    industries = [
+                        {
+                            "Code": re.match(r"\d+", li.get_text()).group(),
+                            "Name": re.sub(r"^\d+\s+", "", li.get_text()).strip(),
+                        }
+                        for li in next_sibling.find_all("li")
+                        if re.match(r"\d+", li.get_text())
+                    ]
                     result.append(
                         {"industry_group": group_title, "industries": industries}
                     )
@@ -172,3 +179,8 @@ if __name__ == "__main__":
     divisions_data = fetcher.fetch_and_process_divisions_and_major_groups()
     json_data = fetcher.to_json(divisions_data)
     print(json_data)
+
+    # Writing the JSON data to disk
+    with open("sic_data.json", "w", encoding="ascii") as f:
+        f.write(json_data)
+        print("Data successfully written to sic_data.json")

@@ -1,3 +1,9 @@
+"""Fetch company data from SEC EDGAR based on SIC code.
+
+This module provides utilities for scraping SEC's EDGAR database to retrieve
+CIK numbers and company names for a given Standard Industrial Classification (SIC) code.
+"""
+
 import argparse
 import sys  # Import sys for exiting the script
 
@@ -5,8 +11,8 @@ import requests
 from bs4 import BeautifulSoup
 
 
-# Function to set up argparse and return the parsed SIC code
 def parse_arguments():
+    """Parse command line arguments for SIC code."""
     parser = argparse.ArgumentParser(
         description="Fetch company data from EDGAR based on SIC code."
     )
@@ -20,8 +26,8 @@ def parse_arguments():
     return args.sic
 
 
-# Function to fetch HTML content from a URL
 def fetch_html(url):
+    """Fetch HTML content from a URL with proper headers."""
     headers = {
         "User-Agent": "Mozilla/5.0 (compatible; MyDataHarvester/1.0; +http://mywebsite.com/info)"
     }
@@ -30,8 +36,8 @@ def fetch_html(url):
     return response.text
 
 
-# Function to parse the HTML content and extract CIK numbers and company names
 def extract_cik_and_name(html_content):
+    """Parse HTML content and extract CIK numbers and company names."""
     # Parse the HTML content using BeautifulSoup
     soup = BeautifulSoup(html_content, "html.parser")
 
@@ -55,8 +61,8 @@ def extract_cik_and_name(html_content):
     return results, soup
 
 
-# Function to handle pagination and process all pages
 def process_all_pages(base_url):
+    """Handle pagination and process all pages of results."""
     results = []
     next_url = base_url
 
@@ -83,8 +89,8 @@ def process_all_pages(base_url):
     return results
 
 
-# Main function to integrate argument parsing and URL construction
 def main():
+    """Main entry point for fetching SEC data by SIC code."""
     sic_code = parse_arguments()
     base_url = f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&SIC={sic_code}&owner=include&match="
     extracted_data = process_all_pages(base_url)

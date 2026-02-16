@@ -11,13 +11,15 @@ from create_sic_table_db import SICDatabaseManager
 logger = logging.getLogger(__name__)
 
 
-# Simple database manager wrapper for compatibility
 class DatabaseManager:
+    """Simple database manager wrapper for compatibility."""
+
     def __init__(self, db_path):
+        """Initialize database manager with path."""
         self.sic_manager = SICDatabaseManager(db_path)
 
     def execute_with_retry(self, sql, params=None, fetch_one=False, fetch_all=False):
-
+        """Execute SQL with optional fetch modes."""
         with sqlite3.connect(self.sic_manager.db_path) as conn:
             conn.row_factory = sqlite3.Row
             cursor = conn.cursor()
@@ -33,13 +35,14 @@ class DatabaseManager:
             return cursor
 
     def execute_many_with_retry(self, sql, params_list):
-
+        """Execute many SQL statements in batch."""
         with sqlite3.connect(self.sic_manager.db_path) as conn:
             cursor = conn.cursor()
             cursor.executemany(sql, params_list)
             conn.commit()
 
     def transaction(self):
+        """Create a transaction context manager."""
         from contextlib import contextmanager
 
         @contextmanager
@@ -57,23 +60,32 @@ class DatabaseManager:
         return transaction_context()
 
     def get_performance_stats(self):
+        """Get performance statistics for database operations."""
         return {"operations": 0, "avg_duration": 0}
 
 
 def get_database_manager(db_path="data/cache/sic_database.db"):
+    """Get database manager instance."""
     return DatabaseManager(db_path)
 
 
 def get_migration_runner(db_manager):
+    """Get migration runner for database schema updates."""
+
     # Simple migration runner that does nothing since schema is already created
     class SimpleMigrationRunner:
+        """Simple migration runner that does nothing since schema is already created."""
+
         def get_migration_status(self):
+            """Get migration status."""
             return {"pending_count": 0}
 
         def migrate(self):
+            """Run pending migrations."""
             return []
 
         def validate_migrations(self):
+            """Validate migrations."""
             return []
 
     return SimpleMigrationRunner()

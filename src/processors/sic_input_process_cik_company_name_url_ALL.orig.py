@@ -1,3 +1,9 @@
+"""Batch process SEC EDGAR data for all SIC codes.
+
+This module fetches company data from SEC EDGAR for multiple SIC codes and
+updates company records with their SIC classifications.
+"""
+
 import csv
 import json
 
@@ -6,6 +12,7 @@ from bs4 import BeautifulSoup
 
 
 def read_json_data(filename):
+    """Read and parse JSON data containing company information."""
     with open(filename, "r", encoding="utf-8") as file:
         data = json.load(file)
         return {
@@ -18,12 +25,14 @@ def read_json_data(filename):
 
 
 def read_sic_codes(filename):
+    """Read SIC codes from text file."""
     with open(filename, "r", newline="", encoding="utf-8") as file:
         next(file)  # Skip the header
         return [line.strip().split()[0] for line in file]
 
 
 def fetch_html(url):
+    """Fetch HTML content from URL."""
     headers = {"User-Agent": "Mozilla/5.0"}
     response = requests.get(url, headers=headers, timeout=30)
     response.raise_for_status()
@@ -31,6 +40,7 @@ def fetch_html(url):
 
 
 def extract_cik_and_name(html_content):
+    """Extract CIK numbers and company names from HTML."""
     soup = BeautifulSoup(html_content, "html.parser")
     table = soup.find("table", {"class": "tableFile2"})
     results = []
@@ -47,6 +57,7 @@ def extract_cik_and_name(html_content):
 
 
 def process_all_pages(base_url):
+    """Process all pages of paginated results."""
     results = []
     next_url = base_url
     while next_url:
@@ -71,6 +82,7 @@ def process_all_pages(base_url):
 
 
 def main():
+    """Process all SIC codes and update company data."""
     companies_data = read_json_data("SEC_all_cik_company_tickers.json")
     sic_codes = read_sic_codes("sic_code_list_from_sec.txt")
 
@@ -97,6 +109,7 @@ def main():
 
 
 def write_companies_data(cik_to_company, filename):
+    """Write company data with SIC codes to CSV file."""
     with open(filename, mode="w", newline="", encoding="utf-8") as file:
         fieldnames = ["CIK", "Ticker", "Company Name", "SIC"]
         writer = csv.DictWriter(file, fieldnames=fieldnames)

@@ -1,3 +1,5 @@
+"""Utility to list all SIC codes and their names from the database."""
+
 import sqlite3
 
 

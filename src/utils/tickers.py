@@ -1,3 +1,9 @@
+"""Utility to fetch and save list of active assets from Alpaca API.
+
+This module provides tools to retrieve all active ticker symbols from the
+Alpaca Markets API and save them to a file for later use.
+"""
+
 import sys
 
 sys.path.insert(0, "/home/jjoravet/autotrade")

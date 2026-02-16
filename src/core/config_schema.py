@@ -18,8 +18,8 @@ import tempfile
 from pathlib import Path
 from typing import List, Optional
 
-from pydantic import BaseModel, Field, root_validator, validator
-from pydantic.networks import HttpUrl
+from pydantic import BaseModel, Field, HttpUrl, field_validator, model_validator
+from pydantic_core.core_schema import ValidationInfo
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +42,8 @@ class DatabaseSchema(BaseModel):
     echo: bool = Field(default=False, description="Enable SQL query logging")
     echo_pool: bool = Field(default=False, description="Enable connection pool logging")
 
-    @validator("url")
+    @field_validator("url")
+    @classmethod
     def validate_database_url(cls, v):
         """Validate database URL format."""
         if not v:
@@ -85,7 +86,8 @@ class APISchema(BaseModel):
         default="JJO-Industry-Classification/1.0", description="User agent string"
     )
 
-    @validator("sec_api_key")
+    @field_validator("sec_api_key")
+    @classmethod
     def validate_api_key(cls, v):
         """Validate API key format if provided."""
         if v is not None and len(v.strip()) == 0:
@@ -130,7 +132,8 @@ class ScrapingSchema(BaseModel):
         default=1.0, ge=0.0, le=10.0, description="Delay between requests in seconds"
     )
 
-    @validator("selenium_window_size")
+    @field_validator("selenium_window_size")
+    @classmethod
     def validate_window_size(cls, v):
         """Validate window size tuple."""
         if not isinstance(v, (tuple, list)) or len(v) != 2:
@@ -170,7 +173,8 @@ class ProcessingSchema(BaseModel):
         default=3600, ge=0, description="Cache TTL in seconds"
     )
 
-    @validator("temp_dir")
+    @field_validator("temp_dir")
+    @classmethod
     def validate_temp_dir(cls, v):
         """Validate temporary directory path."""
         if not v or not v.strip():
@@ -206,7 +210,8 @@ class LoggingSchema(BaseModel):
     )
     console_output: bool = Field(default=True, description="Enable console output")
 
-    @validator("level")
+    @field_validator("level")
+    @classmethod
     def validate_log_level(cls, v):
         """Validate log level."""
         valid_levels = ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
@@ -214,7 +219,8 @@ class LoggingSchema(BaseModel):
             raise ValueError(f"Invalid log level. Must be one of: {valid_levels}")
         return v.upper()
 
-    @validator("file_path")
+    @field_validator("file_path")
+    @classmethod
     def validate_log_file_path(cls, v):
         """Validate log file path."""
         if v:
@@ -245,7 +251,8 @@ class SecuritySchema(BaseModel):
         default=60, ge=1, le=10000, description="Rate limit per minute"
     )
 
-    @validator("allowed_hosts")
+    @field_validator("allowed_hosts")
+    @classmethod
     def validate_allowed_hosts(cls, v):
         """Validate allowed hosts list."""
         if not v:
@@ -257,10 +264,11 @@ class SecuritySchema(BaseModel):
 
         return v
 
-    @validator("encryption_key")
-    def validate_encryption_key(cls, v, values):
+    @field_validator("encryption_key")
+    @classmethod
+    def validate_encryption_key(cls, v, info: ValidationInfo):
         """Validate encryption key when encryption is enabled."""
-        if values.get("api_key_encryption") and not v:
+        if info.data.get("api_key_encryption") and not v:
             raise ValueError(
                 "Encryption key required when api_key_encryption is enabled"
             )
@@ -298,7 +306,8 @@ class ConfigSchema(BaseModel):
         description="Project description",
     )
 
-    @validator("environment")
+    @field_validator("environment")
+    @classmethod
     def validate_environment(cls, v):
         """Validate environment value."""
         valid_environments = ["development", "testing", "staging", "production"]
@@ -308,23 +317,22 @@ class ConfigSchema(BaseModel):
             )
         return v.lower()
 
-    @root_validator
-    def validate_environment_settings(cls, values):
+    @model_validator(mode="after")
+    def validate_environment_settings(self):
         """Validate environment-specific settings."""
-        env = values.get("environment", "development")
+        env = self.environment
 
         # Production environment validations
         if env == "production":
-            if values.get("debug", False):
+            if self.debug:
                 logger.warning("Debug mode should be disabled in production")
 
-            if not values.get("api", {}).get("sec_api_key"):
+            if not self.api.sec_api_key:
                 logger.warning("SEC API key not configured for production environment")
 
         # Testing environment adjustments
         if env == "testing":
             # Override database to use in-memory for testing
-            if "database" in values:
-                values["database"]["url"] = "sqlite:///:memory:"
+            self.database.url = "sqlite:///:memory:"
 
-        return values
+        return self

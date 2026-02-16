@@ -1,3 +1,9 @@
+"""Batch process SEC EDGAR data for all SIC codes with retry logic.
+
+This module fetches company data from SEC EDGAR for multiple SIC codes with
+exponential backoff retry strategy and writes results to CSV.
+"""
+
 import csv
 import json
 import time
@@ -7,6 +13,7 @@ from bs4 import BeautifulSoup
 
 
 def read_json_data(filename):
+    """Read and parse JSON data containing company information with filtering."""
     with open(filename, "r", encoding="utf-8") as file:
         json_data = json.load(file)
         fields = json_data[
@@ -40,12 +47,14 @@ def read_json_data(filename):
 
 
 def read_sic_codes(filename):
+    """Read SIC codes from text file."""
     with open(filename, "r", newline="", encoding="utf-8") as file:
         next(file)  # Skip the header
         return [line.strip().split()[0] for line in file]
 
 
 def fetch_html(url, retries=5, backoff_factor=0.5):
+    """Fetch HTML content with exponential backoff retry strategy."""
     headers = {"User-Agent": "YourCompanyName Script (email@example.com)"}
     for attempt in range(retries):
         try:
@@ -72,6 +81,7 @@ def fetch_html(url, retries=5, backoff_factor=0.5):
 
 
 def extract_cik_and_name(html_content):
+    """Extract CIK numbers and company names from HTML."""
     soup = BeautifulSoup(html_content, "html.parser")
     table = soup.find("table", {"class": "tableFile2"})
     results = []
@@ -88,6 +98,7 @@ def extract_cik_and_name(html_content):
 
 
 def process_all_pages(base_url):
+    """Process all pages of paginated results."""
     results = []
     next_url = base_url
     while next_url:
@@ -112,6 +123,7 @@ def process_all_pages(base_url):
 
 
 def main():
+    """Process all SIC codes and update company data."""
     companies_data = read_json_data("SEC_all_cik_company_tickers.json")
     sic_codes = read_sic_codes("sic_code_list_from_sec.txt")
 
@@ -138,6 +150,7 @@ def main():
 
 
 def write_companies_data(cik_to_company, filename):
+    """Write company data with SIC codes to CSV file."""
     with open(filename, mode="w", newline="", encoding="utf-8") as file:
         fieldnames = ["CIK", "Ticker", "Company Name", "SIC"]
         writer = csv.DictWriter(file, fieldnames=fieldnames)

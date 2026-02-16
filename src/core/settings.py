@@ -14,15 +14,14 @@ try:
 except ImportError:
     from pydantic import BaseSettings
 
-from pydantic import AliasChoices, Field, validator
+from pydantic import AliasChoices, ConfigDict, Field, field_validator
 from pydantic.types import SecretStr
 
 
 class APISettings(BaseSettings):
     """API configuration settings."""
 
-    class Config:
-        extra = "ignore"
+    model_config = ConfigDict(extra="ignore")
 
     # Alpaca API settings
     alpaca_api_key_id: Optional[str] = Field(
@@ -50,8 +49,7 @@ class APISettings(BaseSettings):
 class DatabaseSettings(BaseSettings):
     """Database configuration settings."""
 
-    class Config:
-        extra = "ignore"
+    model_config = ConfigDict(extra="ignore")
 
     database_path: Path = Field(
         default=Path("data/cache/sic_database.db"),
@@ -70,7 +68,8 @@ class DatabaseSettings(BaseSettings):
         validation_alias=AliasChoices("DB_POOL_SIZE", "POOL_SIZE"),
     )
 
-    @validator("database_path")
+    @field_validator("database_path")
+    @classmethod
     def ensure_database_dir_exists(cls, v: Path) -> Path:
         """Ensure the database directory exists."""
         v.parent.mkdir(parents=True, exist_ok=True)
@@ -80,8 +79,7 @@ class DatabaseSettings(BaseSettings):
 class ProcessingSettings(BaseSettings):
     """Data processing configuration settings."""
 
-    class Config:
-        extra = "ignore"
+    model_config = ConfigDict(extra="ignore")
 
     default_input_dir: Path = Field(default=Path("data/raw"))
     default_output_dir: Path = Field(default=Path("data/processed"))
@@ -92,7 +90,8 @@ class ProcessingSettings(BaseSettings):
     max_retries: int = Field(default=3)
     retry_delay: float = Field(default=1.0)
 
-    @validator("default_input_dir", "default_output_dir")
+    @field_validator("default_input_dir", "default_output_dir")
+    @classmethod
     def ensure_dirs_exist(cls, v: Path) -> Path:
         """Ensure directories exist."""
         v.mkdir(parents=True, exist_ok=True)
@@ -102,8 +101,7 @@ class ProcessingSettings(BaseSettings):
 class LoggingSettings(BaseSettings):
     """Logging configuration settings."""
 
-    class Config:
-        extra = "ignore"
+    model_config = ConfigDict(extra="ignore")
 
     log_level: str = Field(default="INFO")
     log_format: str = Field(
@@ -114,7 +112,8 @@ class LoggingSettings(BaseSettings):
     log_rotation: str = Field(default="midnight")
     log_retention_days: int = Field(default=30)
 
-    @validator("log_level")
+    @field_validator("log_level")
+    @classmethod
     def validate_log_level(cls, v: str) -> str:
         """Validate log level."""
         valid_levels = ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
@@ -122,7 +121,8 @@ class LoggingSettings(BaseSettings):
             raise ValueError(f"Invalid log level: {v}. Must be one of {valid_levels}")
         return v.upper()
 
-    @validator("log_dir")
+    @field_validator("log_dir")
+    @classmethod
     def ensure_log_dir_exists(cls, v: Path) -> Path:
         """Ensure log directory exists."""
         v.mkdir(parents=True, exist_ok=True)
@@ -148,11 +148,7 @@ class Settings(BaseSettings):
     enable_caching: bool = Field(default=True)
     cache_ttl: int = Field(default=3600)  # seconds
 
-    class Config:
-        """Pydantic configuration."""
-
-        case_sensitive = False
-        extra = "ignore"
+    model_config = ConfigDict(case_sensitive=False, extra="ignore")
 
 
 @lru_cache()

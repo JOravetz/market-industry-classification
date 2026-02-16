@@ -1,3 +1,9 @@
+"""Advanced stock market analysis tool using Alpaca API.
+
+This module provides comprehensive market analysis including volatility analysis,
+volume pattern detection, price velocity tracking, and momentum exhaustion indicators.
+"""
+
 import argparse
 import asyncio
 import os
@@ -16,10 +22,14 @@ BASE_URL = "https://data.alpaca.markets"
 
 
 class DictWrapper:
+    """Wrapper for dictionary data with attribute-style access."""
+
     def __init__(self, data):
+        """Initialize with data dictionary."""
         self.data = data or {}
 
     def __getattr__(self, name):
+        """Map attribute names to dictionary keys."""
         mapping = {
             "price": "p",
             "close": "c",
@@ -48,10 +58,14 @@ class DictWrapper:
 
 
 class SnapshotAccessor:
+    """Accessor for snapshot data with attribute-style access."""
+
     def __init__(self, data):
+        """Initialize with snapshot data dictionary."""
         self.data = data or {}
 
     def __getattr__(self, name):
+        """Map attribute names to snapshot keys."""
         mapping = {
             "latest_trade": "latestTrade",
             "latest_quote": "latestQuote",
@@ -67,20 +81,26 @@ class SnapshotAccessor:
 
 
 def wrap_snapshot(snapshot):
+    """Wrap snapshot data in accessor object."""
     if isinstance(snapshot, dict):
         return SnapshotAccessor(snapshot)
     return snapshot
 
 
 class PatternAnalyzer:
+    """Analyzer for detecting chart patterns."""
+
     def __init__(self):
+        """Initialize pattern analyzer."""
         pass
 
     def detect_consolidation(self, high, low, volume, avg_volume):
+        """Detect consolidation pattern based on range and volume."""
         range_percent = (high - low) / low if low > 0 else 0
         return range_percent < 0.02 and volume < avg_volume * 0.8
 
     def detect_breakout_pattern(self, price, resistance, support, volume, avg_volume):
+        """Detect breakout patterns above resistance or below support."""
         if price > resistance and volume > avg_volume * 1.5:
             return "BREAKOUT_UP"
         elif price < support and volume > avg_volume * 1.5:
@@ -89,10 +109,14 @@ class PatternAnalyzer:
 
 
 class StockAnalyzer:
+    """Comprehensive stock market analyzer."""
+
     def __init__(self):
+        """Initialize stock analyzer with pattern analyzer."""
         self.pattern_analyzer = PatternAnalyzer()
 
     def calculate_zscore(self, value, values):
+        """Calculate Z-score for a value given historical values."""
         if not values or len(values) == 0:
             return 0
         mean = np.mean(values)
@@ -102,6 +126,7 @@ class StockAnalyzer:
         return (value - mean) / std
 
     def calculate_volatility(self, snapshot):
+        """Calculate volatility metrics including true range and price velocity."""
         try:
             daily_high = float(snapshot.daily_bar.high or 0)
             daily_low = float(snapshot.daily_bar.low or 0)
@@ -131,6 +156,7 @@ class StockAnalyzer:
             return {"volatility": 0, "intraday_volatility": 0, "price_velocity": 0}
 
     def analyze_volume_pattern(self, snapshot, historical_volumes, historical_trades):
+        """Analyze volume patterns and calculate volume-based metrics."""
         try:
             # Get raw values
             minute_vol = float(snapshot.minute_bar.volume or 0)
@@ -173,6 +199,7 @@ class StockAnalyzer:
             }
 
     def analyze_price_velocity(self, snapshot):
+        """Analyze price velocity relative to VWAP over multiple timeframes."""
         try:
             current_price = float(snapshot.latest_trade.price or 0)
             minute_vwap = float(snapshot.minute_bar.vwap or 0)
@@ -192,6 +219,7 @@ class StockAnalyzer:
             return {"minute_velocity": 0, "daily_velocity": 0, "multi_day_velocity": 0}
 
     def analyze_breakout_potential(self, snapshot):
+        """Analyze potential for price breakout based on support/resistance."""
         try:
             price = float(snapshot.latest_trade.price or 0)
             daily_high = float(snapshot.daily_bar.high or 0)
