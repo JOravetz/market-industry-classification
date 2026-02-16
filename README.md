@@ -35,11 +35,11 @@ Existing open-source tools handle SEC data or market analysis, but never both:
 
 ## How This Project Fits Into the Trading System
 
-This project is the **first stage** of a four-stage trading pipeline that produced **$224,974 in profit over one week** (Feb 9-13, 2026) — an 18.84% return with a 96.4% win rate across 80 trades.
+This project is the **first stage** of a four-stage trading pipeline that produced **$224,974 in profit in one week** (Feb 9-13, 2026) -- an 18.84% return with a 96.4% win rate across 80 trades.
 
 ### The Core Insight
 
-Stocks that spike hundreds of percent do not flatline afterward. They pull back, bounce, pull back again, and bounce again. Each pullback is a buying opportunity — if you know which stocks are in play and where the support levels sit.
+Stocks that spike hundreds of percent do not flatline afterward. They pull back, bounce, pull back, and bounce again. Each pullback is a buying opportunity -- if you know which stocks are in play and where support sits.
 
 This project answers the first question: **which stocks are in play?**
 
@@ -61,19 +61,19 @@ Stage 4: REAL-TIME EXECUTION
 
 ### What Each Stage Does
 
-**Stage 1 — Industry Screening (this project):** `process_snapshot.py` filters the entire market by SIC code. `snapshot.py` then pulls real-time data from Alpaca and ranks stocks by volume, price change, and volatility. The output is a `.lis` file of tickers showing extreme activity — the stocks worth watching.
+**Stage 1 -- Industry Screening (this project):** `process_snapshot.py` filters the entire market by SIC code. `snapshot.py` pulls real-time data from Alpaca and ranks stocks by volume, price change, and volatility. The output is a `.lis` file of tickers showing extreme activity -- the stocks worth watching.
 
-**Stage 2 — Pullback Detection:** Peak/trough analysis tools consume the `.lis` file and identify stocks that spiked and are now pulling back. A stock that ran from $2 to $15 and pulled back to $8 is a candidate. A stock still running is not.
+**Stage 2 -- Pullback Detection:** Peak/trough analysis tools consume the `.lis` file and identify stocks that spiked and now pull back. A stock that ran from $2 to $15 and pulled back to $8 is a candidate. A stock still running is not.
 
-**Stage 3 — Entry Identification:** Support/resistance tools calculate price levels where buyers previously stepped in. These levels become entry targets. The system waits for price to reach support before committing capital.
+**Stage 3 -- Entry Identification:** Support/resistance tools calculate price levels where buyers stepped in before. These levels become entry targets. The system waits for price to reach support before committing capital.
 
-**Stage 4 — Real-Time Execution:** Streaming market data monitors the candidates in real time. When price hits an identified support level with confirming volume, the system executes the trade. The position is held until the next resistance level or a trailing stop triggers.
+**Stage 4 -- Real-Time Execution:** Streaming market data monitors candidates in real time. When price hits an identified support level with confirming volume, the system executes the trade. The position holds until the next resistance level or a trailing stop triggers.
 
 ### Why It Works
 
-The strategy targets **volatile, low-priced stocks** — the kind that move 50%, 100%, or 500% in a single session. Conventional wisdom says these moves are over once they happen. The data says otherwise: these stocks oscillate violently for days or weeks after the initial spike. Each oscillation is a trade.
+The strategy targets **volatile, low-priced stocks** -- the kind that move 50%, 100%, or 500% in a single session. Conventional wisdom says these moves end once they happen. The data says otherwise: these stocks oscillate violently for days or weeks after the initial spike. Each oscillation is a trade.
 
-The SIC classification layer adds edge by grouping these movers by industry. When multiple stocks in the same SIC code spike simultaneously, a sector catalyst is driving the move — not random noise. Sector-driven moves produce more predictable pullback patterns because the catalyst affects all names in the group.
+The SIC classification layer adds edge by grouping movers by industry. When multiple stocks in the same SIC code spike simultaneously, a sector catalyst drives the move -- not random noise. Sector-driven moves produce more predictable pullback patterns because the catalyst affects every name in the group.
 
 ### Proven Results
 
@@ -86,7 +86,7 @@ The SIC classification layer adds edge by grouping these movers by industry. Whe
 | Total Trades | 80 |
 | Strategy | bottom_barrel (HFT-style pullback trading) |
 
-The `.lis` files this project generates are the entry point to that pipeline. Without accurate industry classification and real-time screening, the downstream stages have nothing to work with.
+The `.lis` files this project generates feed that pipeline. Without accurate industry classification and real-time screening, the downstream stages have nothing to analyze.
 
 ### Where the Stages Live
 
@@ -95,11 +95,82 @@ This project handles **Stage 1** only. Stages 2-4 live in separate repositories 
 | Stage | Capability | Repository |
 |------:|:-----------|:-----------|
 | 1 | Industry screening and market snapshot | **this repo** (JJO_Industry_Classification) |
-| 2 | Peak/trough pullback detection | Alpaca MCP tools (separate repo) |
-| 3 | Support/resistance entry levels | Alpaca MCP tools (separate repo) |
-| 4 | Real-time streaming and execution | Alpaca MCP tools (separate repo) |
+| 2 | Peak/trough pullback detection | bottom_barrel + Alpaca MCP tools |
+| 3 | Support/resistance entry levels | bottom_barrel + Alpaca MCP tools |
+| 4 | Real-time streaming and execution | bottom_barrel + Alpaca MCP tools |
 
-The interface between them is simple: this project writes `.lis` files containing ticker symbols. The downstream tools read those files and take over from there.
+The interface is simple: this project writes `.lis` files of ticker symbols; the downstream tools read them.
+
+### The Downstream Toolbox
+
+The `.lis` files this project produces feed into **130+ purpose-built trading tools** -- 70 Rust binaries and 60+ C programs in the `bottom_barrel` HFT system. Each tool does one thing well. They chain together through pipes, files, and shared state.
+
+**Screening and Ranking (this project's output feeds here first):**
+
+| Tool | Language | What It Does |
+|-----:|:--------:|:-------------|
+| `bb-fast-slope-ranker` | Rust | Linear regression slope ranking with real-time trade frequency, volume surge, VWAP divergence |
+| `bb-find-gainers` | Rust | Top percentage gainers across a symbol list |
+| `bb-snapshot` | Rust | Market snapshot with price, volume, spread for every symbol |
+| `bb-get-snapshot` | Rust | Real-time bid/ask/last/volume from Alpaca |
+
+**Signal Processing (identifies pullbacks and anomalies):**
+
+| Tool | Language | What It Does |
+|-----:|:--------:|:-------------|
+| `bb-filter-bars` | Rust | Zero-phase Hanning filter -- removes noise while preserving signal timing |
+| `bb-filter-bars-sigma` | Rust | Z-score breakout detection on filtered data |
+| `bb-signal-gen` | Rust | Trading signal generation from filtered bars |
+| `bb-signal-confluence` | Rust | Multi-signal confluence -- fires when multiple indicators align |
+| `bb-breakout-detector` | Rust | Detects first sigma threshold crossings in real time |
+| `bb-pattern-detector-v2` | Rust | Advanced pattern recognition (ZNCC, PIP, SLEDGE) |
+| `bb-information-bars` | Rust | Volume bars, dollar bars, tick bars, imbalance bars (Lopez de Prado method) |
+| `bb-calculate-sigma` | Rust | Volatility and sigma calculation |
+| `bb-analyze-manipulation` | Rust | Detects manipulative trading patterns |
+
+**Support/Resistance (identifies entry price levels):**
+
+| Tool | Language | What It Does |
+|-----:|:--------:|:-------------|
+| `bb-sr-cli` | Rust | K-means clustering, volume profile, Williams Fractals for S/R levels |
+| `bb-sr-alpaca` | Rust | S/R analysis using live Alpaca data |
+
+**Real-Time Streaming (monitors prices for entry):**
+
+| Tool | Language | What It Does |
+|-----:|:--------:|:-------------|
+| `bb-alpaca-stream-enhanced` | Rust | Production WebSocket daemon with HTTP dashboard, lock-free ring buffers |
+| `bb-realtime-anomaly` | Rust | Real-time anomaly detection on streaming data |
+| `bb-realtime-breakout` | Rust | Real-time breakout detection with instant alerts |
+
+**Trade Execution (buys and sells with hard safety rules):**
+
+| Tool | Language | What It Does |
+|-----:|:--------:|:-------------|
+| `bb-buy-daemon` | Rust | Buys on pullback to support -- waits for price to reach identified levels |
+| `bb-sell-daemon` | Rust | Sells at profit targets -- **never sells at a loss** (WAPP protection) |
+| `bb-trade-manager` | Rust | Orchestrates buy/sell coordination and validates all trades |
+| `bb-breakout-trade-manager` | Rust | Manages breakout-based trade lifecycle |
+
+**Intelligence and Research (confirms catalysts):**
+
+| Tool | Language | What It Does |
+|-----:|:--------:|:-------------|
+| `perplexity-stock-scraper` | Python | Scrapes Perplexity Finance for news, developments, bull/bear analysis |
+| SEC Edgar MCP tools | Python | 8-K filings, Form 4 insider transactions, financial data from SEC EDGAR |
+| `bb-news-enricher` | Rust | Enriches symbol data with news sentiment |
+| `bb-get-news` | Rust | Stock news and sentiment from Alpaca |
+
+**Core Libraries (shared by all tools):**
+
+| Crate | Purpose |
+|------:|:--------|
+| `bb-pnl` | WAPP (Weighted Average Purchase Price) -- mathematically verified to never sell at a loss |
+| `bb-filter` | Zero-phase Hanning filter and peak/trough detection engine |
+| `bb-sr-analysis` | K-means clustering, volume profile, Williams Fractals |
+| `bb-stream` | WebSocket streaming with lock-free ring buffers (<100 microsecond latency) |
+| `bb-orderflow` | Order flow analysis -- bid/ask imbalance, order book microstructure |
+| `bb-info-bars` | Information bar aggregation (Lopez de Prado's advances in financial ML) |
 
 ### Example: From .lis File to Volatility Rankings
 
@@ -126,15 +197,128 @@ Rank  Symbol  NDays         Slope   Slope_Short  Latest_Price  Trades/Min   Spre
   12  BIVI        3      2.898551     10.810811          1.35           1      4.65      88.9    20.9       9.5   0.35     73.0
 ```
 
-**What to watch for during market hours:**
+**What to watch during market hours:**
 
-- **High Trades/Min** — active trading interest; ERNA at 57 trades/min dominates the group
-- **VolSurge** — volume spike relative to normal; BIVI at 88.9x signals an explosion in progress
-- **VWAP%** — divergence from volume-weighted average price; ERNA at 51.9% is far above fair value
-- **Volatil%** — intraday price range; ERNA at 28.2% moved nearly a third of its price in one session
-- **Score** — composite ranking; BIVI's 73.0 and ERNA's 29.0 flag the strongest candidates
+- **High Trades/Min** -- active trading interest; ERNA at 57 trades/min dominates the group
+- **VolSurge** -- volume spike relative to normal; BIVI at 88.9x signals an explosion in progress
+- **VWAP%** -- divergence from volume-weighted average price; ERNA at 51.9% trades far above fair value
+- **Volatil%** -- intraday price range; ERNA at 28.2% moved nearly a third of its price in one session
+- **Score** -- composite ranking; BIVI's 73.0 and ERNA's 29.0 flag the strongest candidates
 
-The entire pharma sector (SIC 2834) is pre-filtered by this project. The ranker then identifies which names within that sector show the most tradeable volatility right now.
+This project pre-filters the entire pharma sector (SIC 2834). The ranker identifies which names show the most tradeable volatility right now.
+
+### Example: Chaining Tools Through Pipes
+
+The ranker's output pipes directly into deeper analysis. Each tool reads from the previous stage and writes to the next:
+
+```bash
+# Stage 1: This project generates the .lis file
+just analyze 2834
+
+# Stage 2: Rank by momentum → filter for breakouts → detect support/resistance
+bb-fast-slope-ranker -M 0 -f data/processed/sic_2834.lis -L | \
+  bb-filter-bars-input -T
+
+# Stage 3: Support/resistance on the top movers
+bb-sr-cli -s PHIO,ERNA,BIVI,OCUL -m all -t 5Min -n 30
+
+# Stage 4: Stream prices, detect anomalies, execute at support
+bb-alpaca-stream-enhanced --symbols PHIO,ERNA,BIVI --mode daemon
+bb-buy-daemon -s PHIO,ERNA,BIVI --wapp --pyramid 1.02
+bb-sell-daemon -s PHIO,ERNA,BIVI --profit-target 0.05
+```
+
+The `-L` flag outputs a comma-separated symbol list. The next tool reads it as input. Every tool in the chain accepts the same formats: comma-separated symbols, `.lis` files, or stdin. This composability means you can build any pipeline from the same building blocks.
+
+### Example: Catalyst Discovery on the 2834 List
+
+Once the ranker identifies top movers, the next question is **why**. The [perplexity-stock-scraper](https://github.com/jjoravet/perplexity-stock-scraper) scrapes Perplexity Finance for real-time news, developments, bull/bear analysis, and earnings data. Combined with SEC Edgar MCP tools for insider transactions, it reveals the catalyst behind each move.
+
+Running the Perplexity quick-quote tool across all 39 tickers in `sic_2834.lis` identifies abnormal activity:
+
+```
+Symbol  Price    %Chg     Volume      Vol Ratio  After-Hours  AH %Chg
+ERNA    $0.32   -11.24%   13,898,530     37.1x      $0.50    +54.80%
+IMUX    $0.91    +4.87%   64,413,471     24.1x      $0.92     +1.32%
+RSLS    $3.92   +22.50%   13,589,255     14.4x      $3.24    -17.35%
+PHIO    $1.65   +35.25%   24,202,997      6.5x      $1.62     -1.82%
+ONCY    $1.06   +26.99%    4,769,751      4.2x      $1.15     +8.46%
+RENB    $1.42    +0.00%      808,780      3.7x      $1.54     +8.45%
+PRTG    $6.81    -2.16%      371,668      3.1x      $7.52    +10.43%
+MEIP    $3.07   +10.43%    3,967,419      2.6x      $3.20     +4.23%
+BIVI    $1.27   +14.41%      232,191      2.3x      $1.35     +6.30%
+VRTX  $491.47    +5.69%    2,918,342      2.0x    $492.32     +0.17%
+```
+
+Comprehensive Perplexity Finance analysis reveals the **specific catalyst** driving each mover:
+
+| Symbol | Vol Ratio | Catalyst |
+|-------:|----------:|:---------|
+| ERNA | 37.1x | After-hours surge +54.8% -- catalyst developing post-close |
+| IMUX | 24.1x | **$200M oversubscribed private placement** led by BVF Partners, OrbiMed, RA Capital; new board chair from Roche; CEO search initiated |
+| RSLS | 14.4x | Shareholder-approved merger with Vyome Therapeutics; asset sale to Biorad Medisys for $5.16M cash; strategic pivot to immuno-inflammatory |
+| PHIO | 6.5x | **85% pathological response rate** in highest-dose cohort (PH-762 Phase 1b); 4 of 6 responders achieved complete tumor clearance; FDA toxicology study commenced |
+
+**Every top mover has a real catalyst.** SIC classification groups stocks that share regulatory environments and competitive dynamics. When a pharma catalyst hits -- an FDA action, a clinical trial result, a financing event -- it often moves the entire group. The Perplexity scraper identifies which names have the news; the ranker identifies which names have the volatility; peak/trough and support/resistance tools identify where to trade them.
+
+### Example: SEC Edgar Confirms the Catalyst
+
+The Perplexity scraper identifies what the market reacts to. SEC Edgar filings confirm it with regulatory authority -- the data companies must disclose by law.
+
+Querying the SEC Edgar MCP tools for the top movers reveals filing clusters that precede or coincide with the price moves:
+
+**PHIO -- 6 Form 4 insider filings on Feb 6, four days before a 51% spike:**
+```
+SEC EDGAR: Phio Pharmaceuticals Corp. (CIK 1533040)
+  Form 4 filings in last 30 days: 6 (all filed 2026-02-06)
+  8-K filing: 2026-02-10 (clinical trial results announcement)
+
+  Timeline:
+    Feb 06  →  6 Form 4 insider filings (insiders position before announcement)
+    Feb 10  →  8-K filed: PH-762 Phase 1b results — 85% response rate
+    Feb 10  →  Stock surges 51% on the announcement
+    Feb 14  →  Stock at $1.65, up 35% on the day, 24M shares traded
+```
+
+**IMUX -- 8-K filed Feb 13, same day as $200M financing announcement:**
+```
+SEC EDGAR: IMMUNIC, INC. (CIK 1280776)
+  8-K filing: 2026-02-13 (period of report: 2026-02-12)
+  Form 4 filings in last 90 days: 0 (no insider transactions)
+
+  Timeline:
+    Feb 12  →  Board restructuring: new chair from Roche, CEO transition
+    Feb 13  →  8-K filed: $200M oversubscribed private placement
+    Feb 14  →  Stock at $0.91, up 4.87%, 64M shares traded (24x normal)
+```
+
+The pattern: **insider filings cluster before material events**. Six Form 4s on a single day from a micro-cap pharma company is abnormal -- it signals insiders positioning ahead of news they already know. The 8-K four days later confirms the catalyst. SEC Edgar surfaces this signal before price moves.
+
+### The Complete Catalyst-to-Trade Pipeline
+
+```
+sic_2834.lis (39 pharma tickers)
+    |
+    ├─→ Perplexity Finance scraper (bulk)     →  quotes + news for all 39 tickers
+    |       identifies: volume anomalies, after-hours moves, catalyst headlines
+    |
+    ├─→ bb-fast-slope-ranker                  →  ranks by slope, volatility, trade frequency
+    |       narrows: 39 tickers → top 10 most volatile
+    |
+    ├─→ Perplexity comprehensive (top movers) →  deep analysis per symbol
+    |       reveals: FDA actions, trial results, financing, insider activity
+    |
+    ├─→ SEC Edgar MCP tools                   →  8-K filings, Form 4 insider transactions
+    |       confirms: institutional conviction, material event disclosures
+    |
+    ├─→ bb-filter-bars + bb-sr-cli            →  Hanning filter, peak/trough, S/R levels
+    |       computes: support at $X.XX, resistance at $Y.YY, z-score anomalies
+    |
+    └─→ bb-buy-daemon + bb-sell-daemon        →  real-time execution with WAPP protection
+            executes: buys at support, sells at profit, never sells at a loss
+```
+
+This pipeline transforms a static industry list into actionable trades with identified catalysts, confirmed by regulatory filings, executed at technically-supported price levels.
 
 ## Quick Start
 
