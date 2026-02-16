@@ -1,8 +1,10 @@
+"""Extract CIK numbers and company names from SEC HTML filing tables."""
+
 from bs4 import BeautifulSoup
 
 
-# Function to parse the HTML content from a file
 def extract_cik_and_name(file_path):
+    """Parse an SEC HTML table file and return (CIK, company_name) pairs."""
     # Open and read the HTML file
     with open(file_path, "r", encoding="utf-8") as file:
         html_content = file.read()

@@ -1,8 +1,11 @@
+"""Fetch and parse SIC classification data from the OSHA website."""
+
 import requests
 from bs4 import BeautifulSoup
 
 
 def sec_get_webpage(url):
+    """Fetch a webpage and return its HTML content."""
     headers = {
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
         "Accept-Language": "en-US,en;q=0.9",
@@ -28,6 +31,7 @@ def sec_get_webpage(url):
 
 
 def sec_parse_html(html_content, keyword="div"):
+    """Extract text from all matching HTML elements."""
     try:
         soup = BeautifulSoup(html_content, "html.parser")
         elements = soup.find_all(keyword)
@@ -37,8 +41,8 @@ def sec_parse_html(html_content, keyword="div"):
         return []
 
 
-# Main function to fetch and process the SIC manual page
 def sec_osha():
+    """Fetch and display SIC manual data from the OSHA website."""
     url = "https://www.osha.gov/data/sic-manual"
     webpage_content = sec_get_webpage(url)
     if not webpage_content:

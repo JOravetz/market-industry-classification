@@ -1,3 +1,5 @@
+"""Convert SEC company tickers JSON to CSV format."""
+
 import csv
 import json
 

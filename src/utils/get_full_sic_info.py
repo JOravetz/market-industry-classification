@@ -1,8 +1,11 @@
+"""Retrieve and display full SIC code details from the database."""
+
 import sqlite3
 from typing import Dict, Optional
 
 
 def get_full_sic_info(sic_code: str) -> Optional[Dict]:
+    """Look up all fields for a SIC code and print them formatted."""
     conn = sqlite3.connect("sic_database.db")
 
     # Set row_factory to get results as dictionaries
