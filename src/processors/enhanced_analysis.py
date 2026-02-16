@@ -1,5 +1,4 @@
-"""
-Enhanced Stock Analysis Module
+"""Enhanced Stock Analysis Module.
 
 Core stock analysis functionality including:
 - Volatility analysis
@@ -11,6 +10,7 @@ Core stock analysis functionality including:
 """
 
 import logging
+from typing import Optional
 
 import numpy as np
 
@@ -20,14 +20,16 @@ from .enhanced_patterns import EnhancedPatternAnalyzer
 
 
 class EnhancedStockAnalyzer:
-    """Enhanced stock analyzer with advanced pattern recognition and industry analysis"""
+    """Enhanced stock analyzer with advanced pattern recognition and industry analysis."""
 
-    def __init__(self, config: AnalysisConfig = None):
+    def __init__(self, config: Optional[AnalysisConfig] = None):
+        """Initialize analyzer with optional configuration."""
         self.config = config or AnalysisConfig()
         self.pattern_analyzer = EnhancedPatternAnalyzer(self.config)
         self.industry_analyzer = IndustryAnalyzer(self.config)
 
     def calculate_zscore(self, value, values):
+        """Calculate z-score of a value against a list of values."""
         if not values or len(values) == 0:
             return 0
         mean = np.mean(values)
@@ -140,23 +142,30 @@ class EnhancedStockAnalyzer:
         }
 
     def calculate_advanced_volatility(self, snapshot):
-        """Enhanced volatility calculation with multiple metrics"""
+        """Enhanced volatility calculation with multiple metrics."""
         try:
-            daily_high, daily_low, daily_open, daily_close, prev_close = (
-                self._extract_volatility_prices(snapshot)
-            )
+            (
+                daily_high,
+                daily_low,
+                daily_open,
+                daily_close,
+                prev_close,
+            ) = self._extract_volatility_prices(snapshot)
 
             true_range = self._calculate_true_range(daily_high, daily_low, prev_close)
 
-            atr_volatility, intraday_volatility, price_velocity, gap_percent = (
-                self._calculate_volatility_metrics(
-                    true_range,
-                    prev_close,
-                    daily_high,
-                    daily_low,
-                    daily_open,
-                    daily_close,
-                )
+            (
+                atr_volatility,
+                intraday_volatility,
+                price_velocity,
+                gap_percent,
+            ) = self._calculate_volatility_metrics(
+                true_range,
+                prev_close,
+                daily_high,
+                daily_low,
+                daily_open,
+                daily_close,
             )
 
             vol_class = self._classify_volatility(atr_volatility)
@@ -204,7 +213,7 @@ class EnhancedStockAnalyzer:
         return volumes
 
     def analyze_volume_pattern(self, snapshot, historical_volumes, historical_trades):
-        """Enhanced volume analysis with multiple metrics"""
+        """Enhanced volume analysis with multiple metrics."""
         try:
             minute_vol = float(snapshot.minute_bar.volume or 0)
             daily_vol = float(snapshot.daily_bar.volume or 0)
@@ -336,16 +345,21 @@ class EnhancedStockAnalyzer:
         }
 
     def analyze_price_velocity(self, snapshot):
-        """Enhanced price velocity analysis"""
+        """Enhanced price velocity analysis."""
         try:
-            current_price, minute_vwap, daily_vwap, prev_vwap = (
-                self._extract_velocity_vwaps(snapshot)
-            )
+            (
+                current_price,
+                minute_vwap,
+                daily_vwap,
+                prev_vwap,
+            ) = self._extract_velocity_vwaps(snapshot)
 
-            minute_velocity, daily_velocity, multi_day_velocity = (
-                self._calculate_velocity_values(
-                    current_price, minute_vwap, daily_vwap, prev_vwap
-                )
+            (
+                minute_velocity,
+                daily_velocity,
+                multi_day_velocity,
+            ) = self._calculate_velocity_values(
+                current_price, minute_vwap, daily_vwap, prev_vwap
             )
 
             momentum_acceleration = minute_velocity - daily_velocity
@@ -470,11 +484,15 @@ class EnhancedStockAnalyzer:
         }
 
     def analyze_breakout_potential(self, snapshot):
-        """Enhanced breakout analysis"""
+        """Enhanced breakout analysis."""
         try:
-            price, daily_high, daily_low, prev_high, prev_low = (
-                self._extract_breakout_prices(snapshot)
-            )
+            (
+                price,
+                daily_high,
+                daily_low,
+                prev_high,
+                prev_low,
+            ) = self._extract_breakout_prices(snapshot)
 
             resistance, support, range_size = self._calculate_resistance_support(
                 daily_high, daily_low, prev_high, prev_low
@@ -609,19 +627,24 @@ class EnhancedStockAnalyzer:
         }
 
     def analyze_momentum_exhaustion(self, snapshot):
-        """Enhanced momentum exhaustion analysis"""
+        """Enhanced momentum exhaustion analysis."""
         try:
-            price, minute_vwap, daily_vwap, daily_high, daily_low = (
-                self._extract_momentum_prices(snapshot)
-            )
+            (
+                price,
+                minute_vwap,
+                daily_vwap,
+                daily_high,
+                daily_low,
+            ) = self._extract_momentum_prices(snapshot)
 
             price_position = self._calculate_price_position(
                 price, daily_high, daily_low
             )
 
-            minute_vwap_divergence, daily_vwap_divergence = (
-                self._calculate_vwap_divergences(price, minute_vwap, daily_vwap)
-            )
+            (
+                minute_vwap_divergence,
+                daily_vwap_divergence,
+            ) = self._calculate_vwap_divergences(price, minute_vwap, daily_vwap)
 
             minute_vol = float(snapshot.minute_bar.volume or 0)
             daily_vol = float(snapshot.daily_bar.volume or 0)
@@ -931,10 +954,10 @@ class EnhancedStockAnalyzer:
         velocity_data,
         volatility_data,
     ):
-        """Enhanced signal generation with pattern recognition"""
+        """Enhanced signal generation with pattern recognition."""
         signals = []
         signal_strength = 0
-        confidence_score = 0
+        confidence_score: float = 0
 
         try:
             # Advanced pattern detection
@@ -953,14 +976,15 @@ class EnhancedStockAnalyzer:
                 momentum_data, signals, signal_strength
             )
 
-            signal_strength, confidence_score = (
-                self._generate_momentum_confirmed_signals(
-                    velocity_data,
-                    volume_data,
-                    signals,
-                    signal_strength,
-                    confidence_score,
-                )
+            (
+                signal_strength,
+                confidence_score,
+            ) = self._generate_momentum_confirmed_signals(
+                velocity_data,
+                volume_data,
+                signals,
+                signal_strength,
+                confidence_score,
             )
 
             signal_strength, confidence_score = self._generate_volatility_signals(

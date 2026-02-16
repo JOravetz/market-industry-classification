@@ -1,5 +1,4 @@
-"""
-Enhanced Pattern Recognition
+"""Enhanced Pattern Recognition.
 
 Advanced pattern detection for stock market analysis including:
 - Consolidation patterns
@@ -8,17 +7,20 @@ Advanced pattern detection for stock market analysis including:
 - Momentum patterns
 """
 
-from .enhanced_config import AnalysisConfig
+from typing import List
+
+from .enhanced_config import AnalysisConfig  # noqa: TC001
 
 
 class EnhancedPatternAnalyzer:
-    """Advanced pattern recognition with configurable parameters"""
+    """Advanced pattern recognition with configurable parameters."""
 
     def __init__(self, config: AnalysisConfig):
+        """Initialize pattern analyzer with configuration."""
         self.config = config
 
     def detect_consolidation(self, high, low, volume, avg_volume):
-        """Enhanced consolidation detection with configurable thresholds"""
+        """Enhanced consolidation detection with configurable thresholds."""
         range_percent = (high - low) / low if low > 0 else 0
         volume_ratio = volume / avg_volume if avg_volume > 0 else 1
 
@@ -28,7 +30,7 @@ class EnhancedPatternAnalyzer:
         return is_tight_range and is_low_volume
 
     def detect_breakout_pattern(self, price, resistance, support, volume, avg_volume):
-        """Enhanced breakout detection with momentum confirmation"""
+        """Enhanced breakout detection with momentum confirmation."""
         volume_ratio = volume / avg_volume if avg_volume > 0 else 1
         breakout_volume_met = volume_ratio > self.config.breakout_volume_multiplier
 
@@ -81,8 +83,8 @@ class EnhancedPatternAnalyzer:
         return patterns
 
     def detect_reversal_patterns(self, snapshot, momentum_data, volume_data):
-        """Detect potential reversal patterns"""
-        patterns = []
+        """Detect potential reversal patterns."""
+        patterns: List[str] = []
 
         if not momentum_data or not volume_data:
             return patterns
@@ -102,8 +104,8 @@ class EnhancedPatternAnalyzer:
         return patterns
 
     def detect_momentum_patterns(self, velocity_data, volume_data, volatility_data):
-        """Advanced momentum pattern detection"""
-        patterns = []
+        """Advanced momentum pattern detection."""
+        patterns: List[str] = []
 
         if not all([velocity_data, volume_data, volatility_data]):
             return patterns

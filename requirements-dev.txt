@@ -36,7 +36,7 @@ coverage>=7.2.0       # Coverage reporting
 # Profiling and debugging
 memory-profiler>=0.61.0
 py-spy>=0.3.14
-pdb++>=0.10.3
+pdbpp>=0.10.3
 
 # Jupyter notebook support (for data analysis)
 jupyter>=1.0.0

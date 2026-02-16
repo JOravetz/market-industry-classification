@@ -1,5 +1,4 @@
-"""
-Enhanced Market Snapshot Processor
+"""Enhanced Market Snapshot Processor.
 
 An advanced stock market analysis tool with sophisticated pattern recognition,
 industry-specific analysis, and configurable parameters.
@@ -23,10 +22,10 @@ import os
 
 import requests
 
-from .enhanced_analysis import EnhancedStockAnalyzer
-from .enhanced_config import AnalysisConfig, wrap_snapshot
-from .enhanced_data import fetch_historical_data
-from .enhanced_reporting import (
+from src.processors.enhanced_analysis import EnhancedStockAnalyzer
+from src.processors.enhanced_config import AnalysisConfig, wrap_snapshot
+from src.processors.enhanced_data import fetch_historical_data
+from src.processors.enhanced_reporting import (
     print_analysis_results,
     print_filtering_summary,
     print_report_header,
@@ -360,7 +359,8 @@ def analyze_all_symbols(
     error_count = 0
     analysis_results = []
 
-    print(f"\nApplying filters (min_price: ${min_price}, min_volume: {min_volume:,})")
+    msg = f"\nApplying filters (min_price: ${min_price}, min_volume: {min_volume:,})"  # noqa: E231
+    print(msg)
 
     for symbol in universe:
         try:
@@ -407,7 +407,7 @@ def add_industry_analysis(analysis_results, analyzer):
 
 
 def run(args):
-    """Enhanced run function with configurable parameters"""
+    """Enhanced run function with configurable parameters."""
     config = load_config(args)
 
     symbol_list = os.path.expanduser(str(args.list))
@@ -444,10 +444,14 @@ def run(args):
 
     analyzer = EnhancedStockAnalyzer(config)
 
-    (analysis_results, filtered_count, price_filtered, volume_filtered, error_count) = (
-        analyze_all_symbols(
-            universe, snapshots, analyzer, historical_data, min_price, min_volume
-        )
+    (
+        analysis_results,
+        filtered_count,
+        price_filtered,
+        volume_filtered,
+        error_count,
+    ) = analyze_all_symbols(
+        universe, snapshots, analyzer, historical_data, min_price, min_volume
     )
 
     add_industry_analysis(analysis_results, analyzer)

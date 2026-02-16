@@ -1,5 +1,4 @@
-"""
-Historical Data Fetching Module
+"""Historical Data Fetching Module.
 
 Asynchronous historical market data fetching from Alpaca API.
 
@@ -14,7 +13,7 @@ from datetime import datetime, timedelta
 
 import aiohttp
 import pandas as pd
-import pandas_market_calendars as mcal
+import pandas_market_calendars as mcal  # type: ignore[import]
 
 
 def _build_api_headers(config):
@@ -119,7 +118,7 @@ async def _process_response(response, all_data, params):
 
 async def fetch_symbol_data(session, url, params, headers):
     """Fetch historical data for a group of symbols."""
-    all_data = {}
+    all_data: dict = {}
     try:
         while True:
             async with session.get(url, headers=headers, params=params) as response:

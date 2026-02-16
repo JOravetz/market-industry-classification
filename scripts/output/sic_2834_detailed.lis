@@ -1,342 +1,355 @@
 Count    SIC  Office of Real Estate & Construction
 -------------------------------------------
       1 0200
+      1 0900
+      1 1540
       1 2011 Meat Packing Plants
-      1 2013 Sausages and Other Prepared Meat Products
+      1 2020
+      1 2030
       1 2033 Canned Fruits, Vegetables, Preserves, Jams, and Jellies
+      1 2052 Cookies and Crackers
       1 2100
       1 2211 Broadwoven Fabric Mills, Cotton
+      1 2221 Broadwoven Fabric Mills, Manmade Fiber and Silk
       1 2273 Carpets and Rugs
       1 2330
-      1 2340
       1 2430
-      1 2511 Wood Household Furniture, Except Upholstered
+      1 2522 Office Furniture, Except Wood
       1 2531 Public Building and Related Furniture
       1 2611 Pulp Mills
       1 2621 Paper Mills
+      1 2631 Paperboard Mills
       1 2673 Plastics, Foil, and Coated Paper Bags
+      1 2741 Miscellaneous Publishing
       1 2761 Manifold Business Forms
       1 2820
-      1 2842 Specialty Cleaning, Polishing, and Sanitation Preparations
+      1 2851 Paints, Varnishes, Lacquers, Enamels, and Allied Products
       1 2891 Adhesives and Sealants
+      1 3011 Tires and Inner Tubes
       1 3050
       1 3080
       1 3086 Plastics Foam Products
-      1 3260
-      1 3281 Cut Stone and Stone Products
-      1 3290
-      1 3360
+      1 3211 Flat Glass
+      1 3231 Glass Products, Made of Purchased Glass
+      1 3341 Secondary Smelting and Refining of Nonferrous Metals
+      1 3390
       1 3412 Metal Shipping Barrels, Drums, Kegs, and Pails
       1 3430
-      1 3443 Fabricated Plate Work (Boiler Shops)
-      1 3470
-      1 3530
-      1 3540
+      1 3442 Metal Doors, Sash, Frames, Molding, and Trim Manufacturing
+      1 3452 Bolts, Nuts, Screws, Rivets, and Washers
+      1 3524 Lawn and Garden Tractors and Home Lawn and Garden Equipment
       1 3541 Machine Tools, Metal Cutting Types
       1 3555 Printing Trades Machinery and Equipment
-      1 3564 Industrial and Commercial Fans and Blowers and Air Purification Equipment
       1 3579 Office Machines, Not Elsewhere Classified
       1 3613 Switchgear and Switchboard Apparatus
-      1 3634 Electric Housewares and Fans
-      1 3640
       1 3652 Phonograph Records and Prerecorded Audio Tapes and Disks
-      1 3672 Printed Circuit Boards
-      1 3751 Motorcycles, Bicycles, and Parts
-      1 3821 Laboratory Apparatus and Furniture
-      1 3843 Dental Equipment and Supplies
-      1 3910
+      1 3715 Truck Trailers
+      1 3822 Automatic Controls for Regulating Residential and Commercial Environments and Appliances
+      1 3873 Watches, Clocks, Clockwork Operated Devices, and Parts
       1 3942 Dolls and Stuffed Toys
+      1 3944 Games, Toys, and Children's Vehicles, Except Dolls and Bicycles
+      1 4220
       1 4513 Air Courier Services
-      1 4581 Airports, Flying Fields, and Airport Terminal Services
-      1 4950
+      1 4900
+      1 4991
       1 5000
-      1 5010
-      1 5013 Motor Vehicle Supplies and New Parts
-      1 5040
+      1 5030
       1 5051 Metals Service Centers and Offices
-      1 5080
-      1 5090
-      1 5094 Jewelry, Watches, Precious Stones, and Precious Metals
+      1 5063 Electrical Apparatus and Equipment Wiring Supplies, and Construction Materials
+      1 5070
+      1 5072 Hardware
       1 5099 Durable Goods, Not Elsewhere Classified
       1 5130
-      1 5160
-      1 5172 Petroleum and Petroleum Products Wholesalers, Except Bulk Stations and Terminals
-      1 5180
-      1 5400
+      1 5140
+      1 5141 Groceries, General Line
       1 5412
       1 5700
       1 5731 Radio, Television, and Consumer Electronics Stores
       1 5734 Computer and Computer Software Stores
       1 5944 Jewelry Stores
       1 5945 Hobby, Toy, and Game Shops
-      1 6099 Functions Related to Depository Banking, Not Elsewhere Classified
-      1 6111 Federal and Federally-Sponsored Credit Agencies
-      1 6163 Loan Brokers
-      1 6399 Insurance Carriers, Not Elsewhere Classified
-      1 6510
-      1 6513 Operators of Apartment Buildings
-      1 7331 Direct Mail Advertising Services
-      1 7361 Employment Agencies
-      1 7841 Video Tape Rental
-      1 7948 Racing, Including Track Operation
+      1 6361 Title Insurance
+      1 6799 Investors, Not Elsewhere Classified
+      1 7377 Computer Rental and Leasing
       1 8051 Skilled Nursing Care Facilities
       1 8093 Specialty Outpatient Facilities, Not Elsewhere Classified
+      1 8111 Legal Services
       1 8744 Facilities Support Management Services
-      2 0700
-      2 1220
-      2 1520
-      2 1731 Electrical Work
+      2 1382 Oil and Gas Field Exploration Services
+      2 2013 Sausages and Other Prepared Meat Products
       2 2015 Poultry Slaughtering and Processing
-      2 2070
-      2 2090
-      2 2400
-      2 2451 Mobile Homes
-      2 2731 Books: Publishing, or Publishing and Printing
-      2 2835 In Vitro and In Vivo Diagnostic Substances
+      2 2040
+      2 2060
+      2 2111 Cigarettes
+      2 2421 Sawmills and Planing Mills, General
+      2 2511 Wood Household Furniture, Except Upholstered
+      2 2750
+      2 2780
+      2 2842 Specialty Cleaning, Polishing, and Sanitation Preparations
       2 2990
       2 3021 Rubber and Plastics Footwear
-      2 3060
       2 3272 Concrete Products, Except Block and Brick
-      2 3317 Steel Pipe and Tubes
       2 3330
-      2 3334 Primary Production of Aluminum
-      2 3341 Secondary Smelting and Refining of Nonferrous Metals
-      2 3442 Metal Doors, Sash, Frames, Molding, and Trim Manufacturing
-      2 3460
-      2 3480
+      2 3357 Drawing and Insulating of Nonferrous Wire
+      2 3433 Heating Equipment, Except Electric and Warm Air Furnaces
+      2 3443 Fabricated Plate Work (Boiler Shops)
+      2 3470
+      2 3530
+      2 3537 Industrial Trucks, Tractors, Trailers, and Stackers
       2 3562 Ball and Roller Bearings
-      2 3570
+      2 3564 Industrial and Commercial Fans and Blowers and Air Purification Equipment
+      2 3572 Computer Storage Devices
       2 3612 Power, Distribution, and Specialty Transformers
-      2 3651 Household Audio and Video Equipment
       2 3678 Electronic Connectors
-      2 3713 Truck and Bus Bodies
       2 3716 Motor Homes
-      2 3720
-      2 3730
-      2 3824 Totalizing Fluid Meters and Counting Devices
-      2 3844 X-Ray Apparatus and Tubes and Related Irradiation Apparatus
-      2 3861 Photographic Equipment and Supplies
-      2 3873 Watches, Clocks, Clockwork Operated Devices, and Parts
-      2 3944 Games, Toys, and Children's Vehicles, Except Dolls and Bicycles
-      2 4210
-      2 5047 Medical, Dental, and Hospital Equipment and Supplies
-      2 5070
-      2 5084 Industrial Machinery and Equipment
-      2 5150
-      2 5940
-      2 5960
+      2 3843 Dental Equipment and Supplies
+      2 4522 Air Transportation, Nonscheduled
+      2 4822 Telegraph and Other Message Communications
+      2 4955
+      2 5160
+      2 5171 Petroleum Bulk stations and Terminals
+      2 5172 Petroleum and Petroleum Products Wholesalers, Except Bulk Stations and Terminals
+      2 5190
+      2 5621 Women's Clothing Stores
       2 6159 Miscellaneous business Credit Institutions
-      2 6512 Operators of Nonresidential Buildings
+      2 6321 Accident and Health Insurance
+      2 6510
       2 6519 Lessors of Real Property, Not Elsewhere Classified
       2 6552 Land Subdividers and Developers, Except Cemeteries
-      2 7000
       2 7350
-      2 7381 Detective, Guard, and Armored Car Services
-      2 7500
-      2 7812 Motion Picture and Video Tape Production
+      2 7361 Employment Agencies
+      2 7841 Video Tape Rental
       2 7997 Membership Sports and Recreation Clubs
-      2 8011 Offices and Clinics of Doctors of Medicine
-      2 8050
-      2 8351 Child Day Care Services
-      2 8741 Management Services
+      2 8060
+      2 8700
+      2 8734 Testing Laboratories
+      3 0700
+      3 1220
       3 1221 Bituminous Coal and Lignite Surface Mining
-      3 1700
-      3 2060
-      3 2670
-      3 2851 Paints, Varnishes, Lacquers, Enamels, and Allied Products
-      3 3100
+      3 1520
+      3 2070
+      3 2082 Malt Beverages
+      3 2090
+      3 2400
+      3 2451 Mobile Homes
+      3 2731 Books: Publishing, or Publishing and Printing
+      3 2840
       3 3140
-      3 3310
-      3 3411 Metal Cans
-      3 3433 Heating Equipment, Except Electric and Warm Air Furnaces
+      3 3360
+      3 3540
       3 3550
-      3 3571 Electronic Computers
-      3 3572 Computer Storage Devices
-      3 3578 Calculating and Accounting Machines, Except Electronic Computers
-      3 3590
+      3 3570
+      3 3580
       3 3600
       3 3621 Motors and Generators
-      3 3670
-      3 3724 Aircraft Engines and Engine Parts
-      3 3743 Railroad Equipment
-      3 3760
-      3 4522 Air Transportation, Nonscheduled
-      3 4955
-      3 5045 Computers and Computer Peripheral Equipment and Software
-      3 5122 Drugs, Drug Proprietaries, and Druggists' Sundries
-      3 5141 Groceries, General Line
-      3 5190
+      3 3634 Electric Housewares and Fans
+      3 3751 Motorcycles, Bicycles, and Parts
+      3 4581 Airports, Flying Fields, and Airport Terminal Services
+      3 5150
+      3 5200
       3 5311 Department Stores
+      3 5661 Shoe Stores
       3 5712 Furniture Stores
-      3 5912 Drug Stores and Proprietary Stores
-      3 7200
-      3 7310
-      3 7340
+      3 5810
+      3 6153 Short-Term Business Credit Institutions, Except Agricultural
+      3 6512 Operators of Nonresidential Buildings
+      3 6795
+      3 7000
       3 7380
-      3 8060
-      3 8731 Commercial Physical and Biological Research
-      4 1600
-      4 2082 Malt Beverages
-      4 2111 Cigarettes
-      4 2650
-      4 3241 Cement, Hydraulic
+      3 8050
+      3 8062 General Medical and Surgical Hospitals
+      3 8741 Management Services
+      4 1090
+      4 1731 Electrical Work
+      4 2080
+      4 2320
+      4 2670
+      4 3100
+      4 3310
+      4 3317 Steel Pipe and Tubes
+      4 3350
+      4 3411 Metal Cans
       4 3440
-      4 3510
-      4 3561 Pumps and Pumping Equipment
-      4 3576
-      4 3580
-      4 3630
-      4 3661 Telephone and Telegraph Apparatus
-      4 3825 Instruments for Measuring and Testing of Electricity and Electrical Signals
-      4 4832 Radio Broadcasting Stations
+      4 3460
+      4 3480
+      4 3571 Electronic Computers
+      4 3578 Calculating and Accounting Machines, Except Electronic Computers
+      4 3590
+      4 3640
+      4 3670
+      4 3713 Truck and Bus Bodies
+      4 3724 Aircraft Engines and Engine Parts
+      4 3743 Railroad Equipment
+      4 3790
+      4 3861 Photographic Equipment and Supplies
+      4 4011 Railroads, Line-Haul Operating
+      4 4210
       4 4923 Natural Gas Transmission and Distribution
-      4 5140
-      4 5200
-      4 5600
-      4 5661 Shoe Stores
-      4 5810
-      4 6153 Short-Term Business Credit Institutions, Except Agricultural
-      4 6162 Mortgage Bankers and Loan Correspondents
-      4 6189
-      4 6361 Title Insurance
-      4 6794 Patent Owners and Lessors
-      4 6795
+      4 5084 Industrial Machinery and Equipment
+      4 5211 Lumber and Other Building Materials Dealers
+      4 5912 Drug Stores and Proprietary Stores
+      4 5940
+      4 6163 Loan Brokers
+      4 6399 Insurance Carriers, Not Elsewhere Classified
       4 7311 Advertising Agencies
       4 7320
-      4 7359 Equipment Rental and Leasing, Not Elsewhere Classified
-      4 8062 General Medical and Surgical Hospitals
+      4 7340
+      4 7381 Detective, Guard, and Armored Car Services
+      4 7500
+      4 7510
+      4 7830
+      4 8711 Engineering Services
       5 0000
-      5 2030
-      5 2040
-      5 2080
-      5 2320
+      5 1700
+      5 2650
       5 2711 Newspapers: Publishing, or Publishing and Printing
-      5 2840
-      5 3350
-      5 3420
+      5 2810
+      5 2890
+      5 3241 Cement, Hydraulic
+      5 3312 Steel Works, Blast Furnaces (Including Coke Ovens), and Rolling Mills
+      5 3490
+      5 3523 Farm Machinery and Equipment
       5 3585 Air-Conditioning and Warm Air Heating Equipment and Commercial and Industrial Refrigeration Equipment
-      5 3790
-      5 3829 Measuring and Controlling Devices, Not Elsewhere Classified
-      5 3851 Ophthalmic Goods
-      5 4011 Railroads, Line-Haul Operating
-      5 4610
+      5 3630
+      5 3760
+      5 3844 X-Ray Apparatus and Tubes and Related Irradiation Apparatus
+      5 4731 Arrangement of Transportation of Freight and Cargo
+      5 4932 Gas and Other Services Combined
       5 4953 Refuse Systems
+      5 5045 Computers and Computer Peripheral Equipment and Software
       5 5065 Electronic Parts and Equipment, Not Elsewhere Classified
-      5 5211 Lumber and Other Building Materials Dealers
+      5 5080
+      5 5122 Drugs, Drug Proprietaries, and Druggists' Sundries
       5 5531 Auto and Home Supply Stores
-      5 6321 Accident and Health Insurance
-      5 7510
-      5 8082 Home Health Care Services
-      5 8711 Engineering Services
-      6 1090
-      6 1623 Water, Sewer, Pipeline, and Communications and Power Line Construction
-      6 2510
-      6 2821 Plastics Materials, Synthetic Resins, and Nonvulcanizable Elastomers
-      6 2890
-      6 3490
-      6 3559 Special Industry Machinery, Not Elsewhere Classified
+      5 6162 Mortgage Bankers and Loan Correspondents
+      5 6189
+      5 7812 Motion Picture and Video Tape Production
+      5 8731 Commercial Physical and Biological Research
+      6 0100
+      6 2086 Bottled and Canned Soft Drinks and Carbonated Waters
+      6 3420
+      6 3510
+      6 3531 Construction Machinery and Equipment
+      6 3560
       6 3620
-      6 3679 Electronic Components, Not Elsewhere Classified
-      6 3812 Search, Detection, Navigation, Guidance, Aeronautical, and Nautical Systems and Instruments
-      6 3823 Industrial Instruments for Measurement, Display, and Control of Process Variables; and Related Products
-      6 3949 Sporting and Athletic Goods, Not Elsewhere Classified
+      6 3728 Aircraft Parts and Auxiliary Equipment, Not Elsewhere Classified
+      6 3730
+      6 3825 Instruments for Measuring and Testing of Electricity and Electrical Signals
+      6 3827 Optical Instruments and Lenses
       6 3990
-      6 4899 Communications Services, Not Elsewhere Classified
-      6 4932 Gas and Other Services Combined
-      6 5411 Grocery Stores
-      6 5900
-      6 7363 Help Supply Services
-      6 8090
-      7 1389 Oil and Gas Field Services, Not Elsewhere Classified
-      7 2086 Bottled and Canned Soft Drinks and Carbonated Waters
-      7 2833 Medicinal Chemicals and Botanical Products
+      6 4832 Radio Broadcasting Stations
+      6 4833 Television Broadcasting Stations
+      6 5500
+      6 6792 Oil Royalty Traders
+      6 6794 Patent Owners and Lessors
+      6 7200
+      6 8011 Offices and Clinics of Doctors of Medicine
+      6 8082 Home Health Care Services
+      7 1600
+      7 1623 Water, Sewer, Pipeline, and Communications and Power Line Construction
+      7 2510
+      7 2821 Plastics Materials, Synthetic Resins, and Nonvulcanizable Elastomers
+      7 2870
       7 3089 Plastics Products, Not Elsewhere Classified
-      7 3560
-      7 3569 General Industrial Machinery and Equipment, Not Elsewhere
-      7 3721 Aircraft
-      7 3728 Aircraft Parts and Auxiliary Equipment, Not Elsewhere Classified
+      7 3561 Pumps and Pumping Equipment
+      7 3651 Household Audio and Video Equipment
+      7 3661 Telephone and Telegraph Apparatus
+      7 3829 Measuring and Controlling Devices, Not Elsewhere Classified
+      7 3851 Ophthalmic Goods
+      7 3949 Sporting and Athletic Goods, Not Elsewhere Classified
+      7 4512 Air Transportation, Scheduled
       7 4812 Radiotelephone Communications
-      7 4841 Cable and Other Pay Television Services
-      7 4924 Natural Gas Distribution
-      7 4941 Water Supply
-      7 6792 Oil Royalty Traders
+      7 5411 Grocery Stores
+      7 5900
+      7 6141 Personal Credit Institutions
+      7 6324 Hospital and Medical Service Plans
+      7 7310
+      7 7363 Help Supply Services
       7 8000
-      8 1381 Drilling Oil and Gas Wells
-      8 2810
-      8 3533 Oil and Gas Field Machinery and Equipment
-      8 3577 Computer Peripheral Equipment, Not Elsewhere Classified
-      8 3669 Communications Equipment, Not Elsewhere Classified
-      8 4833 Television Broadcasting Stations
+      8 2800
+      8 2835 In Vitro and In Vivo Diagnostic Substances
+      8 3672 Printed Circuit Boards
+      8 3679 Electronic Components, Not Elsewhere Classified
+      8 4610
+      8 4700
+      8 4841 Cable and Other Pay Television Services
       8 5331 Variety Stores
-      8 6351 Surety Insurance
-      9 2870
-      9 3312 Steel Works, Blast Furnaces (Including Coke Ovens), and Rolling Mills
-      9 3663 Radio and Television Broadcasting and Communications Equipment
-      9 4731 Arrangement of Transportation of Freight and Cargo
+      8 5600
+      8 6200
+      8 7359 Equipment Rental and Leasing, Not Elsewhere Classified
+      8 8090
+      9 2833 Medicinal Chemicals and Botanical Products
+      9 3533 Oil and Gas Field Machinery and Equipment
+      9 3559 Special Industry Machinery, Not Elsewhere Classified
+      9 3669 Communications Equipment, Not Elsewhere Classified
+      9 3721 Aircraft
+      9 3812 Search, Detection, Navigation, Guidance, Aeronautical, and Nautical Systems and Instruments
       9 5651 Family Clothing Stores
-      9 6141 Personal Credit Institutions
-      9 6324 Hospital and Medical Service Plans
-      9 6531 Real Estate Agents and Managers
-     10 0100
-     10 2800
-     10 2844 Perfumes, Cosmetics, and Other Toilet Preparations
-     10 3711 Motor Vehicles and Passenger Car Bodies
-     10 6200
-     11 2911 Petroleum Refining
+      9 5990
+      9 6411 Insurance Agents, Brokers, and Service
+      9 7900
+     10 1381 Drilling Oil and Gas Wells
+     10 3569 General Industrial Machinery and Equipment, Not Elsewhere
+     10 3823 Industrial Instruments for Measurement, Display, and Control of Process Variables; and Related Products
+     10 4941 Water Supply
+     10 6531 Real Estate Agents and Managers
+     11 3576
+     11 3577 Computer Peripheral Equipment, Not Elsewhere Classified
      11 4213 Trucking, Except Local
-     11 4922 Natural Gas Transmission
-     11 7900
-     11 8071 Medical Laboratories
-     12 2000
-     12 4512 Air Transportation, Scheduled
-     12 4700
-     13 1400
-     13 1531 Operative Builders
-     13 3826 Laboratory Analytical Instruments
-     13 4813 Telephone Communications, Except Radiotelephone
-     13 5990
-     13 8742 Management Consulting Services
+     11 4813 Telephone Communications, Except Radiotelephone
+     11 4899 Communications Services, Not Elsewhere Classified
+     11 4924 Natural Gas Distribution
+     11 7011 Hotels and Motels
+     13 2844 Perfumes, Cosmetics, and Other Toilet Preparations
+     13 6036 Savings Institutions, Not Federally Chartered
+     13 6311 Life Insurance
+     14 2000
      14 2300
-     14 4400
-     14 7373 Computer Integrated Systems Design
+     14 2860
+     14 2911 Petroleum Refining
+     14 6770
      14 7990
-     15 3842 Orthopedic, Prosthetic, and Surgical Appliances and Supplies
-     15 5500
-     16 6311 Life Insurance
-     17 2860
-     17 8200
-     18 6411 Insurance Agents, Brokers, and Service
-     19 3845 Electromedical and Electrotherapeutic Apparatus
-     19 5961 Catalog and Mail-Order Houses
-     19 6770
-     19 7371 Computer Programming Services
-     20 6036 Savings Institutions, Not Federally Chartered
-     20 6500
-     21 3690
-     21 4931 Electric and Other Services Combined
+     15 1400
+     15 3711 Motor Vehicles and Passenger Car Bodies
+     15 5961 Catalog and Mail-Order Houses
+     15 8071 Medical Laboratories
+     15 8742 Management Consulting Services
+     16 1389 Oil and Gas Field Services, Not Elsewhere Classified
+     16 1531 Operative Builders
+     16 3826 Laboratory Analytical Instruments
+     16 3845 Electromedical and Electrotherapeutic Apparatus
+     16 4400
+     16 4922 Natural Gas Transmission
+     17 5812 Eating Places
+     17 6331 Fire, Marine, and Casualty Insurance
+     18 3842 Orthopedic, Prosthetic, and Surgical Appliances and Supplies
+     20 3663 Radio and Television Broadcasting and Communications Equipment
+     20 7371 Computer Programming Services
+     21 1000
+     21 6035 Savings Institutions, Federally Chartered
      21 6211 Security Brokers, Dealers, and Flotation Companies
-     22 1000
-     22 7011 Hotels and Motels
-     23 4412 Deep Sea Foreign Transportation of Freight
-     26 5812 Eating Places
-     27 6035 Savings Institutions, Federally Chartered
-     28 3714 Motor Vehicle Parts and Accessories
-     29 6282 Investment Advice
-     31 6029 Commercial Banks, Not Elsewhere Classified
+     21 8200
+     22 3690
+     22 4931 Electric and Other Services Combined
+     24 3714 Motor Vehicle Parts and Accessories
+     25 6500
+     26 7373 Computer Integrated Systems Design
+     28 6029 Commercial Banks, Not Elsewhere Classified
+     31 6282 Investment Advice
+     33 4412 Deep Sea Foreign Transportation of Freight
      35 7370
-     35 7374 Computer Processing and Data Preparation and Processing Services
-     45 4911 Electric Services
-     45 6199
-     46 3674 Semiconductors and Related Devices
-     46 6331 Fire, Marine, and Casualty Insurance
+     47 7374 Computer Processing and Data Preparation and Processing Services
+     50 4911 Electric Services
+     51 6199
      54 1040
-     55 7389 Business Services, Not Elsewhere Classified
-     59 3841 Surgical and Medical Instruments and Apparatus
-     64 6221 Commodity Contracts Brokers and Dealers
-     65 1311 Crude Petroleum and Natural Gas
-     65 2836 Biological Products, Except Diagnostic Substances
-     81 6021 National Commercial Banks
-    128 7372 Prepackaged Software
-    130 6022 State Commercial Banks
-    162 6798 Real Estate Investment Trusts
-    222 2834 Pharmaceutical Preparations
+     60 3674 Semiconductors and Related Devices
+     60 7389 Business Services, Not Elsewhere Classified
+     65 6221 Commodity Contracts Brokers and Dealers
+     69 6021 National Commercial Banks
+     73 1311 Crude Petroleum and Natural Gas
+     75 3841 Surgical and Medical Instruments and Apparatus
+     82 2836 Biological Products, Except Diagnostic Substances
+    108 6022 State Commercial Banks
+    145 6798 Real Estate Investment Trusts
+    146 7372 Prepackaged Software
+    258 2834 Pharmaceutical Preparations

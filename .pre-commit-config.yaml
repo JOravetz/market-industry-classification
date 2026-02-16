@@ -42,7 +42,7 @@ repos:
 
   # bandit security linting
   - repo: https://github.com/pycqa/bandit
-    rev: 1.7.5
+    rev: 1.9.3
     hooks:
       - id: bandit
         args: [-c, pyproject.toml]
@@ -57,13 +57,6 @@ repos:
           - types-requests
           - types-PyYAML
         args: [--config-file=pyproject.toml]
-
-  # Check for missing docstrings
-  - repo: https://github.com/econchick/interrogate
-    rev: 1.5.0
-    hooks:
-      - id: interrogate
-        args: [--config=pyproject.toml]
 
   # Remove unused imports
   - repo: https://github.com/pycqa/autoflake

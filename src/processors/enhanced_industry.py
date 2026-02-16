@@ -1,5 +1,4 @@
-"""
-Industry Analysis Module
+"""Industry Analysis Module.
 
 SIC-based industry classification and sector momentum analysis.
 
@@ -12,28 +11,30 @@ This module provides:
 import json
 import logging
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 
-from .enhanced_config import AnalysisConfig
+from .enhanced_config import AnalysisConfig  # noqa: TC001
 
 
 class IndustryAnalyzer:
-    """Industry-specific analysis using SIC system"""
+    """Industry-specific analysis using SIC system."""
 
     def __init__(self, config: AnalysisConfig):
+        """Initialize industry analyzer with SIC mappings."""
         self.config = config
         self.sic_mappings = self._load_sic_mappings()
 
-    def _load_sic_mappings(self) -> Dict[str, Dict]:
-        """Load SIC code mappings for symbols"""
+    def _load_sic_mappings(self) -> Dict[str, Any]:
+        """Load SIC code mappings for symbols."""
         # Try to load from existing SIC data files
         sic_file = Path("data/sic_mappings.json")
         if sic_file.exists():
             try:
                 with open(sic_file, "r") as f:
-                    return json.load(f)
+                    result: Dict[str, Any] = json.load(f)
+                return result
             except Exception as e:
                 logging.warning(f"Could not load SIC mappings: {e}")
 
@@ -47,7 +48,7 @@ class IndustryAnalyzer:
         }
 
     def get_industry_group(self, symbol: str) -> Optional[str]:
-        """Get industry group for a symbol"""
+        """Get industry group for a symbol."""
         for industry, symbols in self.sic_mappings.items():
             if symbol in symbols:
                 return industry
@@ -90,7 +91,7 @@ class IndustryAnalyzer:
         return (len([c for c in sector_changes if c > 0]) / len(sector_changes)) * 2 - 1
 
     def analyze_sector_momentum(self, results: List[Dict], symbol: str) -> Dict:
-        """Analyze momentum relative to sector peers"""
+        """Analyze momentum relative to sector peers."""
         industry = self.get_industry_group(symbol)
         if not industry:
             return {
