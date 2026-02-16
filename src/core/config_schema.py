@@ -1,5 +1,5 @@
 """
-Configuration Schema Validation for JJO Industry Classification
+Configuration Schema Validation for Market Industry Classification
 
 This module provides schema validation for configuration files using Pydantic
 for robust type checking and validation.
@@ -83,7 +83,7 @@ class APISchema(BaseModel):
         default=0.3, ge=0.0, le=2.0, description="Retry backoff factor"
     )
     user_agent: str = Field(
-        default="JJO-Industry-Classification/1.0", description="User agent string"
+        default="Market-Industry-Classification/1.0", description="User agent string"
     )
 
     @field_validator("sec_api_key")
@@ -165,7 +165,7 @@ class ProcessingSchema(BaseModel):
         default=1024, ge=128, le=32768, description="Memory limit in MB"
     )
     temp_dir: str = Field(
-        default=os.path.join(tempfile.gettempdir(), "jjo_industry_classification"),
+        default=os.path.join(tempfile.gettempdir(), "market_industry_classification"),
         description="Temporary directory path",
     )
     enable_caching: bool = Field(default=True, description="Enable data caching")
@@ -298,7 +298,7 @@ class ConfigSchema(BaseModel):
 
     # Application metadata
     project_name: str = Field(
-        default="JJO Industry Classification", description="Project name"
+        default="Market Industry Classification", description="Project name"
     )
     version: str = Field(default="1.0.0", description="Application version")
     description: str = Field(

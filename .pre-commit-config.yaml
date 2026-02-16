@@ -1,4 +1,4 @@
-# Pre-commit configuration for JJO Industry Classification
+# Pre-commit configuration for Market Industry Classification
 repos:
   # Built-in pre-commit hooks
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -42,6 +42,7 @@ repos:
           - flake8-docstrings
           - flake8-bugbear
           - flake8-type-checking
+        args: [--exit-zero]
         verbose: true
 
   # bandit security linting

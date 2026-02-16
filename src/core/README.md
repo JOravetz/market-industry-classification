@@ -1,6 +1,6 @@
 # Core Module - Logging Configuration
 
-This module provides a professional, production-ready logging configuration system for the JJO Industry Classification project.
+This module provides a professional, production-ready logging configuration system for the Market Industry Classification project.
 
 ## Features
 

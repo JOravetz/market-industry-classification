@@ -2,10 +2,10 @@
   "environment": "development",
   "debug": true,
   "testing": false,
-  "project_name": "JJO Industry Classification",
+  "project_name": "Market Industry Classification",
   "version": "1.0.0",
   "description": "Industry classification system using SIC codes",
-  
+
   "database": {
     "url": "sqlite:///data/cache/sic_database.db",
     "pool_size": 10,
@@ -15,7 +15,7 @@
     "echo": false,
     "echo_pool": false
   },
-  
+
   "api": {
     "sec_api_key": null,
     "sec_base_url": "https://data.sec.gov",
@@ -24,9 +24,9 @@
     "request_timeout": 30,
     "max_retries": 3,
     "retry_backoff_factor": 0.3,
-    "user_agent": "JJO-Industry-Classification/1.0"
+    "user_agent": "Market-Industry-Classification/1.0"
   },
-  
+
   "scraping": {
     "selenium_timeout": 30,
     "selenium_implicit_wait": 10,
@@ -40,17 +40,17 @@
     "concurrent_requests": 5,
     "delay_between_requests": 1.0
   },
-  
+
   "processing": {
     "batch_size": 1000,
     "chunk_size": 10000,
     "max_workers": 4,
     "memory_limit_mb": 1024,
-    "temp_dir": "/tmp/jjo_industry_classification",
+    "temp_dir": "/tmp/market_industry_classification",
     "enable_caching": true,
     "cache_ttl_seconds": 3600
   },
-  
+
   "logging": {
     "level": "INFO",
     "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
@@ -60,7 +60,7 @@
     "backup_count": 5,
     "console_output": true
   },
-  
+
   "security": {
     "api_key_encryption": false,
     "encryption_key": null,

@@ -1,5 +1,5 @@
 """
-Professional Logging Configuration Module for JJO Industry Classification
+Professional Logging Configuration Module for Market Industry Classification
 
 This module provides centralized logging configuration with:
 - Multiple log levels and handlers
@@ -9,7 +9,7 @@ This module provides centralized logging configuration with:
 - Logger factory functions
 - Production-ready error handling
 
-Author: JJO Industry Classification Team
+Author: Market Industry Classification Team
 """
 
 import json
@@ -140,7 +140,7 @@ class StructuredFormatter(logging.Formatter):
 
 class LoggingConfig:
     """
-    Centralized logging configuration manager for the JJO Industry Classification project.
+    Centralized logging configuration manager for the Market Industry Classification project.
 
     This class handles all aspects of logging configuration including:
     - Setting up handlers for different log levels
@@ -494,7 +494,7 @@ class LoggingConfig:
             loggers[component] = self.create_component_logger(component)
 
         # Root application logger
-        loggers["app"] = self.configure_logger("jjo_industry_classification")
+        loggers["app"] = self.configure_logger("market_industry_classification")
 
         return loggers
 

@@ -1,5 +1,5 @@
 """
-JJO Industry Classification System
+Market Industry Classification System
 
 A comprehensive data processing and analysis system for SEC/SIC industry classification
 and stock market analysis.

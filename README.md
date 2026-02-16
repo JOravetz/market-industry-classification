@@ -111,7 +111,7 @@ This project handles **Stage 1** only. Stages 2-4 live in separate repositories 
 
 | Stage | Capability | Repository |
 |------:|:-----------|:-----------|
-| 1 | Industry screening and market snapshot | **this repo** (JJO_Industry_Classification) |
+| 1 | Industry screening and market snapshot | **this repo** (market-industry-classification) |
 | 2 | Peak/trough pullback detection | bottom_barrel + Alpaca MCP tools |
 | 3 | Support/resistance entry levels | bottom_barrel + Alpaca MCP tools |
 | 4 | Real-time streaming and execution | bottom_barrel + Alpaca MCP tools |
@@ -436,8 +436,8 @@ This pipeline transforms a static industry list into actionable trades with iden
 ### Installation
 
 ```bash
-git clone https://github.com/jjoravet/JJO_Industry_Classification.git
-cd JJO_Industry_Classification
+git clone https://github.com/jjoravet/market-industry-classification.git
+cd market-industry-classification
 
 # Install production dependencies
 just install
@@ -585,7 +585,7 @@ cat data/processed/sic_2834.lis | head -20
 ## Project Structure
 
 ```
-JJO_Industry_Classification/
+market-industry-classification/
 ├── src/
 │   ├── core/                        # Infrastructure
 │   │   ├── settings.py              # Pydantic-based configuration

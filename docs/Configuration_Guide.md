@@ -1,6 +1,6 @@
 # Configuration Management Guide
 
-This guide explains how to use the comprehensive configuration management system in the JJO Industry Classification project.
+This guide explains how to use the comprehensive configuration management system in the Market Industry Classification project.
 
 ## Overview
 
@@ -75,7 +75,7 @@ config = config_manager.get_config()
 The system looks for environment-specific configuration files in the `config/` directory:
 
 - `config/development.yaml` - Development environment
-- `config/testing.yaml` - Testing environment  
+- `config/testing.yaml` - Testing environment
 - `config/staging.yaml` - Staging environment
 - `config/production.yaml` - Production environment
 

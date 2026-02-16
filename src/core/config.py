@@ -1,5 +1,5 @@
 """
-Professional Configuration Management System for JJO Industry Classification
+Professional Configuration Management System for Market Industry Classification
 
 This module provides a comprehensive configuration management system with:
 - Environment variable handling
@@ -96,7 +96,7 @@ class APIConfig:
     request_timeout: int = 30
     max_retries: int = 3
     retry_backoff_factor: float = 0.3
-    user_agent: str = "JJO-Industry-Classification/1.0"
+    user_agent: str = "Market-Industry-Classification/1.0"
 
     def __post_init__(self):
         """Validate API configuration."""
@@ -133,7 +133,9 @@ class ProcessingConfig:
     chunk_size: int = 10000
     max_workers: int = 4
     memory_limit_mb: int = 1024
-    temp_dir: str = os.path.join(tempfile.gettempdir(), "jjo_industry_classification")
+    temp_dir: str = os.path.join(
+        tempfile.gettempdir(), "market_industry_classification"
+    )
     enable_caching: bool = True
     cache_ttl_seconds: int = 3600
 
@@ -198,7 +200,7 @@ class ApplicationConfig:
     security: SecurityConfig = field(default_factory=SecurityConfig)
 
     # Application-specific settings
-    project_name: str = "JJO Industry Classification"
+    project_name: str = "Market Industry Classification"
     version: str = "1.0.0"
     description: str = "Industry classification system using SIC codes"
 
@@ -289,7 +291,7 @@ class ConfigManager:
                 "sec_base_url": "https://data.sec.gov",
                 "sec_rate_limit": 10,
                 "request_timeout": 30,
-                "user_agent": "JJO-Industry-Classification/1.0",
+                "user_agent": "Market-Industry-Classification/1.0",
             },
             "scraping": {
                 "selenium_timeout": 30,

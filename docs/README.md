@@ -1,2 +1,2 @@
-# JJO_Industry_Classification
+# market-industry-classification
 Use SIC and CIK classifications to quantify stock market snapshots

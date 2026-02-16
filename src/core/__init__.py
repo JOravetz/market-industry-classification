@@ -1,5 +1,5 @@
 """
-Core module for JJO Industry Classification project.
+Core module for Market Industry Classification project.
 
 This module contains core functionality including logging configuration.
 """

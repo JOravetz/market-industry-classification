@@ -1,5 +1,5 @@
 """
-Centralized configuration management for JJO Industry Classification System.
+Centralized configuration management for Market Industry Classification System.
 
 This module provides a unified configuration system using Pydantic for validation
 and environment variable support.
@@ -37,7 +37,7 @@ class APISettings(BaseSettings):
     # SEC API settings
     sec_base_url: str = Field(default="https://data.sec.gov/submissions/")
     sec_user_agent: str = Field(
-        default="JJO Industry Classification (jjoravet@gmail.com)"
+        default="Market Industry Classification (jjoravet@gmail.com)"
     )
     sec_rate_limit: int = Field(default=10)  # requests per second
 
@@ -133,7 +133,7 @@ class Settings(BaseSettings):
     """Main settings class combining all configuration sections."""
 
     # Project metadata
-    project_name: str = Field(default="JJO Industry Classification")
+    project_name: str = Field(default="Market Industry Classification")
     version: str = Field(default="1.0.0")
     environment: str = Field(default="production")
 

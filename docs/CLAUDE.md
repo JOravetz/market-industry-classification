@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-JJO Industry Classification is a financial data processing system that uses SIC (Standard Industrial Classification) and CIK (Central Index Key) classifications to analyze stock market data by industry sectors. The system collects data from SEC EDGAR and OSHA sources, processes it into structured formats, and generates industry-specific stock analysis reports.
+Market Industry Classification is a financial data processing system that uses SIC (Standard Industrial Classification) and CIK (Central Index Key) classifications to analyze stock market data by industry sectors. The system collects data from SEC EDGAR and OSHA sources, processes it into structured formats, and generates industry-specific stock analysis reports.
 
 ## Common Commands
 
@@ -70,7 +70,7 @@ SEC/OSHA Sources → Data Collection → Processing → Storage → Analysis →
 
 **Data Collection Layer:**
 - `Edgar_sic_parser.py` - SEC HTML table scraping
-- `SIC_data_scraper_from_OSHA.py` - OSHA data collection with browser automation  
+- `SIC_data_scraper_from_OSHA.py` - OSHA data collection with browser automation
 - `SEC_api_update.py` - Async company information updates from SEC EDGAR API
 
 **Data Processing Layer:**

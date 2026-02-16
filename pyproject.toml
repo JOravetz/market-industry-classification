@@ -86,10 +86,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/jjoravet/JJO_Industry_Classification"
-Documentation = "https://github.com/jjoravet/JJO_Industry_Classification/docs"
-Repository = "https://github.com/jjoravet/JJO_Industry_Classification"
-Issues = "https://github.com/jjoravet/JJO_Industry_Classification/issues"
+Homepage = "https://github.com/jjoravet/market-industry-classification"
+Documentation = "https://github.com/jjoravet/market-industry-classification/docs"
+Repository = "https://github.com/jjoravet/market-industry-classification"
+Issues = "https://github.com/jjoravet/market-industry-classification/issues"
 
 [project.scripts]
 jjo-classify = "src.processors.process_snapshot:main"

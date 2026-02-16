@@ -1,6 +1,6 @@
-# JJO Industry Classification System - Professional Improvements
+# Market Industry Classification System - Professional Improvements
 
-This document outlines the comprehensive improvements made to enhance the professionalism, maintainability, and robustness of the JJO Industry Classification system.
+This document outlines the comprehensive improvements made to enhance the professionalism, maintainability, and robustness of the Market Industry Classification system.
 
 ## 🚀 Major Improvements
 
@@ -106,7 +106,7 @@ This document outlines the comprehensive improvements made to enhance the profes
 ## 📁 New File Structure
 
 ```
-JJO_Industry_Classification/
+market-industry-classification/
 ├── src/
 │   ├── core/
 │   │   ├── settings.py          # Centralized configuration

@@ -1,4 +1,4 @@
-# JJO Industry Classification System
+# Market Industry Classification System
 # Run `just` to see all available recipes
 
 set quiet

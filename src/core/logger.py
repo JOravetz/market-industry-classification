@@ -1,5 +1,5 @@
 """
-Centralized logging configuration for JJO Industry Classification System.
+Centralized logging configuration for Market Industry Classification System.
 
 This module provides a unified logging system with file rotation, custom formatting,
 and context-aware logging capabilities.

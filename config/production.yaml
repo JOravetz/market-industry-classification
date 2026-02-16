@@ -7,7 +7,7 @@ testing: false
 
 database:
   # Use environment variable for production database URL
-  # url: "postgresql://user:password@localhost:5432/jjo_industry_classification"
+  # url: "postgresql://user:password@localhost:5432/market_industry_classification"
   url: "sqlite:///data/cache/sic_database_prod.db"
   echo: false                   # No SQL logging in production
   echo_pool: false

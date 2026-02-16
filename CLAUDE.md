@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-JJO Industry Classification System analyzes stock market data by industry sectors using SEC SIC (Standard Industrial Classification) codes. It maps company ticker symbols to their SEC industry classifications for sector-based financial analysis. The system collects data from SEC EDGAR, OSHA, and Alpaca Markets APIs, stores it in SQLite, and outputs `.lis` files (line-separated ticker lists) by SIC code.
+Market Industry Classification System analyzes stock market data by industry sectors using SEC SIC (Standard Industrial Classification) codes. It maps company ticker symbols to their SEC industry classifications for sector-based financial analysis. The system collects data from SEC EDGAR, OSHA, and Alpaca Markets APIs, stores it in SQLite, and outputs `.lis` files (line-separated ticker lists) by SIC code.
 
 ## Development Commands
 
