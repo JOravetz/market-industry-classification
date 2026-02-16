@@ -48,6 +48,7 @@ update-db:
 init-db:
     uv run python src/database/create_sic_table_db.py
     uv run python src/database/import_sic_data.py
+    bash scripts/import_sec_sic_codes.sh
 
 # ─── Formatting ─────────────────────────────────────────────────────────────────
 

@@ -16,6 +16,7 @@ DEFAULT_INPUT_DIR="${SCRIPT_DIR}/../input"
 SNAPSHOT_SCRIPT="${SCRIPT_DIR}/../src/processors/snapshot.py"
 DEFAULT_SIC="2834"
 DEFAULT_OUTPUT_SUFFIX="lis"
+SIC_DB="${SCRIPT_DIR}/../data/cache/sic_database.db"
 
 # Function to display usage information
 usage() {
@@ -39,8 +40,8 @@ log() {
 
 # Function to check if required commands exist
 check_requirements() {
-    local required_commands=("sort" "tail" "awk" "grep" "uniq")
-    
+    local required_commands=("sort" "tail" "awk" "grep" "uniq" "sqlite3")
+
     for cmd in "${required_commands[@]}"; do
         if ! command -v "$cmd" &> /dev/null; then
             log "Error: Required command '$cmd' not found"
@@ -49,11 +50,23 @@ check_requirements() {
     done
 }
 
+# Function to look up SIC code description from the database
+lookup_sic_description() {
+    local code="$1"
+    local desc=""
+
+    if [[ -f "$SIC_DB" ]]; then
+        desc=$(sqlite3 "$SIC_DB" "SELECT sic_name FROM sic_codes WHERE sic_code='${code}';")
+    fi
+
+    echo "${desc:-Unknown}"
+}
+
 # Function to check if input files exist
 check_input_files() {
     local input_dir="$1"
     local required_files=("sec_data_complete_20241116_101944.csv" "sic_code_list_from_sec.txt")
-    
+
     for file in "${required_files[@]}"; do
         if [[ ! -f "${input_dir}/${file}" ]]; then
             log "Error: Required input file '${file}' not found in ${input_dir}"
@@ -140,7 +153,7 @@ generate_snapshot_list() {
                 tail -"$TOP_COUNT" | \
                 grep -v '^[[:space:]]*$' | \
                 grep -wv -e '-' > "$SNAPSHOT_LIST"
-            
+
             SNAPSHOT_COUNT=$(wc -l < "$SNAPSHOT_LIST")
             log "Found ${SNAPSHOT_COUNT} top performing stocks from snapshot"
         else
@@ -150,7 +163,7 @@ generate_snapshot_list() {
                 awk 'NR > 10 && $3 > 0 && $1 !~ /^Symbol/ && $1 !~ /^-/ { print $1 }' | \
                 grep -v '^[[:space:]]*$' | \
                 grep -wv -e '-' > "$SNAPSHOT_LIST"
-            
+
             UP_COUNT=$(wc -l < "$SNAPSHOT_LIST")
             log "Found ${UP_COUNT} stocks that are UP (positive % change)"
         fi
@@ -160,14 +173,18 @@ generate_snapshot_list() {
 # Main execution
 main() {
     log "Starting analysis for SIC number: ${SIC}"
-    
+
     # Check requirements
     check_requirements
     check_input_files "$INPUT_DIR"
-    
+
+    # Look up SIC description early for logging
+    SIC_DESC=$(lookup_sic_description "$SIC")
+    log "SIC ${SIC}: ${SIC_DESC}"
+
     # Generate or read snapshot list
     generate_snapshot_list
-    
+
     # Process snapshot data
     log "Processing snapshot data..."
     # Use pipe delimiter and handle quoted fields for sec_data_complete file
@@ -180,7 +197,7 @@ main() {
         sort | \
         uniq -c | \
         sort -n > "$FOO_LIST"
-    
+
     # Filter by SIC number while preserving snapshot order
     log "Filtering by SIC number: ${SIC}"
     # Create SIC mapping and filter in one step, preserving snapshot order
@@ -197,41 +214,35 @@ main() {
     {
         if ($1 in sic_symbols) print $1
     }' "$SNAPSHOT_LIST" > "$OUTPUT_FILE"
-    
+
     # Generate summary report of UP stocks by SIC code
     log "Generating summary report of UP stocks by SIC code..."
-    echo "Count    SIC  Office of Real Estate & Construction" > "$TEMP_OUTPUT"
+    echo "Count    SIC  Description" > "$TEMP_OUTPUT"
     echo "-------------------------------------------" >> "$TEMP_OUTPUT"
-    
+
     if [[ -f "$FOO_LIST" ]]; then
         while IFS= read -r line; do
             second_field=$(echo "$line" | awk '{print $2}')
-            matched_line=$(grep -w "$second_field" "${INPUT_DIR}/sic_code_list_from_sec.txt" || true)
-            
-            if [[ -n "$matched_line" ]]; then
-                append_data=$(echo "$matched_line" | awk '{$1=""; print $0}' | sed 's/^[ \t]*//')
-                new_line="$line $append_data"
-                echo "$new_line" | tee -a "$TEMP_OUTPUT"
-            else
-                echo "$line" | tee -a "$TEMP_OUTPUT"
-            fi
+            append_data=$(lookup_sic_description "$second_field")
+            echo "$line $append_data" | tee -a "$TEMP_OUTPUT"
         done < "$FOO_LIST"
-        
+
         # Count stocks for the specified SIC that are UP
         SIC_UP_COUNT=$(awk -F'|' "NR==FNR {patterns[\$0]; next} {
             ticker = \$3; gsub(/\"/, \"\", ticker);
             sic = \$5; gsub(/\"/, \"\", sic);
             if (ticker in patterns && sic == \"${SIC}\" && ticker !~ /-/) count++
         } END {print count+0}" "$SNAPSHOT_LIST" "${INPUT_DIR}/sec_data_complete_20241116_101944.csv")
-        
+
         echo ""
         echo "=== SUMMARY ==="
+        echo "SIC ${SIC}: ${SIC_DESC}"
         if [[ -n "$TOP_COUNT" ]]; then
             echo "SIC ${SIC} has ${SIC_UP_COUNT} stocks from top ${TOP_COUNT} performers"
         else
             echo "SIC ${SIC} has ${SIC_UP_COUNT} stocks that are UP (positive % change)"
         fi
-        
+
         # Show total breakdown if FOO_LIST has data
         if [[ -s "$FOO_LIST" ]]; then
             TOTAL_SIC_CODES=$(wc -l < "$FOO_LIST")
@@ -240,7 +251,7 @@ main() {
     else
         echo "No data processed for summary report"
     fi
-    
+
     log "Analysis complete. Output saved to: ${OUTPUT_FILE}"
     [[ -f "$TEMP_OUTPUT" ]] && cp "$TEMP_OUTPUT" "${OUTPUT_FILE%.*}_detailed.${DEFAULT_OUTPUT_SUFFIX}"
 }
