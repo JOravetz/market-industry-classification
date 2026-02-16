@@ -164,6 +164,93 @@ class DataValidator:
 
 
 # Sanitization functions
+def _apply_basic_sanitization(text: str) -> str:
+    """Apply basic sanitization: unicode normalization and control character removal.
+
+    Args:
+        text: Input text to sanitize
+
+    Returns:
+        Sanitized text
+    """
+    # Normalize unicode
+    text = unicodedata.normalize("NFKC", text)
+
+    # Remove control characters except whitespace
+    text = "".join(
+        char
+        for char in text
+        if not unicodedata.category(char).startswith("C") or char.isspace()
+    )
+
+    # Normalize whitespace
+    text = " ".join(text.split())
+    return text
+
+
+def _apply_standard_sanitization(text: str) -> str:
+    """Apply standard sanitization: basic sanitization plus HTML escaping.
+
+    Args:
+        text: Input text to sanitize
+
+    Returns:
+        Sanitized text
+    """
+    import html
+
+    text = _apply_basic_sanitization(text)
+    text = html.escape(text)
+    return text
+
+
+def _apply_strict_sanitization(text: str) -> str:
+    """Apply strict sanitization: standard sanitization plus dangerous character removal.
+
+    Args:
+        text: Input text to sanitize
+
+    Returns:
+        Sanitized text
+    """
+    text = _apply_standard_sanitization(text)
+
+    # Remove potentially dangerous characters
+    dangerous_chars = "<>\"';(){}[]"
+    text = "".join(char for char in text if char not in dangerous_chars)
+    return text
+
+
+def _apply_character_filtering(text: str, allowed_chars: Set[str]) -> str:
+    """Apply character filtering to keep only allowed characters.
+
+    Args:
+        text: Input text
+        allowed_chars: Set of allowed characters
+
+    Returns:
+        Filtered text
+    """
+    text = text.lower()
+    text = "".join(char for char in text if char in allowed_chars)
+    return text
+
+
+def _apply_length_limit(text: str, max_length: int) -> str:
+    """Apply length limit to text.
+
+    Args:
+        text: Input text
+        max_length: Maximum allowed length
+
+    Returns:
+        Truncated text
+    """
+    if len(text) > max_length:
+        text = text[:max_length].rstrip()
+    return text
+
+
 def sanitize_string(
     value: Any,
     level: SanitizationLevel = SanitizationLevel.STANDARD,
@@ -191,49 +278,21 @@ def sanitize_string(
     if not text:
         return None
 
-    # Basic sanitization
-    if level.value in [
-        SanitizationLevel.BASIC.value,
-        SanitizationLevel.STANDARD.value,
-        SanitizationLevel.STRICT.value,
-    ]:
-        # Normalize unicode
-        text = unicodedata.normalize("NFKC", text)
+    # Apply sanitization based on level
+    if level == SanitizationLevel.BASIC:
+        text = _apply_basic_sanitization(text)
+    elif level == SanitizationLevel.STANDARD:
+        text = _apply_standard_sanitization(text)
+    elif level == SanitizationLevel.STRICT:
+        text = _apply_strict_sanitization(text)
 
-        # Remove control characters except whitespace
-        text = "".join(
-            char
-            for char in text
-            if not unicodedata.category(char).startswith("C") or char.isspace()
-        )
-
-        # Normalize whitespace
-        text = " ".join(text.split())
-
-    # Standard sanitization
-    if level.value in [
-        SanitizationLevel.STANDARD.value,
-        SanitizationLevel.STRICT.value,
-    ]:
-        # HTML escape
-        import html
-
-        text = html.escape(text)
-
-    # Strict sanitization
-    if level == SanitizationLevel.STRICT:
-        # Remove potentially dangerous characters
-        dangerous_chars = "<>\"';(){}[]"
-        text = "".join(char for char in text if char not in dangerous_chars)
-
-    # Apply character filtering (case-insensitive: lowercase before matching)
+    # Apply character filtering if provided
     if allowed_chars:
-        text = text.lower()
-        text = "".join(char for char in text if char in allowed_chars)
+        text = _apply_character_filtering(text, allowed_chars)
 
-    # Apply length limit
-    if max_length and len(text) > max_length:
-        text = text[:max_length].rstrip()
+    # Apply length limit if provided
+    if max_length:
+        text = _apply_length_limit(text, max_length)
 
     return text if text else None
 

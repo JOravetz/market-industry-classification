@@ -22,7 +22,7 @@ Updated: January 2025
 
 import argparse
 import logging
-import subprocess
+import subprocess  # nosec B404
 import sys
 import time
 from typing import Dict, List, Optional
@@ -138,35 +138,7 @@ class SnapshotProcessor:
         try:
             with open(sic_file, "r", encoding="utf-8") as f:
                 for line_num, line in enumerate(f, 1):
-                    line = line.strip()
-                    if not line:
-                        continue
-
-                    # Skip header line
-                    if line_num == 1 and "SIC Code" in line:
-                        continue
-
-                    # Parse tab-separated values: SIC_Code\tOffice\tIndustry_Title
-                    parts = line.split("\t")
-
-                    if len(parts) >= 3:
-                        sic_code = parts[0].strip()
-                        _ = parts[1].strip()
-                        industry_title = parts[2].strip()
-
-                        # Validate SIC code format
-                        if sic_code.isdigit() and len(sic_code) >= 3 and industry_title:
-                            # Use industry title as the description, but include office info for context
-                            description = industry_title
-                            self.sic_metadata[sic_code.zfill(4)] = (
-                                description  # Ensure 4-digit format
-                            )
-                        else:
-                            self.logger.debug(
-                                f"Skipping invalid line {line_num}: {line}"
-                            )
-                    else:
-                        self.logger.debug(f"Skipping malformed line {line_num}: {line}")
+                    self._parse_sic_line(line, line_num)
 
             self.logger.info(f"Loaded {len(self.sic_metadata)} SIC code definitions")
 
@@ -175,6 +147,50 @@ class SnapshotProcessor:
 
         except Exception as e:
             raise RuntimeError(f"Error loading SIC metadata from {sic_file}: {e}")
+
+    def _parse_sic_line(self, line: str, line_num: int) -> None:
+        """
+        Parse a single line from the SIC metadata file.
+
+        Args:
+            line: The line to parse
+            line_num: The line number (for logging)
+        """
+        line = line.strip()
+        if not line:
+            return
+
+        # Skip header line
+        if line_num == 1 and "SIC Code" in line:
+            return
+
+        # Parse tab-separated values: SIC_Code\tOffice\tIndustry_Title
+        parts = line.split("\t")
+
+        if len(parts) >= 3:
+            sic_code = parts[0].strip()
+            industry_title = parts[2].strip()
+
+            if self._is_valid_sic_entry(sic_code, industry_title):
+                # Use industry title as the description
+                self.sic_metadata[sic_code.zfill(4)] = industry_title
+            else:
+                self.logger.debug(f"Skipping invalid line {line_num}: {line}")
+        else:
+            self.logger.debug(f"Skipping malformed line {line_num}: {line}")
+
+    def _is_valid_sic_entry(self, sic_code: str, industry_title: str) -> bool:
+        """
+        Validate SIC code entry format.
+
+        Args:
+            sic_code: The SIC code to validate
+            industry_title: The industry title to validate
+
+        Returns:
+            True if the entry is valid, False otherwise
+        """
+        return sic_code.isdigit() and len(sic_code) >= 3 and industry_title
 
     def generate_snapshot(self) -> None:
         """
@@ -189,44 +205,7 @@ class SnapshotProcessor:
         """
         try:
             if self.snapshot_script.is_file():
-                self.logger.info("Generating market snapshot using external script...")
-                result = subprocess.run(
-                    [sys.executable, str(self.snapshot_script)],
-                    capture_output=True,
-                    text=True,
-                    check=True,
-                    timeout=300,  # 5 minute timeout
-                )
-
-                # Process the output to get top 500 symbols
-                lines = result.stdout.strip().splitlines()
-                if not lines:
-                    raise RuntimeError("Snapshot script returned no data")
-
-                # Sort by third column (volume/activity) and take top 500
-                sorted_lines = sorted(
-                    [line for line in lines if line.strip()],
-                    key=lambda x: (
-                        float(x.split()[2])
-                        if len(x.split()) > 2
-                        and x.split()[2].replace(".", "").isdigit()
-                        else 0
-                    ),
-                    reverse=True,
-                )
-
-                self.snapshot_symbols = [
-                    line.split()[0]
-                    for line in sorted_lines[:500]
-                    if line.split()
-                    and line.split()[0] != "-"
-                    and line.split()[0].isalpha()
-                ]
-
-                self.logger.info(
-                    f"Generated snapshot with {len(self.snapshot_symbols)} symbols"
-                )
-
+                self._generate_snapshot_from_script()
             else:
                 # Fallback: use a predefined list of common symbols
                 self.logger.warning(
@@ -245,6 +224,85 @@ class SnapshotProcessor:
         except Exception as e:
             self.logger.error(f"Unexpected error during snapshot generation: {e}")
             self._use_fallback_symbols()
+
+    def _generate_snapshot_from_script(self) -> None:
+        """
+        Execute snapshot script and process its output.
+
+        Raises:
+            subprocess.CalledProcessError: If the snapshot script fails
+            subprocess.TimeoutExpired: If the snapshot script times out
+            RuntimeError: If the script returns no data
+        """
+        self.logger.info("Generating market snapshot using external script...")
+        result = subprocess.run(  # nosec B603 -- controlled input
+            [sys.executable, str(self.snapshot_script)],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=300,  # 5 minute timeout
+        )
+
+        # Process the output to get top 500 symbols
+        lines = result.stdout.strip().splitlines()
+        if not lines:
+            raise RuntimeError("Snapshot script returned no data")
+
+        self.snapshot_symbols = self._extract_top_symbols(lines)
+        self.logger.info(
+            f"Generated snapshot with {len(self.snapshot_symbols)} symbols"
+        )
+
+    def _extract_top_symbols(self, lines: List[str]) -> List[str]:
+        """
+        Extract and sort top 500 symbols from snapshot output.
+
+        Args:
+            lines: Lines of output from the snapshot script
+
+        Returns:
+            List of top 500 symbols sorted by volume/activity
+        """
+        # Sort by third column (volume/activity) and take top 500
+        sorted_lines = sorted(
+            [line for line in lines if line.strip()],
+            key=lambda x: self._get_volume_value(x),
+            reverse=True,
+        )
+
+        return [
+            line.split()[0]
+            for line in sorted_lines[:500]
+            if self._is_valid_symbol_line(line)
+        ]
+
+    def _get_volume_value(self, line: str) -> float:
+        """
+        Extract volume value from a line for sorting.
+
+        Args:
+            line: The line to extract volume from
+
+        Returns:
+            The volume value as float, or 0 if not available
+        """
+        parts = line.split()
+        if len(parts) > 2 and parts[2].replace(".", "").isdigit():
+            return float(parts[2])
+        return 0
+
+    def _is_valid_symbol_line(self, line: str) -> bool:
+        """
+        Check if a line contains a valid symbol.
+
+        Args:
+            line: The line to check
+
+        Returns:
+            True if the line contains a valid symbol, False otherwise
+        """
+        parts = line.split()
+        return parts and parts[0] != "-" and parts[0].isalpha()
 
     def _use_fallback_symbols(self) -> None:
         """Use a predefined list of symbols as fallback when snapshot generation fails."""
@@ -442,66 +500,102 @@ class SnapshotProcessor:
             if self.raw_stock_data is None:
                 raise RuntimeError("No stock data available to save")
 
-            # Filter symbols for the specified SIC code, preserving snapshot order
-            sic_mask = self.raw_stock_data["sic"] == self.sic
-            sic_company_symbols = list(
-                self.raw_stock_data.loc[sic_mask, "symbol"].values
-            )
+            # Get symbols for the specified SIC code
+            ordered_sic_symbols = self._get_ordered_sic_symbols()
 
-            # If we have snapshot symbols, try to preserve their order, otherwise use all SIC symbols
-            if self.snapshot_symbols and any(
-                symbol in sic_company_symbols for symbol in self.snapshot_symbols
-            ):
-                # Preserve the order from snapshot_symbols
-                ordered_sic_symbols = [
-                    symbol
-                    for symbol in self.snapshot_symbols
-                    if symbol in sic_company_symbols
-                ]
-            else:
-                # Use all symbols for this SIC code (fallback when snapshot fails)
-                ordered_sic_symbols = sic_company_symbols
-                self.logger.info(
-                    f"Using all {len(ordered_sic_symbols)} symbols for SIC {self.sic} (snapshot failed)"
-                )
+            # Save symbols to file
+            self._save_symbols_to_file(ordered_sic_symbols)
 
-            # Save ordered symbols to the output file
-            self.output_file.parent.mkdir(parents=True, exist_ok=True)
-
-            with open(self.output_file, "w", encoding="utf-8") as f:
-                for symbol in ordered_sic_symbols:
-                    f.write(f"{symbol}\n")
-
-            self.logger.info(
-                f"Saved {len(ordered_sic_symbols)} symbols for SIC {self.sic} to {self.output_file}"
-            )
-
-            # Output detailed SIC analysis to console
-            if self.processed_data is not None and not self.processed_data.empty:
-                print("\nSIC Code Analysis Results:")
-                print(f"{'Count':<8} {'SIC':<6} {'Description'}")
-                print("-" * 80)
-
-                for _, row in self.processed_data.iterrows():
-                    print(f"{row['count']:<8} {row['sic']:<6} {row['sic_name']}")
-
-                # Highlight the requested SIC if found
-                target_sic_row = self.processed_data[
-                    self.processed_data["sic"] == self.sic
-                ]
-
-                if not target_sic_row.empty:
-                    row = target_sic_row.iloc[0]
-                    print(
-                        f"\nTarget SIC {self.sic}: {row['count']} companies - {row['sic_name']}"
-                    )
-                else:
-                    print(f"\nWarning: SIC code {self.sic} not found in processed data")
-            else:
-                self.logger.warning("No processed data available for console output")
+            # Display console output
+            self._display_sic_analysis()
 
         except Exception as e:
             raise RuntimeError(f"Error saving output to {self.output_file}: {e}")
+
+    def _get_ordered_sic_symbols(self) -> List[str]:
+        """
+        Get symbols for the specified SIC code, preserving snapshot order.
+
+        Returns:
+            List of symbols ordered by snapshot ranking or all symbols if no snapshot
+        """
+        # Filter symbols for the specified SIC code
+        sic_mask = self.raw_stock_data["sic"] == self.sic
+        sic_company_symbols = list(self.raw_stock_data.loc[sic_mask, "symbol"].values)
+
+        # If we have snapshot symbols, try to preserve their order
+        if self._has_snapshot_overlap(sic_company_symbols):
+            # Preserve the order from snapshot_symbols
+            return [
+                symbol
+                for symbol in self.snapshot_symbols
+                if symbol in sic_company_symbols
+            ]
+        else:
+            # Use all symbols for this SIC code (fallback when snapshot fails)
+            self.logger.info(
+                f"Using all {len(sic_company_symbols)} symbols for SIC {self.sic} (snapshot failed)"
+            )
+            return sic_company_symbols
+
+    def _has_snapshot_overlap(self, sic_company_symbols: List[str]) -> bool:
+        """
+        Check if there's any overlap between snapshot symbols and SIC symbols.
+
+        Args:
+            sic_company_symbols: List of symbols for the specified SIC code
+
+        Returns:
+            True if there's overlap, False otherwise
+        """
+        return self.snapshot_symbols and any(
+            symbol in sic_company_symbols for symbol in self.snapshot_symbols
+        )
+
+    def _save_symbols_to_file(self, symbols: List[str]) -> None:
+        """
+        Save symbols to the output file.
+
+        Args:
+            symbols: List of symbols to save
+        """
+        self.output_file.parent.mkdir(parents=True, exist_ok=True)
+
+        with open(self.output_file, "w", encoding="utf-8") as f:
+            for symbol in symbols:
+                f.write(f"{symbol}\n")
+
+        self.logger.info(
+            f"Saved {len(symbols)} symbols for SIC {self.sic} to {self.output_file}"
+        )
+
+    def _display_sic_analysis(self) -> None:
+        """Display detailed SIC analysis to console."""
+        if self.processed_data is None or self.processed_data.empty:
+            self.logger.warning("No processed data available for console output")
+            return
+
+        print("\nSIC Code Analysis Results:")
+        print(f"{'Count':<8} {'SIC':<6} {'Description'}")
+        print("-" * 80)
+
+        for _, row in self.processed_data.iterrows():
+            print(f"{row['count']:<8} {row['sic']:<6} {row['sic_name']}")
+
+        # Highlight the requested SIC if found
+        self._highlight_target_sic()
+
+    def _highlight_target_sic(self) -> None:
+        """Highlight the target SIC code in console output."""
+        target_sic_row = self.processed_data[self.processed_data["sic"] == self.sic]
+
+        if not target_sic_row.empty:
+            row = target_sic_row.iloc[0]
+            print(
+                f"\nTarget SIC {self.sic}: {row['count']} companies - {row['sic_name']}"
+            )
+        else:
+            print(f"\nWarning: SIC code {self.sic} not found in processed data")
 
     def process(self) -> None:
         """

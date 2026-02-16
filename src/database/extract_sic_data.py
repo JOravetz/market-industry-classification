@@ -336,6 +336,77 @@ class SICDataExtractor:
 
         return stats
 
+    def _get_sic_codes_for_export(
+        self, division_filter: Optional[str]
+    ) -> List[SICCode]:
+        """Get SIC codes for export, optionally filtered by division.
+
+        Args:
+            division_filter: Optional division code filter
+
+        Returns:
+            List of SICCode objects
+        """
+        if division_filter:
+            return self.get_sic_codes_by_division(division_filter)
+        else:
+            sql = "SELECT * FROM sic_codes ORDER BY sic_code"
+            results = self.db_manager.execute_with_retry(sql, fetch_all=True)
+            return [SICCode.from_row(row) for row in results]
+
+    def _get_companies_for_division(
+        self, sic_codes_in_division: List[str]
+    ) -> List[Company]:
+        """Get companies for specific SIC codes.
+
+        Args:
+            sic_codes_in_division: List of SIC codes to filter by
+
+        Returns:
+            List of Company objects
+        """
+        if not sic_codes_in_division:
+            return []
+
+        placeholders = ",".join("?" * len(sic_codes_in_division))
+        company_sql = f"SELECT * FROM companies WHERE sic_code IN ({placeholders}) ORDER BY company_name"  # nosec B608 -- placeholders are ? params
+        company_results = self.db_manager.execute_with_retry(
+            company_sql, sic_codes_in_division, fetch_all=True
+        )
+        return [Company.from_row(row) for row in company_results]
+
+    def _get_all_companies(self) -> List[Company]:
+        """Get all companies.
+
+        Returns:
+            List of Company objects
+        """
+        company_sql = "SELECT * FROM companies ORDER BY company_name"
+        company_results = self.db_manager.execute_with_retry(
+            company_sql, fetch_all=True
+        )
+        return [Company.from_row(row) for row in company_results]
+
+    def _export_companies(
+        self, division_filter: Optional[str], sic_codes: List[SICCode]
+    ) -> List[dict]:
+        """Export companies based on filter.
+
+        Args:
+            division_filter: Optional division filter
+            sic_codes: List of SIC codes for reference
+
+        Returns:
+            List of company dictionaries
+        """
+        if division_filter:
+            sic_codes_in_division = [sic.sic_code for sic in sic_codes]
+            companies = self._get_companies_for_division(sic_codes_in_division)
+        else:
+            companies = self._get_all_companies()
+
+        return [company.to_dict() for company in companies]
+
     def export_to_json(
         self,
         output_file: str,
@@ -346,6 +417,10 @@ class SICDataExtractor:
         output_path = Path(output_file)
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
+        # Get SIC codes
+        sic_codes = self._get_sic_codes_for_export(division_filter)
+
+        # Build export data
         export_data = {
             "metadata": {
                 "export_timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -353,41 +428,15 @@ class SICDataExtractor:
                 "include_companies": include_companies,
             },
             "statistics": self.get_database_statistics(),
-            "sic_codes": [],
+            "sic_codes": [sic.to_dict() for sic in sic_codes],
             "companies": [] if include_companies else None,
         }
 
-        # Export SIC codes
-        if division_filter:
-            sic_codes = self.get_sic_codes_by_division(division_filter)
-        else:
-            sql = "SELECT * FROM sic_codes ORDER BY sic_code"
-            results = self.db_manager.execute_with_retry(sql, fetch_all=True)
-            sic_codes = [SICCode.from_row(row) for row in results]
-
-        export_data["sic_codes"] = [sic.to_dict() for sic in sic_codes]
-
         # Export companies if requested
         if include_companies:
-            if division_filter:
-                # Get companies for this division's SIC codes
-                sic_codes_in_division = [sic.sic_code for sic in sic_codes]
-                if sic_codes_in_division:
-                    placeholders = ",".join("?" * len(sic_codes_in_division))
-                    company_sql = f"SELECT * FROM companies WHERE sic_code IN ({placeholders}) ORDER BY company_name"  # nosec B608 -- placeholders are ? params
-                    company_results = self.db_manager.execute_with_retry(
-                        company_sql, sic_codes_in_division, fetch_all=True
-                    )
-                else:
-                    company_results = []
-            else:
-                company_sql = "SELECT * FROM companies ORDER BY company_name"
-                company_results = self.db_manager.execute_with_retry(
-                    company_sql, fetch_all=True
-                )
-
-            companies = [Company.from_row(row) for row in company_results]
-            export_data["companies"] = [company.to_dict() for company in companies]
+            export_data["companies"] = self._export_companies(
+                division_filter, sic_codes
+            )
 
         # Write to file
         with open(output_path, "w", encoding="utf-8") as f:

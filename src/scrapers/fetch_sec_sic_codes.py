@@ -221,7 +221,7 @@ def fetch_sic_codes():
         if driver:
             try:
                 driver.quit()
-            except Exception:
+            except Exception:  # nosec B110 -- best-effort cleanup
                 pass
 
 

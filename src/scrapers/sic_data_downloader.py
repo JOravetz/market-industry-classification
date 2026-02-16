@@ -138,97 +138,137 @@ class SICDataDownloader:
             logging.error(f"❌ Error analyzing data: {e}")
             return {}
 
+    def _is_valid_sic_code(self, sic_code: str) -> bool:
+        """Check if SIC code is valid and non-empty.
+
+        Args:
+            sic_code: SIC code string to validate
+
+        Returns:
+            True if valid, False otherwise
+        """
+        return bool(sic_code and sic_code != "nan" and sic_code != "")
+
+    def _process_osha_row(self, row) -> dict:
+        """Process a single OSHA data row into unified format.
+
+        Args:
+            row: DataFrame row from OSHA dataset
+
+        Returns:
+            Dictionary with unified SIC data structure
+        """
+        sic_code = str(row.get("SIC4_cd", "")).strip()
+        description = str(row.get("SIC4_desc", "")).strip()
+        industry = str(row.get("ind_desc", "")).strip()
+        division = str(row.get("div_desc", "")).strip()
+
+        # Combine description fields
+        full_description = description
+        if industry and industry != description:
+            full_description += f" ({industry})"
+
+        return {
+            "sic_code": sic_code,
+            "description": full_description,
+            "industry": industry,
+            "division": division,
+            "source": "OSHA",
+        }
+
+    def _process_osha_data(self, osha_df) -> list:
+        """Process OSHA comprehensive data.
+
+        Args:
+            osha_df: OSHA DataFrame
+
+        Returns:
+            List of unified SIC data dictionaries
+        """
+        logging.info(f"Processing OSHA comprehensive data: {len(osha_df)} records")
+        unified_data = []
+
+        for _, row in osha_df.iterrows():
+            try:
+                entry = self._process_osha_row(row)
+                if self._is_valid_sic_code(entry["sic_code"]):
+                    unified_data.append(entry)
+            except Exception:  # nosec B112 -- skip malformed entries
+                continue
+
+        return unified_data
+
+    def _process_sec_data(self, sec_df, existing_codes: set) -> list:
+        """Process SEC data, avoiding duplicates.
+
+        Args:
+            sec_df: SEC DataFrame
+            existing_codes: Set of already processed SIC codes
+
+        Returns:
+            List of new SIC data dictionaries
+        """
+        logging.info(f"Processing SEC data: {len(sec_df)} records")
+        sec_data = []
+
+        for _, row in sec_df.iterrows():
+            try:
+                sic_code = str(row.get("SIC4_cd", "")).strip()
+                description = str(row.get("industry_title", "")).strip()
+
+                if self._is_valid_sic_code(sic_code) and sic_code not in existing_codes:
+                    sec_data.append(
+                        {
+                            "sic_code": sic_code,
+                            "description": description,
+                            "industry": "",
+                            "division": "",
+                            "source": "SEC",
+                        }
+                    )
+            except Exception:  # nosec B112 -- skip malformed entries
+                continue
+
+        return sec_data
+
+    def _save_unified_dataset(self, unified_df):
+        """Save unified dataset to CSV and JSON.
+
+        Args:
+            unified_df: Unified DataFrame to save
+        """
+        unified_df.to_csv("sic_codes_unified.csv", index=False)
+        unified_df.to_json("sic_codes_unified.json", orient="records", indent=2)
+        logging.info(
+            f"✅ Created unified dataset with {len(unified_df)} unique SIC codes"
+        )
+
     def create_unified_dataset(self, datasets):
         """Create a unified SIC dataset from all sources"""
         try:
             logging.info("🔧 Creating unified SIC dataset...")
-
             unified_data = []
 
             # Process OSHA comprehensive data (primary source)
             if "osha_comprehensive" in datasets:
-                osha_df = datasets["osha_comprehensive"]
-                logging.info(
-                    f"Processing OSHA comprehensive data: {len(osha_df)} records"
-                )
-
-                for _, row in osha_df.iterrows():
-                    try:
-                        # Map columns to standard format - use actual column names from the data
-                        sic_code = str(row.get("SIC4_cd", "")).strip()
-                        description = str(row.get("SIC4_desc", "")).strip()
-                        industry = str(row.get("ind_desc", "")).strip()
-                        division = str(row.get("div_desc", "")).strip()
-
-                        # Combine description fields
-                        full_description = description
-                        if industry and industry != description:
-                            full_description += f" ({industry})"
-
-                        if sic_code and sic_code != "nan" and sic_code != "":
-                            unified_data.append(
-                                {
-                                    "sic_code": sic_code,
-                                    "description": full_description,
-                                    "industry": industry,
-                                    "division": division,
-                                    "source": "OSHA",
-                                }
-                            )
-                    except Exception:
-                        continue
+                unified_data = self._process_osha_data(datasets["osha_comprehensive"])
 
             # Add SEC data for additional coverage
             if "sec_sic_codes" in datasets:
-                sec_df = datasets["sec_sic_codes"]
-                logging.info(f"Processing SEC data: {len(sec_df)} records")
-
-                for _, row in sec_df.iterrows():
-                    try:
-                        sic_code = str(row.get("SIC4_cd", "")).strip()
-                        description = str(row.get("industry_title", "")).strip()
-
-                        # Only add if not already in unified_data
-                        existing_codes = [item["sic_code"] for item in unified_data]
-
-                        if (
-                            sic_code
-                            and sic_code != "nan"
-                            and sic_code != ""
-                            and sic_code not in existing_codes
-                        ):
-                            unified_data.append(
-                                {
-                                    "sic_code": sic_code,
-                                    "description": description,
-                                    "industry": "",
-                                    "division": "",
-                                    "source": "SEC",
-                                }
-                            )
-                    except Exception:
-                        continue
+                existing_codes = {item["sic_code"] for item in unified_data}
+                sec_data = self._process_sec_data(
+                    datasets["sec_sic_codes"], existing_codes
+                )
+                unified_data.extend(sec_data)
 
             # Create unified DataFrame
             if unified_data:
                 unified_df = pd.DataFrame(unified_data)
-
-                # Remove duplicates, keeping first occurrence
                 unified_df = unified_df.drop_duplicates(
                     subset=["sic_code"], keep="first"
                 )
-
-                # Sort by SIC code
                 unified_df = unified_df.sort_values("sic_code")
-
-                # Save unified dataset
-                unified_df.to_csv("sic_codes_unified.csv", index=False)
-                unified_df.to_json("sic_codes_unified.json", orient="records", indent=2)
-
-                logging.info(
-                    f"✅ Created unified dataset with {len(unified_df)} unique SIC codes"
-                )
-
+                self._save_unified_dataset(unified_df)
                 return unified_df
             else:
                 logging.error("❌ No data available to create unified dataset")

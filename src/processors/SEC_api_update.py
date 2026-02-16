@@ -412,57 +412,9 @@ class SECDataUpdater:
 
     def update_sec_data(self, checkpoint_file=None):
         """Main function to update SEC data with strict completeness requirements"""
-        SEC_COMPANY_TICKERS_URL = (
-            "https://www.sec.gov/files/company_tickers_exchange.json"
-        )
-        headers = {
-            "User-Agent": "jjoravet@yahoo.com",
-            "Connection": "keep-alive",
-            "Host": "www.sec.gov",
-            "Accept-Encoding": "gzip, deflate",
-        }
-
         try:
-            # Initialize or load from checkpoint
-            if checkpoint_file and os.path.exists(checkpoint_file):
-                with open(checkpoint_file, "r") as f:
-                    checkpoint_data = json.load(f)
-                    companies = [CompanyData(**c) for c in checkpoint_data["complete"]]
-                    incomplete = [
-                        CompanyData(**c) for c in checkpoint_data["incomplete"]
-                    ]
-                    self.logger.info(
-                        f"Resumed from checkpoint with {len(companies)} complete and {len(incomplete)} incomplete records"
-                    )
-            else:
-                # Fetch new data
-                self.logger.info("Fetching company data from SEC")
-                self.logger.info(
-                    "No checkpoint file found, fetching fresh data from SEC API"
-                )
-                response = requests.get(
-                    SEC_COMPANY_TICKERS_URL, headers=headers, timeout=30
-                )
-                response.raise_for_status()
-
-                data = response.json()
-                companies = []
-                for entry in data.get("data", []):
-                    company = CompanyData(
-                        cik=str(entry[0]),
-                        name=entry[1],
-                        ticker=entry[2],
-                        exchange=entry[3],
-                    )
-                    companies.append(company)
-
-                self.logger.info(f"Retrieved {len(companies)} companies from SEC")
-                self.logger.info(
-                    f"First 3 companies: {[c.name for c in companies[:3]]}"
-                )
-                self.logger.info(
-                    f"Last 3 companies: {[c.name for c in companies[-3:]]}"
-                )
+            # Load companies from checkpoint or fetch from SEC
+            companies = self._load_or_fetch_companies(checkpoint_file)
 
             # Process companies
             complete_companies, incomplete_companies = asyncio.run(
@@ -473,14 +425,98 @@ class SECDataUpdater:
             self.save_results(complete_companies, incomplete_companies)
 
             # Clean up checkpoint file
-            if checkpoint_file and os.path.exists(checkpoint_file):
-                os.remove(checkpoint_file)
+            self._cleanup_checkpoint(checkpoint_file)
 
             return True
 
         except Exception as e:
             self.logger.error(f"Unexpected error: {str(e)}", exc_info=True)
             return False
+
+    def _load_or_fetch_companies(self, checkpoint_file=None) -> List[CompanyData]:
+        """
+        Load companies from checkpoint or fetch from SEC API.
+
+        Args:
+            checkpoint_file: Path to checkpoint file, if any
+
+        Returns:
+            List of CompanyData objects
+        """
+        # Initialize or load from checkpoint
+        if checkpoint_file and os.path.exists(checkpoint_file):
+            return self._load_from_checkpoint(checkpoint_file)
+        else:
+            return self._fetch_from_sec()
+
+    def _load_from_checkpoint(self, checkpoint_file: str) -> List[CompanyData]:
+        """
+        Load companies from checkpoint file.
+
+        Args:
+            checkpoint_file: Path to checkpoint file
+
+        Returns:
+            List of CompanyData objects
+        """
+        with open(checkpoint_file, "r") as f:
+            checkpoint_data = json.load(f)
+            companies = [CompanyData(**c) for c in checkpoint_data["complete"]]
+            incomplete = [CompanyData(**c) for c in checkpoint_data["incomplete"]]
+            self.logger.info(
+                f"Resumed from checkpoint with {len(companies)} complete and {len(incomplete)} incomplete records"
+            )
+            return companies
+
+    def _fetch_from_sec(self) -> List[CompanyData]:
+        """
+        Fetch companies from SEC API.
+
+        Returns:
+            List of CompanyData objects
+        """
+        SEC_COMPANY_TICKERS_URL = (
+            "https://www.sec.gov/files/company_tickers_exchange.json"
+        )
+        headers = {
+            "User-Agent": "jjoravet@yahoo.com",
+            "Connection": "keep-alive",
+            "Host": "www.sec.gov",
+            "Accept-Encoding": "gzip, deflate",
+        }
+
+        self.logger.info("Fetching company data from SEC")
+        self.logger.info("No checkpoint file found, fetching fresh data from SEC API")
+
+        response = requests.get(SEC_COMPANY_TICKERS_URL, headers=headers, timeout=30)
+        response.raise_for_status()
+
+        data = response.json()
+        companies = [
+            CompanyData(
+                cik=str(entry[0]),
+                name=entry[1],
+                ticker=entry[2],
+                exchange=entry[3],
+            )
+            for entry in data.get("data", [])
+        ]
+
+        self.logger.info(f"Retrieved {len(companies)} companies from SEC")
+        self.logger.info(f"First 3 companies: {[c.name for c in companies[:3]]}")
+        self.logger.info(f"Last 3 companies: {[c.name for c in companies[-3:]]}")
+
+        return companies
+
+    def _cleanup_checkpoint(self, checkpoint_file=None) -> None:
+        """
+        Clean up checkpoint file after successful processing.
+
+        Args:
+            checkpoint_file: Path to checkpoint file, if any
+        """
+        if checkpoint_file and os.path.exists(checkpoint_file):
+            os.remove(checkpoint_file)
 
 
 if __name__ == "__main__":

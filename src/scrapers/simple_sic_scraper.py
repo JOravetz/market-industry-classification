@@ -327,6 +327,118 @@ print(f"\\n✅ Final result: {len(results)} entries extracted")
             logging.error(f"❌ Failed to run simple scraper: {e}")
             return False
 
+    def _get_stdout_text(self, result) -> str:
+        """Extract stdout text from E2B result object.
+
+        Args:
+            result: E2B execution result object
+
+        Returns:
+            Stdout text as a string
+        """
+        if hasattr(result, "logs") and result.logs.stdout:
+            if isinstance(result.logs.stdout, list):
+                return "".join(result.logs.stdout)
+            return str(result.logs.stdout)
+        return ""
+
+    def _extract_content_between_markers(
+        self, stdout_text: str, start_marker: str, end_marker: str
+    ) -> str:
+        """Extract content between start and end markers in text.
+
+        Args:
+            stdout_text: Text to search in
+            start_marker: Starting marker text
+            end_marker: Ending marker text
+
+        Returns:
+            Content between markers, or empty string if not found
+        """
+        if start_marker not in stdout_text:
+            return ""
+
+        lines = stdout_text.split("\n")
+        start_idx = None
+        end_idx = None
+
+        for i, line in enumerate(lines):
+            if start_marker in line:
+                start_idx = i + 1
+            elif end_marker in line:
+                end_idx = i
+                break
+
+        if start_idx is not None and end_idx is not None:
+            return "\n".join(lines[start_idx:end_idx])
+        return ""
+
+    def _download_file_from_sandbox(
+        self, remote_filename: str, local_filename: str, content_type: str
+    ) -> bool:
+        """Download a file from E2B sandbox to local filesystem.
+
+        Args:
+            remote_filename: Filename in E2B sandbox
+            local_filename: Local filename to save to
+            content_type: Type identifier for logging (e.g., 'JSON', 'CSV')
+
+        Returns:
+            True if download succeeded, False otherwise
+        """
+        try:
+            start_marker = f"{content_type}_CONTENT_START"
+            end_marker = f"{content_type}_CONTENT_END"
+
+            result = self.sandbox.run_code(
+                f"""
+try:
+    with open('{remote_filename}', 'r') as f:
+        content = f.read()
+    print("{start_marker}")
+    print(content)
+    print("{end_marker}")
+except Exception as e:
+    print(f"Error reading {content_type}: {{e}}")
+                """
+            )
+
+            stdout_text = self._get_stdout_text(result)
+            content = self._extract_content_between_markers(
+                stdout_text, start_marker, end_marker
+            )
+
+            if content:
+                with open(local_filename, "w") as f:
+                    f.write(content)
+                logging.info(f"✅ Downloaded {content_type} results")
+                return True
+
+            return False
+
+        except Exception as e:
+            logging.warning(f"⚠️ Could not download {content_type}: {e}")
+            return False
+
+    def _load_and_validate_results(self, json_filename: str) -> bool:
+        """Load and validate JSON results into SICEntry objects.
+
+        Args:
+            json_filename: Path to JSON file to load
+
+        Returns:
+            True if loading succeeded, False otherwise
+        """
+        try:
+            with open(json_filename, "r") as f:
+                data = json.load(f)
+                self.all_data = [SICEntry(**item) for item in data]
+            logging.info(f"✅ Loaded {len(self.all_data)} SIC entries")
+            return True
+        except Exception as e:
+            logging.error(f"❌ Failed to load results: {e}")
+            return False
+
     async def download_results(self):
         """Download results from E2B environment"""
         try:
@@ -336,110 +448,22 @@ print(f"\\n✅ Final result: {len(results)} entries extracted")
             files_result = self.sandbox.run_code(
                 "import os; print('Available files:', os.listdir('.'))"
             )
-            if hasattr(files_result, "logs") and files_result.logs.stdout:
-                stdout_text = (
-                    "".join(files_result.logs.stdout)
-                    if isinstance(files_result.logs.stdout, list)
-                    else str(files_result.logs.stdout)
-                )
+            stdout_text = self._get_stdout_text(files_result)
+            if stdout_text:
                 logging.info(f"📁 Available files: {stdout_text}")
 
             # Download JSON results
-            try:
-                json_result = self.sandbox.run_code(
-                    """
-try:
-    with open('sic_data_results.json', 'r') as f:
-        content = f.read()
-    print("JSON_CONTENT_START")
-    print(content)
-    print("JSON_CONTENT_END")
-except Exception as e:
-    print(f"Error reading JSON: {e}")
-                """
-                )
-
-                if hasattr(json_result, "logs") and json_result.logs.stdout:
-                    stdout_text = (
-                        "".join(json_result.logs.stdout)
-                        if isinstance(json_result.logs.stdout, list)
-                        else str(json_result.logs.stdout)
-                    )
-                    if "JSON_CONTENT_START" in stdout_text:
-                        # Extract content between markers
-                        lines = stdout_text.split("\n")
-                        start_idx = None
-                        end_idx = None
-
-                        for i, line in enumerate(lines):
-                            if "JSON_CONTENT_START" in line:
-                                start_idx = i + 1
-                            elif "JSON_CONTENT_END" in line:
-                                end_idx = i
-                                break
-
-                        if start_idx is not None and end_idx is not None:
-                            json_content = "\n".join(lines[start_idx:end_idx])
-                            with open("sic_data_simple_results.json", "w") as f:
-                                f.write(json_content)
-                            logging.info("✅ Downloaded JSON results")
-
-            except Exception as e:
-                logging.warning(f"⚠️ Could not download JSON: {e}")
+            self._download_file_from_sandbox(
+                "sic_data_results.json", "sic_data_simple_results.json", "JSON"
+            )
 
             # Download CSV results
-            try:
-                csv_result = self.sandbox.run_code(
-                    """
-try:
-    with open('sic_data_results.csv', 'r') as f:
-        content = f.read()
-    print("CSV_CONTENT_START")
-    print(content)
-    print("CSV_CONTENT_END")
-except Exception as e:
-    print(f"Error reading CSV: {e}")
-                """
-                )
-
-                if hasattr(csv_result, "logs") and csv_result.logs.stdout:
-                    stdout_text = (
-                        "".join(csv_result.logs.stdout)
-                        if isinstance(csv_result.logs.stdout, list)
-                        else str(csv_result.logs.stdout)
-                    )
-                    if "CSV_CONTENT_START" in stdout_text:
-                        # Extract content between markers
-                        lines = stdout_text.split("\n")
-                        start_idx = None
-                        end_idx = None
-
-                        for i, line in enumerate(lines):
-                            if "CSV_CONTENT_START" in line:
-                                start_idx = i + 1
-                            elif "CSV_CONTENT_END" in line:
-                                end_idx = i
-                                break
-
-                        if start_idx is not None and end_idx is not None:
-                            csv_content = "\n".join(lines[start_idx:end_idx])
-                            with open("sic_data_simple_results.csv", "w") as f:
-                                f.write(csv_content)
-                            logging.info("✅ Downloaded CSV results")
-
-            except Exception as e:
-                logging.warning(f"⚠️ Could not download CSV: {e}")
+            self._download_file_from_sandbox(
+                "sic_data_results.csv", "sic_data_simple_results.csv", "CSV"
+            )
 
             # Load and validate data
-            try:
-                with open("sic_data_simple_results.json", "r") as f:
-                    data = json.load(f)
-                    self.all_data = [SICEntry(**item) for item in data]
-                logging.info(f"✅ Loaded {len(self.all_data)} SIC entries")
-                return True
-            except Exception as e:
-                logging.error(f"❌ Failed to load results: {e}")
-                return False
+            return self._load_and_validate_results("sic_data_simple_results.json")
 
         except Exception as e:
             logging.error(f"❌ Failed to download results: {e}")

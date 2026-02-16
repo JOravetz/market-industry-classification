@@ -110,21 +110,22 @@ print("🎉 All dependencies installed successfully!")
             logging.error(f"Failed to setup E2B environment: {e}")
             raise
 
-    async def run_cloud_scraper(self):
-        """Execute the scraper directly in E2B cloud environment"""
-        try:
-            logging.info("🚀 Executing scraper in E2B cloud environment...")
+    def _setup_api_key_in_sandbox(self):
+        """Set up Anthropic API key in E2B sandbox environment."""
+        api_key = os.getenv("ANTHROPIC_API_KEY")
+        if api_key:
+            self.sandbox.run_code(
+                f'import os; os.environ["ANTHROPIC_API_KEY"] = "{api_key.replace(chr(34), chr(39))}"'
+            )
 
-            # Set API key in E2B environment
-            api_key = os.getenv("ANTHROPIC_API_KEY")
-            if api_key:
-                self.sandbox.run_code(
-                    f'import os; os.environ["ANTHROPIC_API_KEY"] = "{api_key.replace(chr(34), chr(39))}"'
-                )
+    def _setup_scraper_classes(self) -> bool:
+        """Set up scraper classes and functions in E2B sandbox.
 
-            # Step 1: Set up the scraper classes and functions
-            setup_result = self.sandbox.run_code(
-                '''
+        Returns:
+            True if setup succeeded, False otherwise
+        """
+        setup_result = self.sandbox.run_code(
+            '''
 import logging
 import time
 import json
@@ -146,7 +147,7 @@ class SICEntry(BaseModel):
 
 class CloudOSHAScraper:
     """Cloud-based OSHA SIC scraper"""
-    
+
     def __init__(self):
         self.base_url = "https://www.osha.gov/data/sic-manual"
         self.all_data: List[SICEntry] = []
@@ -155,29 +156,29 @@ class CloudOSHAScraper:
         """Extract all division links from the main SIC manual page"""
         try:
             logging.info(f"🔍 Navigating to main page: {self.base_url}")
-            
+
             task = f"""
             Navigate to {self.base_url} and find all the division links that lead to SIC code pages.
             Look for links that contain '/sic/' in their URLs or lead to division pages.
             Also look for any downloadable documents or alternative pages that contain SIC codes.
             Return a JSON list of these URLs.
-            
+
             If the main page is blocked or inaccessible, try these alternatives:
             1. Search for cached versions
             2. Look for alternative OSHA pages with SIC information
             3. Check for downloadable SIC manuals or documents
             """
-            
+
             # Configure browser session for cloud environment
             from langchain_anthropic import ChatAnthropic
-            
+
             # Use environment variable for API key
             llm = ChatAnthropic(
                 model_name="claude-3-5-sonnet-20241022",
                 temperature=0.0,
                 api_key=os.getenv("ANTHROPIC_API_KEY")
             )
-            
+
             # Configure browser session (E2B handles sandboxing automatically)
             browser_session = BrowserSession(
                 headless=True,
@@ -190,23 +191,23 @@ class CloudOSHAScraper:
                     "--disable-extensions"
                 ]
             )
-            
+
             division_agent = Agent(
                 task=task,
                 llm=llm,
                 browser_session=browser_session
             )
-            
+
             # Run with more steps for complex navigation
             result = await division_agent.run(max_steps=15)
-            
+
             # Extract URLs from result
             division_links = []
             if hasattr(result, 'final_result'):
                 final_text = result.final_result()
             else:
                 final_text = str(result)
-            
+
             # Try to parse as JSON first
             try:
                 if isinstance(final_text, str) and final_text.strip():
@@ -220,16 +221,16 @@ class CloudOSHAScraper:
                     r'https://www\\.osha\\.gov/data/sic-manual/[^"\\s]+',
                     r'https://www\\.osha\\.gov/[^"\\s]*sic[^"\\s]*',
                 ]
-                
+
                 for pattern in url_patterns:
                     found_urls = re.findall(pattern, final_text)
                     division_links.extend(found_urls)
-                
+
                 division_links = list(set(division_links))  # Remove duplicates
-            
+
             logging.info(f"✅ Found {len(division_links)} division links")
             return division_links
-            
+
         except Exception as e:
             logging.error(f"❌ Error extracting division links: {e}")
             return []
@@ -238,56 +239,56 @@ class CloudOSHAScraper:
         """Extract SIC codes and descriptions from a specific division page"""
         try:
             logging.info(f"🔍 Extracting data from: {division_url}")
-            
+
             task = f"""
             Navigate to {division_url} and extract all SIC codes and their descriptions.
             Look for tables, lists, or structured data containing:
             1. SIC codes (usually 4-digit numbers)
             2. Industry descriptions/titles
-            
+
             Return the data as a JSON array where each object has:
             - "sic_code": the code number as a string
             - "description": the industry description
             - "source_url": "{division_url}"
-            
-            Make sure to get all entries from the page. If there are multiple pages or sections, 
+
+            Make sure to get all entries from the page. If there are multiple pages or sections,
             try to navigate through them to collect all data.
             """
-            
+
             from langchain_anthropic import ChatAnthropic
-            
+
             llm = ChatAnthropic(
                 model_name="claude-3-5-sonnet-20241022",
                 temperature=0.0,
                 api_key=os.getenv("ANTHROPIC_API_KEY")
             )
-            
+
             browser_session = BrowserSession(
                 headless=True,
                 disable_security=True,
                 args=[
                     "--no-sandbox",
-                    "--disable-setuid-sandbox", 
+                    "--disable-setuid-sandbox",
                     "--disable-dev-shm-usage",
                     "--disable-gpu"
                 ]
             )
-            
+
             division_agent = Agent(
                 task=task,
                 llm=llm,
                 browser_session=browser_session
             )
-            
+
             result = await division_agent.run(max_steps=20)
-            
+
             # Parse the result
             sic_entries = []
             if hasattr(result, 'final_result'):
                 final_text = result.final_result()
             else:
                 final_text = str(result)
-            
+
             try:
                 data = json.loads(final_text)
                 if isinstance(data, list):
@@ -303,7 +304,7 @@ class CloudOSHAScraper:
                 import re
                 pattern = r'(\\d{4})\\s+([^\\n\\r]+)'
                 matches = re.findall(pattern, final_text)
-                
+
                 for match in matches:
                     sic_code, description = match
                     sic_entries.append(SICEntry(
@@ -311,10 +312,10 @@ class CloudOSHAScraper:
                         description=description.strip(),
                         source_url=division_url
                     ))
-            
+
             logging.info(f"✅ Extracted {len(sic_entries)} entries from {division_url}")
             return sic_entries
-            
+
         except Exception as e:
             logging.error(f"❌ Error extracting data from {division_url}: {e}")
             return []
@@ -323,62 +324,69 @@ class CloudOSHAScraper:
         """Main scraper execution"""
         try:
             logging.info("🚀 Starting OSHA SIC scraper in E2B cloud environment")
-            
+
             # Get division links
             division_links = await self.extract_division_links()
             if not division_links:
                 logging.error("❌ No division links found")
                 return []
-            
+
             logging.info(f"📋 Processing {len(division_links)} divisions")
-            
+
             # Process each division (with some parallelization)
             all_entries = []
             for i, division_url in enumerate(division_links[:3], 1):  # Limit to first 3 for testing
                 logging.info(f"🔄 Processing division {i}/{min(3, len(division_links))}: {division_url}")
-                
+
                 division_data = await self.extract_sic_data_from_division(division_url)
                 if division_data:
                     all_entries.extend(division_data)
-                
+
                 # Respectful delay
                 await asyncio.sleep(2)
-            
+
             # Save results
             if all_entries:
                 # Convert to dictionaries for JSON serialization
                 data_dicts = [entry.dict() for entry in all_entries]
-                
+
                 # Save as JSON
                 with open('sic_data_results.json', 'w') as f:
                     json.dump(data_dicts, f, indent=2)
-                
-                # Save as CSV  
+
+                # Save as CSV
                 import pandas as pd
                 df = pd.DataFrame(data_dicts)
                 df.to_csv('sic_data_results.csv', index=False)
-                
+
                 logging.info(f"✅ Scraping complete! Extracted {len(all_entries)} SIC entries")
                 return data_dicts
             else:
                 logging.warning("⚠️ No data was extracted")
                 return []
-                
+
         except Exception as e:
             logging.error(f"❌ Scraper error: {e}")
             return []
 
 print("✅ Scraper classes and functions defined successfully")
             '''
-            )
+        )
 
-            if setup_result.error:
-                logging.error(f"❌ Setup error: {setup_result.error}")
-                return False
+        if setup_result.error:
+            logging.error(f"❌ Setup error: {setup_result.error}")
+            return False
 
-            # Step 2: Create and run the scraper
-            execution_result = self.sandbox.run_code(
-                """
+        return True
+
+    def _execute_scraper_in_sandbox(self) -> bool:
+        """Execute the scraper instance in E2B sandbox.
+
+        Returns:
+            True if execution succeeded, False otherwise
+        """
+        execution_result = self.sandbox.run_code(
+            """
 # Create the scraper instance
 scraper = CloudOSHAScraper()
 
@@ -391,15 +399,15 @@ nest_asyncio.apply()
 # Create and run the main async function
 async def run_main():
     results = await scraper.run_scraper()
-    
+
     print(f"\\n🎉 Scraping Results Summary:")
     print(f"Total SIC entries extracted: {len(results)}")
-    
+
     if results:
         print("\\n📋 Sample entries:")
         for i, entry in enumerate(results[:3]):
             print(f"{i+1}. SIC {entry['sic_code']}: {entry['description']}")
-    
+
     return results
 
 # Execute the scraper
@@ -412,39 +420,176 @@ except Exception as e:
 
 print(f"\\n✅ Final result: {len(results)} entries extracted")
             """
-            )
+        )
 
-            if execution_result.error:
-                logging.error(f"❌ Execution error: {execution_result.error}")
+        if execution_result.error:
+            logging.error(f"❌ Execution error: {execution_result.error}")
+            return False
+
+        return execution_result
+
+    def _log_execution_results(self, execution_result):
+        """Log execution results from E2B sandbox.
+
+        Args:
+            execution_result: E2B execution result object
+        """
+        logging.info("✅ Scraper execution completed")
+        logging.info(f"📋 Execution result type: {type(execution_result)}")
+        logging.info(f"📋 Execution result attributes: {dir(execution_result)}")
+
+        if hasattr(execution_result, "logs"):
+            if (
+                hasattr(execution_result.logs, "stdout")
+                and execution_result.logs.stdout
+            ):
+                logging.info(f"📋 Stdout: {execution_result.logs.stdout}")
+            if (
+                hasattr(execution_result.logs, "stderr")
+                and execution_result.logs.stderr
+            ):
+                logging.info(f"📋 Stderr: {execution_result.logs.stderr}")
+        elif hasattr(execution_result, "stdout"):
+            logging.info(f"📋 Direct stdout: {execution_result.stdout}")
+        elif hasattr(execution_result, "output"):
+            logging.info(f"📋 Output: {execution_result.output}")
+
+    async def run_cloud_scraper(self):
+        """Execute the scraper directly in E2B cloud environment"""
+        try:
+            logging.info("🚀 Executing scraper in E2B cloud environment...")
+
+            # Set API key in E2B environment
+            self._setup_api_key_in_sandbox()
+
+            # Step 1: Set up the scraper classes and functions
+            if not self._setup_scraper_classes():
                 return False
 
-            logging.info("✅ Scraper execution completed")
+            # Step 2: Create and run the scraper
+            execution_result = self._execute_scraper_in_sandbox()
+            if not execution_result:
+                return False
 
-            # Debug: Check what attributes the execution result has
-            logging.info(f"📋 Execution result type: {type(execution_result)}")
-            logging.info(f"📋 Execution result attributes: {dir(execution_result)}")
-
-            # Try different ways to access the output
-            if hasattr(execution_result, "logs"):
-                if (
-                    hasattr(execution_result.logs, "stdout")
-                    and execution_result.logs.stdout
-                ):
-                    logging.info(f"📋 Stdout: {execution_result.logs.stdout}")
-                if (
-                    hasattr(execution_result.logs, "stderr")
-                    and execution_result.logs.stderr
-                ):
-                    logging.info(f"📋 Stderr: {execution_result.logs.stderr}")
-            elif hasattr(execution_result, "stdout"):
-                logging.info(f"📋 Direct stdout: {execution_result.stdout}")
-            elif hasattr(execution_result, "output"):
-                logging.info(f"📋 Output: {execution_result.output}")
+            # Log results
+            self._log_execution_results(execution_result)
 
             return True
 
         except Exception as e:
             logging.error(f"❌ Failed to run cloud scraper: {e}")
+            return False
+
+    def _get_stdout_text(self, result) -> str:
+        """Extract stdout text from E2B result object.
+
+        Args:
+            result: E2B execution result object
+
+        Returns:
+            Stdout text as a string
+        """
+        if hasattr(result, "logs") and result.logs.stdout:
+            if isinstance(result.logs.stdout, list):
+                return "".join(result.logs.stdout)
+            return str(result.logs.stdout)
+        return ""
+
+    def _extract_content_between_markers(
+        self, stdout_text: str, start_marker: str, end_marker: str
+    ) -> str:
+        """Extract content between start and end markers in text.
+
+        Args:
+            stdout_text: Text to search in
+            start_marker: Starting marker text
+            end_marker: Ending marker text
+
+        Returns:
+            Content between markers, or empty string if not found
+        """
+        if start_marker not in stdout_text:
+            return ""
+
+        lines = stdout_text.split("\n")
+        start_idx = None
+        end_idx = None
+
+        for i, line in enumerate(lines):
+            if start_marker in line:
+                start_idx = i + 1
+            elif end_marker in line:
+                end_idx = i
+                break
+
+        if start_idx is not None and end_idx is not None:
+            return "\n".join(lines[start_idx:end_idx])
+        return ""
+
+    def _download_file_from_sandbox(
+        self, remote_filename: str, local_filename: str, content_type: str
+    ) -> bool:
+        """Download a file from E2B sandbox to local filesystem.
+
+        Args:
+            remote_filename: Filename in E2B sandbox
+            local_filename: Local filename to save to
+            content_type: Type identifier for logging (e.g., 'JSON', 'CSV')
+
+        Returns:
+            True if download succeeded, False otherwise
+        """
+        try:
+            start_marker = f"{content_type}_CONTENT_START"
+            end_marker = f"{content_type}_CONTENT_END"
+
+            result = self.sandbox.run_code(
+                f"""
+try:
+    with open('{remote_filename}', 'r') as f:
+        content = f.read()
+    print("{start_marker}")
+    print(content)
+    print("{end_marker}")
+except Exception as e:
+    print(f"Error reading {content_type}: {{e}}")
+                """
+            )
+
+            stdout_text = self._get_stdout_text(result)
+            content = self._extract_content_between_markers(
+                stdout_text, start_marker, end_marker
+            )
+
+            if content:
+                with open(local_filename, "w") as f:
+                    f.write(content)
+                logging.info(f"✅ Downloaded {content_type} results")
+                return True
+
+            return False
+
+        except Exception as e:
+            logging.warning(f"⚠️ Could not download {content_type}: {e}")
+            return False
+
+    def _load_and_validate_results(self, json_filename: str) -> bool:
+        """Load and validate JSON results into SICEntry objects.
+
+        Args:
+            json_filename: Path to JSON file to load
+
+        Returns:
+            True if loading succeeded, False otherwise
+        """
+        try:
+            with open(json_filename, "r") as f:
+                data = json.load(f)
+                self.all_data = [SICEntry(**item) for item in data]
+            logging.info(f"✅ Loaded {len(self.all_data)} SIC entries")
+            return True
+        except Exception as e:
+            logging.error(f"❌ Failed to load results: {e}")
             return False
 
     async def download_results(self):
@@ -456,103 +601,22 @@ print(f"\\n✅ Final result: {len(results)} entries extracted")
             files_result = self.sandbox.run_code(
                 "import os; print('Available files:', os.listdir('.'))"
             )
-            if hasattr(files_result, "logs") and files_result.logs.stdout:
-                logging.info(f"📁 Available files: {files_result.logs.stdout}")
+            stdout_text = self._get_stdout_text(files_result)
+            if stdout_text:
+                logging.info(f"📁 Available files: {stdout_text}")
 
             # Download JSON results
-            try:
-                json_result = self.sandbox.run_code(
-                    """
-try:
-    with open('sic_data_results.json', 'r') as f:
-        content = f.read()
-    print("JSON_CONTENT_START")
-    print(content)
-    print("JSON_CONTENT_END")
-except Exception as e:
-    print(f"Error reading JSON: {e}")
-                """
-                )
-
-                if (
-                    hasattr(json_result, "logs")
-                    and json_result.logs.stdout
-                    and "JSON_CONTENT_START" in "".join(json_result.logs.stdout)
-                ):
-                    # Extract content between markers
-                    stdout_text = "".join(json_result.logs.stdout)
-                    lines = stdout_text.split("\n")
-                    start_idx = None
-                    end_idx = None
-
-                    for i, line in enumerate(lines):
-                        if "JSON_CONTENT_START" in line:
-                            start_idx = i + 1
-                        elif "JSON_CONTENT_END" in line:
-                            end_idx = i
-                            break
-
-                    if start_idx is not None and end_idx is not None:
-                        json_content = "\n".join(lines[start_idx:end_idx])
-                        with open("sic_data_e2b_results.json", "w") as f:
-                            f.write(json_content)
-                        logging.info("✅ Downloaded JSON results")
-
-            except Exception as e:
-                logging.warning(f"⚠️ Could not download JSON: {e}")
+            self._download_file_from_sandbox(
+                "sic_data_results.json", "sic_data_e2b_results.json", "JSON"
+            )
 
             # Download CSV results
-            try:
-                csv_result = self.sandbox.run_code(
-                    """
-try:
-    with open('sic_data_results.csv', 'r') as f:
-        content = f.read()
-    print("CSV_CONTENT_START")
-    print(content)
-    print("CSV_CONTENT_END")
-except Exception as e:
-    print(f"Error reading CSV: {e}")
-                """
-                )
-
-                if (
-                    hasattr(csv_result, "logs")
-                    and csv_result.logs.stdout
-                    and "CSV_CONTENT_START" in "".join(csv_result.logs.stdout)
-                ):
-                    # Extract content between markers
-                    stdout_text = "".join(csv_result.logs.stdout)
-                    lines = stdout_text.split("\n")
-                    start_idx = None
-                    end_idx = None
-
-                    for i, line in enumerate(lines):
-                        if "CSV_CONTENT_START" in line:
-                            start_idx = i + 1
-                        elif "CSV_CONTENT_END" in line:
-                            end_idx = i
-                            break
-
-                    if start_idx is not None and end_idx is not None:
-                        csv_content = "\n".join(lines[start_idx:end_idx])
-                        with open("sic_data_e2b_results.csv", "w") as f:
-                            f.write(csv_content)
-                        logging.info("✅ Downloaded CSV results")
-
-            except Exception as e:
-                logging.warning(f"⚠️ Could not download CSV: {e}")
+            self._download_file_from_sandbox(
+                "sic_data_results.csv", "sic_data_e2b_results.csv", "CSV"
+            )
 
             # Load and validate data
-            try:
-                with open("sic_data_e2b_results.json", "r") as f:
-                    data = json.load(f)
-                    self.all_data = [SICEntry(**item) for item in data]
-                logging.info(f"✅ Loaded {len(self.all_data)} SIC entries")
-                return True
-            except Exception as e:
-                logging.error(f"❌ Failed to load results: {e}")
-                return False
+            return self._load_and_validate_results("sic_data_e2b_results.json")
 
         except Exception as e:
             logging.error(f"❌ Failed to download results: {e}")

@@ -95,7 +95,9 @@ class RateLimiter:
             self.request_count = 0  # Reset counter
             logger.debug(f"Burst protection activated: waiting {delay:.2f}s")
         else:
-            delay = random.uniform(self.min_delay, self.max_delay)
+            delay = random.uniform(
+                self.min_delay, self.max_delay
+            )  # nosec B311 -- not used for security
 
         # Ensure minimum time between requests
         elapsed = current_time - self.last_request_time
@@ -112,7 +114,7 @@ class RateLimiter:
 def selenium_timeout_handler(timeout_seconds: int):
     """Context manager for handling Selenium timeouts"""
 
-    def timeout_handler_func(signum, frame):
+    def timeout_handler_func(_signum, _frame):
         raise TimeoutException(
             f"Selenium operation timed out after {timeout_seconds} seconds"
         )
@@ -211,7 +213,9 @@ class OSHASeleniumScraper:
                 "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
                 "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
             ]
-            selected_user_agent = random.choice(user_agents)
+            selected_user_agent = random.choice(
+                user_agents
+            )  # nosec B311 -- not used for security
             chrome_options.add_argument(f"--user-agent={selected_user_agent}")
 
             # Timeout configurations
@@ -269,7 +273,79 @@ class OSHASeleniumScraper:
         except Exception as e:
             logger.warning(f"Rate limiting error: {e}")
             # Fallback to simple delay
-            time.sleep(random.uniform(2, 5))
+            time.sleep(random.uniform(2, 5))  # nosec B311 -- not used for security
+
+    def _find_division_links_primary(self) -> list:
+        """Find division links using primary CSS selector.
+
+        Returns:
+            List of division link URLs
+        """
+        division_links = []
+        elements = self.driver.find_elements(By.CSS_SELECTOR, ".view-content a")
+
+        for element in elements:
+            href = element.get_attribute("href")
+            if href and "/sic/" in href:
+                division_links.append(href)
+                logger.debug(f"Found division link: {href}")
+
+        return division_links
+
+    def _find_division_links_alternative(self) -> list:
+        """Find division links using alternative CSS selector.
+
+        Returns:
+            List of division link URLs
+        """
+        division_links = []
+        elements = self.driver.find_elements(By.CSS_SELECTOR, "table.views-table a")
+
+        for element in elements:
+            href = element.get_attribute("href")
+            if href and "/sic/" in href:
+                division_links.append(href)
+                logger.debug(f"Found division link (alternative method): {href}")
+
+        return division_links
+
+    def _log_division_links_result(self, division_links: list):
+        """Log the result of division link search.
+
+        Args:
+            division_links: List of found division links
+        """
+        if division_links:
+            logger.info(f"Found {len(division_links)} division links")
+        else:
+            logger.error("No division links found in the page")
+            logger.debug(f"Page source: {self.driver.page_source[:1000]}...")
+
+    def _handle_get_links_error(self, error: Exception) -> list:
+        """Handle errors during division link retrieval.
+
+        Args:
+            error: The exception that occurred
+
+        Returns:
+            Empty list
+        """
+        if isinstance(error, TimeoutException):
+            logger.error(f"Timeout while loading main page: {error}")
+            self.error_count += 1
+            if self.error_count >= self.max_errors:
+                logger.error(
+                    f"Maximum error count ({self.max_errors}) reached. Stopping scraper."
+                )
+                raise RuntimeError("Too many errors encountered")
+        elif isinstance(error, WebDriverException):
+            logger.error(f"WebDriver error accessing main page: {error}")
+            self.error_count += 1
+        else:
+            logger.error(f"Unexpected error accessing main page: {error}")
+            self.error_count += 1
+
+        return []
 
     def get_division_links(self):
         """Get all division links from the main page using the new structure"""
@@ -286,56 +362,72 @@ class OSHASeleniumScraper:
             )
 
             # Find all division links in the view-content area
-            division_links = []
+            division_links = self._find_division_links_primary()
 
-            # Look for links within the main content area
-            elements = self.driver.find_elements(By.CSS_SELECTOR, ".view-content a")
-
-            for element in elements:
-                href = element.get_attribute("href")
-                if href and "/sic/" in href:
-                    division_links.append(href)
-                    logger.debug(f"Found division link: {href}")
-
+            # Try alternative selector if the first attempt fails
             if not division_links:
-                # Try alternative selector if the first attempt fails
-                elements = self.driver.find_elements(
-                    By.CSS_SELECTOR, "table.views-table a"
-                )
-                for element in elements:
-                    href = element.get_attribute("href")
-                    if href and "/sic/" in href:
-                        division_links.append(href)
-                        logger.debug(
-                            f"Found division link (alternative method): {href}"
-                        )
+                division_links = self._find_division_links_alternative()
 
-            if division_links:
-                logger.info(f"Found {len(division_links)} division links")
-            else:
-                logger.error("No division links found in the page")
-                # Log the page source for debugging
-                logger.debug(f"Page source: {self.driver.page_source[:1000]}...")
-
+            self._log_division_links_result(division_links)
             return division_links
 
-        except TimeoutException as e:
-            logger.error(f"Timeout while loading main page: {e}")
-            self.error_count += 1
-            if self.error_count >= self.max_errors:
-                logger.error(
-                    f"Maximum error count ({self.max_errors}) reached. Stopping scraper."
-                )
-                raise RuntimeError("Too many errors encountered")
-            return []
-        except WebDriverException as e:
-            logger.error(f"WebDriver error accessing main page: {e}")
-            self.error_count += 1
-            return []
         except Exception as e:
-            logger.error(f"Unexpected error accessing main page: {e}")
-            self.error_count += 1
-            return []
+            return self._handle_get_links_error(e)
+
+    def _process_table_row(self, row, url: str) -> Optional[SICData]:
+        """Process a single table row and extract SIC data.
+
+        Args:
+            row: Selenium WebElement for table row
+            url: Source URL
+
+        Returns:
+            SICData object or None if invalid
+        """
+        try:
+            cells = row.find_elements(By.TAG_NAME, "td")
+            if len(cells) < 2:
+                return None
+
+            code = cells[0].text.strip()
+            description = cells[1].text.strip()
+
+            if code and description:
+                try:
+                    sic_entry = SICData(
+                        sic_code=code,
+                        description=description,
+                        source_url=url,
+                    )
+                    self.items_extracted += 1
+                    return sic_entry
+                except ValueError as e:
+                    logger.debug(f"Invalid SIC data from {url}: {e}")
+                    return None
+
+        except (NoSuchElementException, ElementNotInteractableException) as e:
+            logger.debug(f"Element interaction error in row processing: {e}")
+            return None
+
+        return None
+
+    def _handle_extract_error(self, error: Exception, url: str) -> None:
+        """Handle extraction errors and update error count.
+
+        Args:
+            error: The exception that occurred
+            url: URL being processed
+        """
+        if isinstance(error, TimeoutException):
+            logger.error(f"Timeout extracting data from {url}: {error}")
+        elif isinstance(error, NoSuchElementException):
+            logger.error(f"Element not found when extracting data from {url}: {error}")
+        elif isinstance(error, WebDriverException):
+            logger.error(f"WebDriver error extracting data from {url}: {error}")
+        else:
+            logger.error(f"Unexpected error extracting data from {url}: {error}")
+
+        self.error_count += 1
 
     def extract_sic_data(self, url):
         """Extract SIC data from a specific division page"""
@@ -354,45 +446,15 @@ class OSHASeleniumScraper:
             data = []
 
             for row in rows[1:]:  # Skip header row
-                try:
-                    cells = row.find_elements(By.TAG_NAME, "td")
-                    if len(cells) >= 2:
-                        code = cells[0].text.strip()
-                        description = cells[1].text.strip()
-                        if code and description:
-                            try:
-                                sic_entry = SICData(
-                                    sic_code=code,
-                                    description=description,
-                                    source_url=url,
-                                )
-                                data.append(sic_entry)
-                                self.items_extracted += 1
-                            except ValueError as e:
-                                logger.debug(f"Invalid SIC data from {url}: {e}")
-                                continue
-                except (NoSuchElementException, ElementNotInteractableException) as e:
-                    logger.debug(f"Element interaction error in row processing: {e}")
-                    continue
+                sic_entry = self._process_table_row(row, url)
+                if sic_entry:
+                    data.append(sic_entry)
 
             logger.info(f"Extracted {len(data)} valid entries from {url}")
             return data
 
-        except TimeoutException as e:
-            logger.error(f"Timeout extracting data from {url}: {e}")
-            self.error_count += 1
-            return None
-        except NoSuchElementException as e:
-            logger.error(f"Element not found when extracting data from {url}: {e}")
-            self.error_count += 1
-            return None
-        except WebDriverException as e:
-            logger.error(f"WebDriver error extracting data from {url}: {e}")
-            self.error_count += 1
-            return None
         except Exception as e:
-            logger.error(f"Unexpected error extracting data from {url}: {e}")
-            self.error_count += 1
+            self._handle_extract_error(e, url)
             return None
 
     def save_progress(
@@ -493,6 +555,89 @@ class OSHASeleniumScraper:
             logger.error(f"Error loading progress: {e}")
             return False
 
+    def _should_stop_processing(self) -> bool:
+        """Check if processing should stop due to error limit.
+
+        Returns:
+            True if error limit reached
+        """
+        if self.error_count >= self.max_errors:
+            logger.error("Maximum error limit reached. Stopping.")
+            return True
+        return False
+
+    def _extract_division_data_with_retry(self, link: str):
+        """Extract division data with retry logic.
+
+        Args:
+            link: Division URL to process
+
+        Returns:
+            Extracted data or None if all attempts failed
+        """
+        for attempt in range(self.max_retries):
+            try:
+                return self.extract_sic_data(link)
+            except Exception as e:
+                logger.warning(f"Attempt {attempt + 1} failed for {link}: {e}")
+                if attempt < self.max_retries - 1:
+                    wait_time = 2**attempt  # Exponential backoff
+                    logger.info(f"Waiting {wait_time}s before retry...")
+                    time.sleep(wait_time)
+                else:
+                    logger.error(f"All attempts failed for {link}")
+        return None
+
+    def _process_division_data(self, division_data):
+        """Process and store division data.
+
+        Args:
+            division_data: Extracted division data
+        """
+        if division_data:
+            self.all_data.extend(division_data)
+            self.pages_processed += 1
+
+            # Save progress periodically
+            if self.pages_processed % 5 == 0:
+                self.save_progress()
+
+    def _log_progress_report(self, current_index: int, total_divisions: int):
+        """Log progress report.
+
+        Args:
+            current_index: Current division index
+            total_divisions: Total number of divisions
+        """
+        if current_index % 10 == 0:
+            elapsed = time.time() - self.start_time
+            rate = current_index / elapsed * 60  # pages per minute
+            logger.info(
+                f"Progress: {current_index}/{total_divisions} pages, "
+                f"{len(self.all_data)} items, "
+                f"{rate:.1f} pages/min, "
+                f"{self.error_count} errors"
+            )
+
+    def _finalize_scraping(self) -> bool:
+        """Finalize scraping and save results.
+
+        Returns:
+            True if successful, False otherwise
+        """
+        if self.all_data:
+            logger.info(f"Scraping completed. Total items: {len(self.all_data)}")
+            success = self.save_final_results()
+            if success:
+                logger.info("Data extraction completed and saved successfully")
+                return True
+            else:
+                logger.error("Failed to save final results")
+                return False
+        else:
+            logger.warning("No data collected.")
+            return False
+
     def run(self) -> bool:
         """Main execution method with comprehensive error handling and recovery"""
         self.start_time = time.time()
@@ -518,49 +663,18 @@ class OSHASeleniumScraper:
                         f"Processing division {i}/{len(division_links)}: {link}"
                     )
 
-                    # Check if we've hit error limit
-                    if self.error_count >= self.max_errors:
-                        logger.error("Maximum error limit reached. Stopping.")
+                    if self._should_stop_processing():
                         break
 
                     # Apply rate limiting
                     self.apply_rate_limiting()
 
                     # Extract data with retry logic
-                    division_data = None
-                    for attempt in range(self.max_retries):
-                        try:
-                            division_data = self.extract_sic_data(link)
-                            break
-                        except Exception as e:
-                            logger.warning(
-                                f"Attempt {attempt + 1} failed for {link}: {e}"
-                            )
-                            if attempt < self.max_retries - 1:
-                                wait_time = 2**attempt  # Exponential backoff
-                                logger.info(f"Waiting {wait_time}s before retry...")
-                                time.sleep(wait_time)
-                            else:
-                                logger.error(f"All attempts failed for {link}")
-
-                    if division_data:
-                        self.all_data.extend(division_data)
-                        self.pages_processed += 1
-
-                        # Save progress periodically
-                        if self.pages_processed % 5 == 0:
-                            self.save_progress()
+                    division_data = self._extract_division_data_with_retry(link)
+                    self._process_division_data(division_data)
 
                     # Progress reporting
-                    if i % 10 == 0:
-                        elapsed = time.time() - self.start_time
-                        rate = i / elapsed * 60  # pages per minute
-                        logger.info(
-                            f"Progress: {i}/{len(division_links)} pages, "
-                            f"{len(self.all_data)} items, "
-                            f"{rate:.1f} pages/min, "
-                            f"{self.error_count} errors"
-                        )
+                    self._log_progress_report(i, len(division_links))
 
                 except KeyboardInterrupt:
                     logger.info("Received keyboard interrupt. Saving progress...")
@@ -572,20 +686,7 @@ class OSHASeleniumScraper:
                     continue
 
             # Final processing and validation
-            if self.all_data:
-                logger.info(f"Scraping completed. Total items: {len(self.all_data)}")
-
-                # Save final results
-                success = self.save_final_results()
-                if success:
-                    logger.info("Data extraction completed and saved successfully")
-                    return True
-                else:
-                    logger.error("Failed to save final results")
-                    return False
-            else:
-                logger.warning("No data collected.")
-                return False
+            return self._finalize_scraping()
 
         except Exception as e:
             logger.error(f"Critical error in main execution: {e}")
@@ -694,7 +795,7 @@ Output Files:
         """Context manager entry"""
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, _exc_tb):
         """Context manager exit"""
         self.cleanup()
         if exc_type:

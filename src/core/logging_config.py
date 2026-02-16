@@ -315,6 +315,77 @@ class LoggingConfig:
             filename="errors.log", level=logging.ERROR, format_type=self.format_type
         )
 
+    def _should_add_console_handler(self, add_console_handler: Optional[bool]) -> bool:
+        """Determine if console handler should be added.
+
+        Args:
+            add_console_handler: Override setting or None
+
+        Returns:
+            True if console handler should be added
+        """
+        return (
+            add_console_handler
+            if add_console_handler is not None
+            else self.enable_console
+        )
+
+    def _should_add_file_handler(self, add_file_handler: Optional[bool]) -> bool:
+        """Determine if file handler should be added.
+
+        Args:
+            add_file_handler: Override setting or None
+
+        Returns:
+            True if file handler should be added
+        """
+        return (
+            add_file_handler
+            if add_file_handler is not None
+            else self.enable_file_logging
+        )
+
+    def _add_console_handler_to_logger(self, logger: logging.Logger):
+        """Add console handler to logger.
+
+        Args:
+            logger: Logger to add handler to
+        """
+        console_handler = self._create_console_handler()
+        logger.addHandler(console_handler)
+
+    def _add_file_handlers_to_logger(
+        self, logger: logging.Logger, log_file: Optional[str], name: str
+    ):
+        """Add file handlers to logger.
+
+        Args:
+            logger: Logger to add handlers to
+            log_file: Custom log file name or None
+            name: Logger name for default file naming
+        """
+        # Main log file
+        main_file = log_file or f"{name.replace('.', '_')}.log"
+        file_handler = self._create_file_handler(main_file)
+        logger.addHandler(file_handler)
+
+        # Error log file
+        error_handler = self._create_error_file_handler()
+        logger.addHandler(error_handler)
+
+    def _add_extra_handlers_to_logger(
+        self, logger: logging.Logger, extra_handlers: Optional[list]
+    ):
+        """Add extra handlers to logger.
+
+        Args:
+            logger: Logger to add handlers to
+            extra_handlers: List of handlers to add or None
+        """
+        if extra_handlers:
+            for handler in extra_handlers:
+                logger.addHandler(handler)
+
     def configure_logger(
         self,
         name: str,
@@ -353,34 +424,16 @@ class LoggingConfig:
         logger.setLevel(logger_level)
 
         try:
-            # Add console handler
-            if (
-                add_console_handler
-                if add_console_handler is not None
-                else self.enable_console
-            ):
-                console_handler = self._create_console_handler()
-                logger.addHandler(console_handler)
+            # Add console handler if requested
+            if self._should_add_console_handler(add_console_handler):
+                self._add_console_handler_to_logger(logger)
 
-            # Add file handlers
-            if (
-                add_file_handler
-                if add_file_handler is not None
-                else self.enable_file_logging
-            ):
-                # Main log file
-                main_file = log_file or f"{name.replace('.', '_')}.log"
-                file_handler = self._create_file_handler(main_file)
-                logger.addHandler(file_handler)
-
-                # Error log file
-                error_handler = self._create_error_file_handler()
-                logger.addHandler(error_handler)
+            # Add file handlers if requested
+            if self._should_add_file_handler(add_file_handler):
+                self._add_file_handlers_to_logger(logger, log_file, name)
 
             # Add extra handlers
-            if extra_handlers:
-                for handler in extra_handlers:
-                    logger.addHandler(handler)
+            self._add_extra_handlers_to_logger(logger, extra_handlers)
 
             self._configured_loggers.add(name)
 

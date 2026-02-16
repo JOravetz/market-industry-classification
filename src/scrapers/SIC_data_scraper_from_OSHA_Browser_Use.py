@@ -128,6 +128,108 @@ class OSHABrowserUseScraper:
 
         return list(set(urls))  # Remove duplicates
 
+    def _initialize_llm(self):
+        """Initialize LLM based on available API keys.
+
+        Returns:
+            Initialized LLM object or None
+        """
+        import os
+
+        from langchain_anthropic import ChatAnthropic
+        from langchain_openai import ChatOpenAI
+
+        if os.getenv("OPENAI_API_KEY"):
+            return ChatOpenAI(model="gpt-4o-mini", temperature=0.0)
+        elif os.getenv("ANTHROPIC_API_KEY"):
+            return ChatAnthropic(
+                model_name="claude-3-5-sonnet-20241022", temperature=0.0
+            )
+        return None
+
+    def _create_browser_session(self):
+        """Create browser session with anti-detection configuration.
+
+        Returns:
+            BrowserSession object
+        """
+        from browser_use import BrowserSession
+
+        return BrowserSession(
+            disable_security=True,
+            headless=True,
+            args=[
+                "--no-sandbox",
+                "--disable-setuid-sandbox",
+                "--disable-dev-shm-usage",
+            ],
+        )
+
+    def _extract_final_result(self, result) -> str:
+        """Extract final result text from agent result.
+
+        Args:
+            result: Agent result object
+
+        Returns:
+            Result text as string
+        """
+        if hasattr(result, "final_result"):
+            return result.final_result()
+        elif hasattr(result, "content"):
+            return result.content
+        else:
+            return str(result)
+
+    def _parse_sic_entries_from_json(
+        self, data: list, division_url: str
+    ) -> List[SICEntry]:
+        """Parse SIC entries from JSON data.
+
+        Args:
+            data: List of dictionaries
+            division_url: Source URL
+
+        Returns:
+            List of SICEntry objects
+        """
+        sic_entries = []
+        for item in data:
+            if isinstance(item, dict):
+                sic_entries.append(
+                    SICEntry(
+                        sic_code=str(item.get("sic_code", "")),
+                        description=item.get("description", ""),
+                        source_url=division_url,
+                    )
+                )
+        return sic_entries
+
+    def _parse_result_text(self, final_text, division_url: str) -> List[SICEntry]:
+        """Parse result text to extract SIC entries.
+
+        Args:
+            final_text: Result text from agent
+            division_url: Source URL
+
+        Returns:
+            List of SICEntry objects
+        """
+        sic_entries = []
+
+        if isinstance(final_text, str):
+            try:
+                data = json.loads(final_text)
+                if isinstance(data, list):
+                    sic_entries = self._parse_sic_entries_from_json(data, division_url)
+            except json.JSONDecodeError:
+                logging.warning(f"Could not parse JSON from division {division_url}")
+                sic_entries = self._extract_sic_from_text(final_text, division_url)
+        elif isinstance(final_text, list):
+            sic_entries = self._parse_sic_entries_from_json(final_text, division_url)
+
+        return sic_entries
+
     async def extract_sic_data_from_division(self, division_url: str) -> List[SICEntry]:
         """Extract SIC codes and descriptions from a specific division page"""
         try:
@@ -138,86 +240,27 @@ class OSHABrowserUseScraper:
             Look for tables, lists, or structured data containing:
             1. SIC codes (usually 4-digit numbers)
             2. Industry descriptions/titles
-            
+
             Return the data as a JSON array where each object has:
             - "sic_code": the code number as a string
             - "description": the industry description
             - "source_url": "{division_url}"
-            
+
             Make sure to get all entries from the page, not just the first few.
             If there are multiple pages or sections, try to get all data.
             """
 
-            # Create a new agent for this specific division extraction with browser config
-            import os
+            # Initialize components
+            llm = self._initialize_llm()
+            browser_session = self._create_browser_session()
 
-            from browser_use import BrowserSession
-            from langchain_anthropic import ChatAnthropic
-            from langchain_openai import ChatOpenAI
-
-            # Initialize LLM
-            llm = None
-            if os.getenv("OPENAI_API_KEY"):
-                llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.0)
-            elif os.getenv("ANTHROPIC_API_KEY"):
-                llm = ChatAnthropic(
-                    model_name="claude-3-5-sonnet-20241022", temperature=0.0
-                )
-
-            # Configure browser session to disable sandbox (fixes Linux sandboxing issues)
-            browser_session = BrowserSession(
-                disable_security=True,
-                headless=True,  # Run in headless mode for better performance
-                args=[
-                    "--no-sandbox",
-                    "--disable-setuid-sandbox",
-                    "--disable-dev-shm-usage",
-                ],
-            )
-
+            # Create and run agent
             division_agent = Agent(task=task, llm=llm, browser_session=browser_session)
-
             result = await division_agent.run(max_steps=15)
 
-            # Extract the final result from the agent history
-            if hasattr(result, "final_result"):
-                final_text = result.final_result()
-            elif hasattr(result, "content"):
-                final_text = result.content
-            else:
-                final_text = str(result)
-
-            # Parse the result
-            sic_entries = []
-            if isinstance(final_text, str):
-                try:
-                    data = json.loads(final_text)
-                    if isinstance(data, list):
-                        for item in data:
-                            if isinstance(item, dict):
-                                sic_entries.append(
-                                    SICEntry(
-                                        sic_code=str(item.get("sic_code", "")),
-                                        description=item.get("description", ""),
-                                        source_url=division_url,
-                                    )
-                                )
-                except json.JSONDecodeError:
-                    logging.warning(
-                        f"Could not parse JSON from division {division_url}"
-                    )
-                    # Try to extract data manually from text
-                    sic_entries = self._extract_sic_from_text(final_text, division_url)
-            elif isinstance(final_text, list):
-                for item in final_text:
-                    if isinstance(item, dict):
-                        sic_entries.append(
-                            SICEntry(
-                                sic_code=str(item.get("sic_code", "")),
-                                description=item.get("description", ""),
-                                source_url=division_url,
-                            )
-                        )
+            # Extract and parse result
+            final_text = self._extract_final_result(result)
+            sic_entries = self._parse_result_text(final_text, division_url)
 
             logging.info(f"Extracted {len(sic_entries)} entries from {division_url}")
             return sic_entries

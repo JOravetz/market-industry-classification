@@ -117,7 +117,7 @@ def timeout_handler(timeout_seconds: int):
     """Context manager for handling timeouts"""
     import signal
 
-    def timeout_handler_func(signum, frame):
+    def timeout_handler_func(_signum, _frame):
         raise TimeoutError(f"Operation timed out after {timeout_seconds} seconds")
 
     # Set the signal handler and timeout
@@ -130,6 +130,121 @@ def timeout_handler(timeout_seconds: int):
         # Restore the old signal handler and cancel the alarm
         signal.alarm(0)
         signal.signal(signal.SIGALRM, old_handler)
+
+
+def _validate_fetch_parameters(user_agent: str, timeout: int, retries: int) -> None:
+    """
+    Validate input parameters for fetch operation.
+
+    Args:
+        user_agent: User agent string
+        timeout: Request timeout in seconds
+        retries: Number of retry attempts
+
+    Raises:
+        ValueError: If parameters are invalid
+    """
+    if not user_agent or not isinstance(user_agent, str):
+        raise ValueError("User agent must be a non-empty string")
+
+    if timeout <= 0 or timeout > 300:
+        raise ValueError("Timeout must be between 1 and 300 seconds")
+
+    if retries < 1 or retries > 10:
+        raise ValueError("Retries must be between 1 and 10")
+
+
+def _validate_html_response(response_text: str) -> None:
+    """
+    Validate HTML response content.
+
+    Args:
+        response_text: HTML response text
+
+    Raises:
+        ValueError: If response is invalid
+    """
+    if not response_text or len(response_text) < 100:
+        raise ValueError("Response content is empty or too short")
+
+    # Basic HTML validation
+    if not any(tag in response_text.lower() for tag in ["<html", "<table", "<tbody"]):
+        raise ValueError("Response does not appear to contain valid HTML")
+
+
+def _handle_http_error_status(
+    response: requests.Response, attempt: int, retries: int
+) -> Optional[Exception]:
+    """
+    Handle non-200 HTTP status codes.
+
+    Args:
+        response: HTTP response object
+        attempt: Current attempt number
+        retries: Total retry attempts
+
+    Returns:
+        Exception to be stored or None if success
+    """
+    status_code = response.status_code
+
+    if status_code == 403:
+        logger.warning(f"Access forbidden (403) - attempt {attempt + 1}")
+        if attempt < retries - 1:
+            wait_time = min(30 * (2**attempt), 300)
+            logger.info(f"Waiting {wait_time} seconds due to access restriction")
+            time.sleep(wait_time)
+        return requests.exceptions.HTTPError(f"403 Forbidden: {response.text[:200]}")
+
+    elif status_code == 429:
+        logger.warning(f"Rate limited (429) - attempt {attempt + 1}")
+        retry_after = response.headers.get("Retry-After", "60")
+        try:
+            wait_time = min(int(retry_after), 300)
+        except ValueError:
+            wait_time = 60
+
+        if attempt < retries - 1:
+            logger.info(f"Waiting {wait_time} seconds due to rate limiting")
+            time.sleep(wait_time)
+        return requests.exceptions.HTTPError("429 Rate Limited")
+
+    elif status_code >= 500:
+        logger.warning(f"Server error ({status_code}) - attempt {attempt + 1}")
+        return requests.exceptions.HTTPError(f"Server error: {status_code}")
+
+    else:
+        logger.warning(f"Unexpected status code: {status_code}")
+        return requests.exceptions.HTTPError(
+            f"HTTP {status_code}: {response.text[:200]}"
+        )
+
+
+def _handle_request_exception(e: Exception, attempt: int) -> Exception:
+    """
+    Handle request exceptions and log appropriately.
+
+    Args:
+        e: Exception that occurred
+        attempt: Current attempt number
+
+    Returns:
+        Exception to be stored
+    """
+    if isinstance(e, TimeoutError):
+        logger.warning(f"Timeout error on attempt {attempt + 1}: {e}")
+    elif isinstance(e, requests.exceptions.Timeout):
+        logger.warning(f"Request timeout on attempt {attempt + 1}: {e}")
+    elif isinstance(e, requests.exceptions.ConnectionError):
+        logger.warning(f"Connection error on attempt {attempt + 1}: {e}")
+    elif isinstance(e, requests.exceptions.RequestException):
+        logger.warning(f"Request error on attempt {attempt + 1}: {e}")
+    elif isinstance(e, ValueError):
+        logger.error(f"Validation error on attempt {attempt + 1}: {e}")
+    else:
+        logger.error(f"Unexpected error on attempt {attempt + 1}: {e}")
+
+    return e
 
 
 def fetch_sec_sic_html(
@@ -155,14 +270,7 @@ def fetch_sec_sic_html(
         ConnectionError: If unable to connect after all retries
     """
     # Input validation
-    if not user_agent or not isinstance(user_agent, str):
-        raise ValueError("User agent must be a non-empty string")
-
-    if timeout <= 0 or timeout > 300:
-        raise ValueError("Timeout must be between 1 and 300 seconds")
-
-    if retries < 1 or retries > 10:
-        raise ValueError("Retries must be between 1 and 10")
+    _validate_fetch_parameters(user_agent, timeout, retries)
 
     # Validate and sanitize URL
     url = "https://www.sec.gov/search-filings/standard-industrial-classification-sic-code-list"
@@ -172,7 +280,7 @@ def fetch_sec_sic_html(
 
     # Initialize rate limiter if not provided
     if rate_limiter is None:
-        rate_limiter = RateLimiter(calls_per_second=0.5)  # Conservative rate limiting
+        rate_limiter = RateLimiter(calls_per_second=0.5)
 
     headers = {
         "User-Agent": user_agent,
@@ -213,90 +321,20 @@ def fetch_sec_sic_html(
                     url, timeout=attempt_timeout, allow_redirects=True
                 )
 
-            # Comprehensive status code handling
+            # Handle successful response
             if response.status_code == 200:
                 logger.info("Successfully downloaded SIC codes HTML")
-
-                # Validate response content
-                if not response.text or len(response.text) < 100:
-                    raise ValueError("Response content is empty or too short")
-
-                # Basic HTML validation
-                if not any(
-                    tag in response.text.lower()
-                    for tag in ["<html", "<table", "<tbody"]
-                ):
-                    raise ValueError("Response does not appear to contain valid HTML")
-
+                _validate_html_response(response.text)
                 logger.info(
                     f"Downloaded {len(response.text)} characters of HTML content"
                 )
                 return response.text
 
-            elif response.status_code == 403:
-                logger.warning(f"Access forbidden (403) - attempt {attempt + 1}")
-                if attempt < retries - 1:
-                    # For 403, use longer backoff
-                    wait_time = min(30 * (2**attempt), 300)
-                    logger.info(
-                        f"Waiting {wait_time} seconds due to access restriction"
-                    )
-                    time.sleep(wait_time)
-                last_exception = requests.exceptions.HTTPError(
-                    f"403 Forbidden: {response.text[:200]}"
-                )
-
-            elif response.status_code == 429:
-                logger.warning(f"Rate limited (429) - attempt {attempt + 1}")
-                # Extract retry-after header if available
-                retry_after = response.headers.get("Retry-After", "60")
-                try:
-                    wait_time = min(int(retry_after), 300)
-                except ValueError:
-                    wait_time = 60
-
-                if attempt < retries - 1:
-                    logger.info(f"Waiting {wait_time} seconds due to rate limiting")
-                    time.sleep(wait_time)
-                last_exception = requests.exceptions.HTTPError("429 Rate Limited")
-
-            elif response.status_code >= 500:
-                logger.warning(
-                    f"Server error ({response.status_code}) - attempt {attempt + 1}"
-                )
-                last_exception = requests.exceptions.HTTPError(
-                    f"Server error: {response.status_code}"
-                )
-
-            else:
-                logger.warning(f"Unexpected status code: {response.status_code}")
-                last_exception = requests.exceptions.HTTPError(
-                    f"HTTP {response.status_code}: {response.text[:200]}"
-                )
-
-        except TimeoutError as e:
-            logger.warning(f"Timeout error on attempt {attempt + 1}: {e}")
-            last_exception = e
-
-        except requests.exceptions.Timeout as e:
-            logger.warning(f"Request timeout on attempt {attempt + 1}: {e}")
-            last_exception = e
-
-        except requests.exceptions.ConnectionError as e:
-            logger.warning(f"Connection error on attempt {attempt + 1}: {e}")
-            last_exception = e
-
-        except requests.exceptions.RequestException as e:
-            logger.warning(f"Request error on attempt {attempt + 1}: {e}")
-            last_exception = e
-
-        except ValueError as e:
-            logger.error(f"Validation error on attempt {attempt + 1}: {e}")
-            last_exception = e
+            # Handle error status codes
+            last_exception = _handle_http_error_status(response, attempt, retries)
 
         except Exception as e:
-            logger.error(f"Unexpected error on attempt {attempt + 1}: {e}")
-            last_exception = e
+            last_exception = _handle_request_exception(e, attempt)
 
         # Exponential backoff for retries (except for last attempt)
         if attempt < retries - 1:
@@ -314,6 +352,74 @@ def fetch_sec_sic_html(
         ) from last_exception
 
     return None
+
+
+def _validate_html_file_path(html_file: str) -> Path:
+    """
+    Validate HTML file path exists and is readable.
+
+    Args:
+        html_file: Path to HTML file
+
+    Returns:
+        Path object
+
+    Raises:
+        ValueError: If file is invalid
+        FileNotFoundError: If file doesn't exist
+    """
+    if not html_file or not isinstance(html_file, str):
+        raise ValueError("HTML file path must be a non-empty string")
+
+    html_path = Path(html_file)
+
+    if not html_path.exists():
+        raise FileNotFoundError(f"HTML file not found: {html_file}")
+
+    if not html_path.is_file():
+        raise ValueError(f"Path is not a file: {html_file}")
+
+    # Check file size
+    file_size = html_path.stat().st_size
+    if file_size == 0:
+        raise ValueError(f"HTML file is empty: {html_file}")
+
+    if file_size > 50 * 1024 * 1024:  # 50MB limit
+        raise ValueError(
+            f"HTML file too large ({file_size / 1024 / 1024:.1f}MB): {html_file}"
+        )
+
+    return html_path
+
+
+def _read_html_file_with_encoding(html_file: str) -> str:
+    """
+    Read HTML file with multiple encoding attempts.
+
+    Args:
+        html_file: Path to HTML file
+
+    Returns:
+        HTML content as string
+
+    Raises:
+        ValueError: If unable to read with any encoding
+    """
+    encodings = ["utf-8", "utf-8-sig", "latin-1", "cp1252"]
+
+    for encoding in encodings:
+        try:
+            with open(html_file, "r", encoding=encoding) as f:
+                html_content = f.read()
+            logger.debug(f"Successfully read file with {encoding} encoding")
+            return html_content
+        except UnicodeDecodeError:
+            logger.debug(f"Failed to read with {encoding} encoding")
+            continue
+
+    raise ValueError(
+        f"Unable to read HTML file with any supported encoding: {html_file}"
+    )
 
 
 def parse_sic_html_file_to_csv(
@@ -336,33 +442,11 @@ def parse_sic_html_file_to_csv(
         ValueError: If file content is invalid
         PermissionError: If unable to read/write files
     """
-
-    # Input validation
-    if not html_file or not isinstance(html_file, str):
-        raise ValueError("HTML file path must be a non-empty string")
-
+    # Validate CSV output path
     if not csv_file or not isinstance(csv_file, str):
         raise ValueError("CSV file path must be a non-empty string")
 
-    html_path = Path(html_file)
     csv_path = Path(csv_file)
-
-    # Validate input file
-    if not html_path.exists():
-        raise FileNotFoundError(f"HTML file not found: {html_file}")
-
-    if not html_path.is_file():
-        raise ValueError(f"Path is not a file: {html_file}")
-
-    # Check file size
-    file_size = html_path.stat().st_size
-    if file_size == 0:
-        raise ValueError(f"HTML file is empty: {html_file}")
-
-    if file_size > 50 * 1024 * 1024:  # 50MB limit
-        raise ValueError(
-            f"HTML file too large ({file_size / 1024 / 1024:.1f}MB): {html_file}"
-        )
 
     # Validate output directory
     csv_dir = csv_path.parent
@@ -371,26 +455,13 @@ def parse_sic_html_file_to_csv(
         csv_dir.mkdir(parents=True, exist_ok=True)
 
     try:
+        # Validate HTML file
+        _validate_html_file_path(html_file)
+
         logger.info(f"Reading HTML file: {html_file}")
 
-        # Read with error handling for different encodings
-        html_content = None
-        encodings = ["utf-8", "utf-8-sig", "latin-1", "cp1252"]
-
-        for encoding in encodings:
-            try:
-                with open(html_file, "r", encoding=encoding) as f:
-                    html_content = f.read()
-                logger.debug(f"Successfully read file with {encoding} encoding")
-                break
-            except UnicodeDecodeError:
-                logger.debug(f"Failed to read with {encoding} encoding")
-                continue
-
-        if html_content is None:
-            raise ValueError(
-                f"Unable to read HTML file with any supported encoding: {html_file}"
-            )
+        # Read with encoding handling
+        html_content = _read_html_file_with_encoding(html_file)
 
         # Validate HTML content
         if len(html_content.strip()) < 10:
@@ -460,6 +531,126 @@ def parse_sic_html_to_csv(
         raise ValueError(f"Failed to parse HTML content: {e}") from e
 
 
+def _parse_html_with_beautiful_soup(html_content: str):
+    """
+    Parse HTML content using BeautifulSoup with fallback parsers.
+
+    Args:
+        html_content: HTML content to parse
+
+    Returns:
+        BeautifulSoup object
+
+    Raises:
+        ImportError: If BeautifulSoup not available
+    """
+    from bs4 import BeautifulSoup, FeatureNotFound
+
+    parsers = ["lxml", "html.parser", "html5lib"]
+    soup = None
+
+    for parser in parsers:
+        try:
+            soup = BeautifulSoup(html_content, parser)
+            logger.debug(f"Successfully parsed HTML with {parser}")
+            break
+        except FeatureNotFound:
+            logger.debug(f"Parser {parser} not available")
+            continue
+        except Exception as e:
+            logger.debug(f"Parser {parser} failed: {e}")
+            continue
+
+    if soup is None:
+        soup = BeautifulSoup(html_content, "html.parser")  # Fallback
+
+    return soup
+
+
+def _find_data_table(soup):
+    """
+    Find the main data table in parsed HTML.
+
+    Args:
+        soup: BeautifulSoup object
+
+    Returns:
+        Table element or None
+
+    Raises:
+        ValueError: If no table found
+    """
+    table_selectors = [
+        "table",
+        ".table",
+        "#sic-table",
+        "table.data",
+        'table[class*="sic"]',
+    ]
+
+    for selector in table_selectors:
+        tables = soup.select(selector)
+        if tables:
+            # Find the largest table (likely the data table)
+            table = max(tables, key=lambda t: len(t.find_all("tr")))
+            logger.debug(f"Found table using selector: {selector}")
+            return table
+
+    logger.warning("No table found in HTML content")
+    raise ValueError("No table found in HTML content")
+
+
+def _extract_cell_data(cells: list) -> list:
+    """
+    Extract and clean cell data from table cells.
+
+    Args:
+        cells: List of table cell elements
+
+    Returns:
+        List of cleaned cell text
+    """
+    cell_data = []
+    for cell in cells[:3]:  # Only take first 3 cells
+        text = cell.get_text(strip=True)
+        # Clean up text
+        text = re.sub(r"\s+", " ", text)
+        text = text.replace("\u00a0", " ")  # Replace non-breaking spaces
+        cell_data.append(text)
+    return cell_data
+
+
+def _is_valid_sic_row(cell_data: list, row_num: int) -> bool:
+    """
+    Validate if a row contains valid SIC data.
+
+    Args:
+        cell_data: List of cell text
+        row_num: Row number for logging
+
+    Returns:
+        bool: True if valid, False otherwise
+    """
+    sic_code = cell_data[0]
+
+    # Skip header row
+    if sic_code.upper() in ["SIC CODE", "SIC", "CODE"]:
+        logger.debug(f"Skipping header row {row_num}")
+        return False
+
+    # Validate SIC code format (4 digits)
+    if not re.match(r"^\d{4}$", sic_code):
+        logger.debug(f"Skipping row {row_num}: invalid SIC code format '{sic_code}'")
+        return False
+
+    # Validate description is not empty
+    if not cell_data[2] or len(cell_data[2].strip()) < 3:
+        logger.debug(f"Skipping row {row_num}: empty or too short description")
+        return False
+
+    return True
+
+
 def parse_sic_html_beautiful_soup(html_content: str, csv_file: str) -> int:
     """
     Parse HTML using BeautifulSoup with comprehensive error handling and validation
@@ -476,50 +667,13 @@ def parse_sic_html_beautiful_soup(html_content: str, csv_file: str) -> int:
         ValueError: If parsing fails or no valid data found
     """
     try:
-        from bs4 import BeautifulSoup, FeatureNotFound
-
         logger.debug("Parsing HTML with BeautifulSoup")
 
-        # Try different parsers in order of preference
-        parsers = ["lxml", "html.parser", "html5lib"]
-        soup = None
+        # Parse HTML with BeautifulSoup
+        soup = _parse_html_with_beautiful_soup(html_content)
 
-        for parser in parsers:
-            try:
-                soup = BeautifulSoup(html_content, parser)
-                logger.debug(f"Successfully parsed HTML with {parser}")
-                break
-            except FeatureNotFound:
-                logger.debug(f"Parser {parser} not available")
-                continue
-            except Exception as e:
-                logger.debug(f"Parser {parser} failed: {e}")
-                continue
-
-        if soup is None:
-            soup = BeautifulSoup(html_content, "html.parser")  # Fallback
-
-        # Find tables with multiple strategies
-        table = None
-        table_selectors = [
-            "table",
-            ".table",
-            "#sic-table",
-            "table.data",
-            'table[class*="sic"]',
-        ]
-
-        for selector in table_selectors:
-            tables = soup.select(selector)
-            if tables:
-                # Find the largest table (likely the data table)
-                table = max(tables, key=lambda t: len(t.find_all("tr")))
-                logger.debug(f"Found table using selector: {selector}")
-                break
-
-        if not table:
-            logger.warning("No table found in HTML content")
-            raise ValueError("No table found in HTML content")
+        # Find the data table
+        table = _find_data_table(soup)
 
         # Extract all rows
         rows = table.find_all("tr")
@@ -541,32 +695,10 @@ def parse_sic_html_beautiful_soup(html_content: str, csv_file: str) -> int:
                     continue
 
                 # Extract cell data with cleaning
-                cell_data = []
-                for cell in cells[:3]:  # Only take first 3 cells
-                    text = cell.get_text(strip=True)
-                    # Clean up text
-                    text = re.sub(r"\s+", " ", text)
-                    text = text.replace("\u00a0", " ")  # Replace non-breaking spaces
-                    cell_data.append(text)
+                cell_data = _extract_cell_data(cells)
 
-                # Validate SIC code format
-                sic_code = cell_data[0]
-
-                # Skip header row
-                if sic_code.upper() in ["SIC CODE", "SIC", "CODE"]:
-                    logger.debug(f"Skipping header row {i}")
-                    continue
-
-                # Validate SIC code format (4 digits)
-                if not re.match(r"^\d{4}$", sic_code):
-                    logger.debug(
-                        f"Skipping row {i}: invalid SIC code format '{sic_code}'"
-                    )
-                    continue
-
-                # Validate description is not empty
-                if not cell_data[2] or len(cell_data[2].strip()) < 3:
-                    logger.debug(f"Skipping row {i}: empty or too short description")
+                # Validate row data
+                if not _is_valid_sic_row(cell_data, i):
                     continue
 
                 # Create validated SIC entry
@@ -610,6 +742,86 @@ def parse_sic_html_beautiful_soup(html_content: str, csv_file: str) -> int:
         raise ValueError(f"BeautifulSoup parsing failed: {e}") from e
 
 
+def _clean_html_content(html_content: str) -> str:
+    """
+    Remove comments and script/style tags from HTML.
+
+    Args:
+        html_content: Raw HTML content
+
+    Returns:
+        Cleaned HTML content
+    """
+    # Remove HTML comments
+    cleaned = re.sub(r"<!--.*?-->", "", html_content, flags=re.DOTALL)
+    # Remove script/style tags and content
+    cleaned = re.sub(
+        r"<(script|style).*?</\1>",
+        "",
+        cleaned,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    return cleaned
+
+
+def _extract_regex_cell_data(row_html: str) -> Optional[list]:
+    """
+    Extract cell data from table row HTML using regex.
+
+    Args:
+        row_html: HTML content of a single row
+
+    Returns:
+        List of cell data or None if insufficient cells
+    """
+    # Extract cell content
+    cell_pattern = r"<t[dh][^>]*>(.*?)</t[dh]>"
+    cells = re.findall(cell_pattern, row_html, re.DOTALL | re.IGNORECASE)
+
+    if len(cells) < 3:
+        return None
+
+    # Clean cell content
+    cell_data = []
+    for cell in cells[:3]:
+        # Remove HTML tags
+        text = re.sub(r"<[^>]+>", "", cell)
+        # Decode HTML entities
+        text = unescape(text)
+        # Clean whitespace
+        text = re.sub(r"\s+", " ", text.strip())
+        cell_data.append(text)
+
+    return cell_data
+
+
+def _is_valid_regex_sic_row(cell_data: list) -> bool:
+    """
+    Validate SIC row data extracted via regex.
+
+    Args:
+        cell_data: List of cell text
+
+    Returns:
+        bool: True if valid, False otherwise
+    """
+    sic_code = cell_data[0]
+
+    # Skip header row
+    if sic_code.upper() in ["SIC CODE", "SIC", "CODE"]:
+        return False
+
+    # Validate SIC code
+    if not re.match(r"^\d{4}$", sic_code):
+        return False
+
+    # Validate description
+    if not cell_data[2] or len(cell_data[2].strip()) < 3:
+        return False
+
+    return True
+
+
 def parse_sic_html_regex(html_content: str, csv_file: str) -> int:
     """
     Parse HTML using regex patterns as fallback method
@@ -627,14 +839,8 @@ def parse_sic_html_regex(html_content: str, csv_file: str) -> int:
     logger.debug("Parsing HTML with regex patterns")
 
     try:
-        # Remove HTML comments and script/style content
-        cleaned_html = re.sub(r"<!--.*?-->", "", html_content, flags=re.DOTALL)
-        cleaned_html = re.sub(
-            r"<(script|style).*?</\1>",
-            "",
-            cleaned_html,
-            flags=re.DOTALL | re.IGNORECASE,
-        )
+        # Clean HTML content
+        cleaned_html = _clean_html_content(html_content)
 
         # Extract table rows using regex
         row_pattern = r"<tr[^>]*>(.*?)</tr>"
@@ -647,36 +853,14 @@ def parse_sic_html_regex(html_content: str, csv_file: str) -> int:
 
         for i, row_html in enumerate(rows):
             try:
-                # Extract cell content
-                cell_pattern = r"<t[dh][^>]*>(.*?)</t[dh]>"
-                cells = re.findall(cell_pattern, row_html, re.DOTALL | re.IGNORECASE)
+                # Extract cell data
+                cell_data = _extract_regex_cell_data(row_html)
 
-                if len(cells) < 3:
+                if cell_data is None:
                     continue
 
-                # Clean cell content
-                cell_data = []
-                for cell in cells[:3]:
-                    # Remove HTML tags
-                    text = re.sub(r"<[^>]+>", "", cell)
-                    # Decode HTML entities
-                    text = unescape(text)
-                    # Clean whitespace
-                    text = re.sub(r"\s+", " ", text.strip())
-                    cell_data.append(text)
-
-                sic_code = cell_data[0]
-
-                # Skip header row
-                if sic_code.upper() in ["SIC CODE", "SIC", "CODE"]:
-                    continue
-
-                # Validate SIC code
-                if not re.match(r"^\d{4}$", sic_code):
-                    continue
-
-                # Validate description
-                if not cell_data[2] or len(cell_data[2].strip()) < 3:
+                # Validate row data
+                if not _is_valid_regex_sic_row(cell_data):
                     continue
 
                 # Create validated entry
@@ -765,6 +949,31 @@ def write_sic_entries_to_csv(sic_entries: list, csv_file: str) -> None:
         raise ValueError(f"Failed to write CSV file: {e}") from e
 
 
+def _save_html_source(html_content: str, csv_file: str) -> None:
+    """
+    Save HTML source to file for debugging.
+
+    Args:
+        html_content: HTML content to save
+        csv_file: CSV file path (used to derive HTML filename)
+    """
+    html_file = csv_file.replace(".csv", "_source.html")
+    try:
+        logger.info(f"Saving HTML source to: {html_file}")
+
+        # Ensure directory exists
+        Path(html_file).parent.mkdir(parents=True, exist_ok=True)
+
+        with open(html_file, "w", encoding="utf-8") as f:
+            f.write(html_content)
+
+        logger.info(f"HTML source saved to: {html_file}")
+
+    except Exception as e:
+        logger.warning(f"Could not save HTML file: {e}")
+        # Don't fail the entire process for this
+
+
 def download_and_parse_sic_codes(
     csv_file: str,
     user_agent: Optional[str] = None,
@@ -794,7 +1003,6 @@ def download_and_parse_sic_codes(
         ConnectionError: If unable to download data
         PermissionError: If unable to write files
     """
-
     # Input validation
     if not csv_file or not isinstance(csv_file, str):
         raise ValueError("CSV file path must be a non-empty string")
@@ -808,56 +1016,240 @@ def download_and_parse_sic_codes(
 
     logger.info(f"Starting download and parse process for {csv_file}")
 
-    try:
-        # Download HTML content with retries and error handling
-        logger.info("Downloading HTML content from SEC.gov...")
-        html_content = fetch_sec_sic_html(
-            user_agent=user_agent,
-            timeout=timeout,
-            retries=retries,
-            rate_limiter=rate_limiter,
+    # Download HTML content with retries and error handling
+    logger.info("Downloading HTML content from SEC.gov...")
+    html_content = fetch_sec_sic_html(
+        user_agent=user_agent,
+        timeout=timeout,
+        retries=retries,
+        rate_limiter=rate_limiter,
+    )
+
+    if not html_content:
+        raise ConnectionError("Failed to download HTML content")
+
+    logger.info(f"Downloaded {len(html_content)} characters of HTML content")
+
+    # Optionally save HTML file for debugging
+    if save_html:
+        _save_html_source(html_content, csv_file)
+
+    # Parse HTML content to CSV
+    logger.info(f"Parsing HTML content using {parse_mode.value} mode")
+    count = parse_sic_html_to_csv(html_content, csv_file, parse_mode)
+
+    if count == 0:
+        raise ValueError("No SIC codes were successfully parsed")
+
+    logger.info(f"Successfully processed {count} SIC codes")
+    return count
+
+
+def _validate_csv_file_exists(csv_path: Path, validation_stats: Dict[str, Any]) -> bool:
+    """
+    Validate CSV file exists and is readable.
+
+    Args:
+        csv_path: Path to CSV file
+        validation_stats: Stats dictionary to update
+
+    Returns:
+        bool: True if file exists and is valid, False otherwise
+    """
+    if not csv_path.exists():
+        raise FileNotFoundError(f"CSV file not found: {csv_path}")
+
+    if not csv_path.is_file():
+        raise ValueError(f"Path is not a file: {csv_path}")
+
+    validation_stats["file_size_bytes"] = csv_path.stat().st_size
+
+    if validation_stats["file_size_bytes"] == 0:
+        validation_stats["errors"].append("CSV file is empty")
+        return False
+
+    return True
+
+
+def _read_csv_with_encoding(
+    csv_file: str, validation_stats: Dict[str, Any]
+) -> Optional[list]:
+    """
+    Read CSV file trying multiple encodings.
+
+    Args:
+        csv_file: Path to CSV file
+        validation_stats: Stats dictionary to update
+
+    Returns:
+        List of rows or None if unable to read
+    """
+    encodings = ["utf-8", "utf-8-sig", "latin-1", "cp1252"]
+
+    for encoding in encodings:
+        try:
+            with open(csv_file, "r", encoding=encoding, newline="") as f:
+                reader = csv.reader(f)
+                rows = list(reader)
+            return rows
+        except UnicodeDecodeError:
+            validation_stats["encoding_issues"] += 1
+            continue
+
+    return None
+
+
+def _validate_csv_headers(rows: list, validation_stats: Dict[str, Any]) -> None:
+    """
+    Validate CSV headers match expected format.
+
+    Args:
+        rows: List of CSV rows
+        validation_stats: Stats dictionary to update
+    """
+    if not rows[0]:
+        return
+
+    expected_headers = ["SIC_Code", "Office", "Industry_Title"]
+    actual_headers = rows[0]
+
+    if len(actual_headers) != len(expected_headers):
+        validation_stats["errors"].append(
+            f"Wrong number of columns: expected {len(expected_headers)}, got {len(actual_headers)}"
         )
 
-        if not html_content:
-            raise ConnectionError("Failed to download HTML content")
+    for i, expected in enumerate(expected_headers):
+        if i < len(actual_headers) and actual_headers[i] != expected:
+            validation_stats["errors"].append(
+                f"Wrong header at column {i}: expected '{expected}', got '{actual_headers[i]}'"
+            )
 
-        logger.info(f"Downloaded {len(html_content)} characters of HTML content")
 
-        # Optionally save HTML file for debugging
-        if save_html:
-            html_file = csv_file.replace(".csv", "_source.html")
-            try:
-                logger.info(f"Saving HTML source to: {html_file}")
+def _validate_sic_code_row(
+    row: list, row_num: int, seen_sic_codes: set, validation_stats: Dict[str, Any]
+) -> None:
+    """
+    Validate a single data row from CSV.
 
-                # Ensure directory exists
-                Path(html_file).parent.mkdir(parents=True, exist_ok=True)
+    Args:
+        row: CSV row data
+        row_num: Row number for error reporting
+        seen_sic_codes: Set of already seen SIC codes
+        validation_stats: Stats dictionary to update
+    """
+    if len(row) < 3:
+        validation_stats["errors"].append(
+            f"Row {row_num}: insufficient columns ({len(row)})"
+        )
+        return
 
-                with open(html_file, "w", encoding="utf-8") as f:
-                    f.write(html_content)
+    sic_code = row[0].strip()
+    office = row[1].strip()
+    description = row[2].strip()
 
-                logger.info(f"HTML source saved to: {html_file}")
+    # Validate SIC code format
+    if re.match(r"^\d{4}$", sic_code):
+        validation_stats["valid_sic_codes"] += 1
 
-            except Exception as e:
-                logger.warning(f"Could not save HTML file: {e}")
-                # Don't fail the entire process for this
+        # Check for duplicates
+        if sic_code in seen_sic_codes:
+            validation_stats["duplicate_sic_codes"] += 1
+            validation_stats["errors"].append(
+                f"Row {row_num}: duplicate SIC code {sic_code}"
+            )
+        else:
+            seen_sic_codes.add(sic_code)
+    else:
+        validation_stats["invalid_sic_codes"] += 1
+        validation_stats["errors"].append(
+            f"Row {row_num}: invalid SIC code format '{sic_code}'"
+        )
 
-        # Parse HTML content to CSV
-        logger.info(f"Parsing HTML content using {parse_mode.value} mode")
-        count = parse_sic_html_to_csv(html_content, csv_file, parse_mode)
+    # Check for empty descriptions
+    if not description or len(description) < 3:
+        validation_stats["empty_descriptions"] += 1
+        validation_stats["errors"].append(
+            f"Row {row_num}: empty or too short description"
+        )
 
-        if count == 0:
-            raise ValueError("No SIC codes were successfully parsed")
+    # Store sample rows
+    if len(validation_stats["sample_rows"]) < 5:
+        validation_stats["sample_rows"].append(
+            {
+                "row_number": row_num,
+                "sic_code": sic_code,
+                "office": office[:50] + "..." if len(office) > 50 else office,
+                "description": (
+                    description[:50] + "..." if len(description) > 50 else description
+                ),
+            }
+        )
 
-        logger.info(f"Successfully processed {count} SIC codes")
-        return count
 
-    except ConnectionError:
-        raise
-    except ValueError:
-        raise
-    except Exception as e:
-        logger.error(f"Error in download and parse process: {e}")
-        raise ValueError(f"Download and parse failed: {e}") from e
+def _log_validation_results(validation_stats: Dict[str, Any], is_valid: bool) -> None:
+    """
+    Log and print validation results.
+
+    Args:
+        validation_stats: Validation statistics
+        is_valid: Whether validation passed
+    """
+    # Log validation results
+    logger.info("CSV Validation Results:")
+    logger.info(f"  Total rows: {validation_stats['total_rows']}")
+    logger.info(f"  Data rows: {validation_stats['data_rows']}")
+    logger.info(f"  Valid SIC codes: {validation_stats['valid_sic_codes']}")
+    logger.info(f"  Invalid SIC codes: {validation_stats['invalid_sic_codes']}")
+    logger.info(f"  Empty descriptions: {validation_stats['empty_descriptions']}")
+    logger.info(f"  Duplicate codes: {validation_stats['duplicate_sic_codes']}")
+    logger.info(f"  File size: {validation_stats['file_size_bytes']} bytes")
+    logger.info(f"  Validation passed: {is_valid}")
+
+    if validation_stats["errors"]:
+        logger.warning(f"Validation errors ({len(validation_stats['errors'])})")
+        for error in validation_stats["errors"][:10]:  # Show first 10 errors
+            logger.warning(f"    {error}")
+
+    # Print summary to console
+    print("\n📊 CSV Validation Results:")
+    print(f"   Total rows: {validation_stats['total_rows']}")
+    print(f"   Data rows: {validation_stats['data_rows']}")
+    print(f"   Valid SIC codes: {validation_stats['valid_sic_codes']}")
+    print(f"   File size: {validation_stats['file_size_bytes']:,} bytes")
+
+    if validation_stats["sample_rows"]:
+        print("\n📋 Sample data rows:")
+        for sample in validation_stats["sample_rows"]:
+            print(f"   {sample['sic_code']}: {sample['description']}")
+
+    if validation_stats["errors"]:
+        print(f"\n⚠️  Validation issues found ({len(validation_stats['errors'])})")
+        for error in validation_stats["errors"][:5]:  # Show first 5 errors
+            print(f"   {error}")
+
+    if is_valid:
+        print("✅ CSV validation passed")
+    else:
+        print("❌ CSV validation failed")
+
+
+def _determine_validation_passed(validation_stats: Dict[str, Any]) -> bool:
+    """
+    Determine if CSV validation passed based on stats.
+
+    Args:
+        validation_stats: Validation statistics
+
+    Returns:
+        bool: True if validation passed
+    """
+    return (
+        validation_stats["total_rows"] > 1
+        and validation_stats["valid_sic_codes"] > 0
+        and validation_stats["invalid_sic_codes"] == 0
+        and validation_stats["empty_descriptions"] == 0
+        and len(validation_stats["errors"]) == 0
+    )
 
 
 def validate_csv_output(csv_file: str) -> Tuple[bool, Dict[str, Any]]:
@@ -873,7 +1265,6 @@ def validate_csv_output(csv_file: str) -> Tuple[bool, Dict[str, Any]]:
     Raises:
         FileNotFoundError: If CSV file doesn't exist
     """
-
     validation_stats = {
         "total_rows": 0,
         "data_rows": 0,
@@ -890,36 +1281,16 @@ def validate_csv_output(csv_file: str) -> Tuple[bool, Dict[str, Any]]:
     try:
         csv_path = Path(csv_file)
 
-        if not csv_path.exists():
-            raise FileNotFoundError(f"CSV file not found: {csv_file}")
-
-        if not csv_path.is_file():
-            raise ValueError(f"Path is not a file: {csv_file}")
-
-        validation_stats["file_size_bytes"] = csv_path.stat().st_size
-
-        if validation_stats["file_size_bytes"] == 0:
-            validation_stats["errors"].append("CSV file is empty")
+        # Validate file exists
+        if not _validate_csv_file_exists(csv_path, validation_stats):
             return False, validation_stats
 
         logger.info(f"Validating CSV file: {csv_file}")
 
-        # Try different encodings
-        content = None
-        encodings = ["utf-8", "utf-8-sig", "latin-1", "cp1252"]
+        # Read CSV with encoding handling
+        rows = _read_csv_with_encoding(csv_file, validation_stats)
 
-        for encoding in encodings:
-            try:
-                with open(csv_file, "r", encoding=encoding, newline="") as f:
-                    reader = csv.reader(f)
-                    rows = list(reader)
-                content = rows
-                break
-            except UnicodeDecodeError:
-                validation_stats["encoding_issues"] += 1
-                continue
-
-        if content is None:
+        if rows is None:
             validation_stats["errors"].append(
                 "Unable to read CSV file with any encoding"
             )
@@ -931,123 +1302,21 @@ def validate_csv_output(csv_file: str) -> Tuple[bool, Dict[str, Any]]:
             validation_stats["errors"].append("CSV file contains no rows")
             return False, validation_stats
 
-        # Validate header
-        if rows[0]:
-            expected_headers = ["SIC_Code", "Office", "Industry_Title"]
-            actual_headers = rows[0]
-
-            if len(actual_headers) != len(expected_headers):
-                validation_stats["errors"].append(
-                    f"Wrong number of columns: expected {len(expected_headers)}, got {len(actual_headers)}"
-                )
-
-            for i, expected in enumerate(expected_headers):
-                if i < len(actual_headers) and actual_headers[i] != expected:
-                    validation_stats["errors"].append(
-                        f"Wrong header at column {i}: expected '{expected}', got '{actual_headers[i]}'"
-                    )
+        # Validate headers
+        _validate_csv_headers(rows, validation_stats)
 
         # Validate data rows
         seen_sic_codes = set()
         validation_stats["data_rows"] = max(0, validation_stats["total_rows"] - 1)
 
         for i, row in enumerate(rows[1:], 1):  # Skip header
-            if len(row) < 3:
-                validation_stats["errors"].append(
-                    f"Row {i}: insufficient columns ({len(row)})"
-                )
-                continue
-
-            sic_code = row[0].strip()
-            office = row[1].strip()
-            description = row[2].strip()
-
-            # Validate SIC code
-            if re.match(r"^\d{4}$", sic_code):
-                validation_stats["valid_sic_codes"] += 1
-
-                # Check for duplicates
-                if sic_code in seen_sic_codes:
-                    validation_stats["duplicate_sic_codes"] += 1
-                    validation_stats["errors"].append(
-                        f"Row {i}: duplicate SIC code {sic_code}"
-                    )
-                else:
-                    seen_sic_codes.add(sic_code)
-            else:
-                validation_stats["invalid_sic_codes"] += 1
-                validation_stats["errors"].append(
-                    f"Row {i}: invalid SIC code format '{sic_code}'"
-                )
-
-            # Check for empty descriptions
-            if not description or len(description) < 3:
-                validation_stats["empty_descriptions"] += 1
-                validation_stats["errors"].append(
-                    f"Row {i}: empty or too short description"
-                )
-
-            # Store sample rows
-            if len(validation_stats["sample_rows"]) < 5:
-                validation_stats["sample_rows"].append(
-                    {
-                        "row_number": i,
-                        "sic_code": sic_code,
-                        "office": office[:50] + "..." if len(office) > 50 else office,
-                        "description": (
-                            description[:50] + "..."
-                            if len(description) > 50
-                            else description
-                        ),
-                    }
-                )
+            _validate_sic_code_row(row, i, seen_sic_codes, validation_stats)
 
         # Determine if validation passed
-        is_valid = (
-            validation_stats["total_rows"] > 1
-            and validation_stats["valid_sic_codes"] > 0
-            and validation_stats["invalid_sic_codes"] == 0
-            and validation_stats["empty_descriptions"] == 0
-            and len(validation_stats["errors"]) == 0
-        )
+        is_valid = _determine_validation_passed(validation_stats)
 
-        # Log validation results
-        logger.info("CSV Validation Results:")
-        logger.info(f"  Total rows: {validation_stats['total_rows']}")
-        logger.info(f"  Data rows: {validation_stats['data_rows']}")
-        logger.info(f"  Valid SIC codes: {validation_stats['valid_sic_codes']}")
-        logger.info(f"  Invalid SIC codes: {validation_stats['invalid_sic_codes']}")
-        logger.info(f"  Empty descriptions: {validation_stats['empty_descriptions']}")
-        logger.info(f"  Duplicate codes: {validation_stats['duplicate_sic_codes']}")
-        logger.info(f"  File size: {validation_stats['file_size_bytes']} bytes")
-        logger.info(f"  Validation passed: {is_valid}")
-
-        if validation_stats["errors"]:
-            logger.warning(f"Validation errors ({len(validation_stats['errors'])})")
-            for error in validation_stats["errors"][:10]:  # Show first 10 errors
-                logger.warning(f"    {error}")
-
-        # Print summary to console
-        print("\n📊 CSV Validation Results:")
-        print(f"   Total rows: {validation_stats['total_rows']}")
-        print(f"   Data rows: {validation_stats['data_rows']}")
-        print(f"   Valid SIC codes: {validation_stats['valid_sic_codes']}")
-        print(f"   File size: {validation_stats['file_size_bytes']:,} bytes")
-
-        if validation_stats["sample_rows"]:
-            print("\n📋 Sample data rows:")
-            for sample in validation_stats["sample_rows"]:
-                print(f"   {sample['sic_code']}: {sample['description']}")
-
-        if validation_stats["errors"]:
-            print(f"\n⚠️  Validation issues found ({len(validation_stats['errors'])})")
-            for error in validation_stats["errors"][:5]:  # Show first 5 errors
-                print(f"   {error}")
-
-        if is_valid:
-            print("✅ CSV validation passed")
-        else:
-            print("❌ CSV validation failed")
+        # Log and print results
+        _log_validation_results(validation_stats, is_valid)
 
         return is_valid, validation_stats
 
@@ -1057,6 +1326,137 @@ def validate_csv_output(csv_file: str) -> Tuple[bool, Dict[str, Any]]:
         logger.error(f"Error validating CSV: {e}")
         validation_stats["errors"].append(f"Validation error: {e}")
         return False, validation_stats
+
+
+def _configure_logging(args) -> None:
+    """
+    Configure logging based on command-line arguments.
+
+    Args:
+        args: Parsed command-line arguments
+    """
+    # Configure logging level
+    if args.verbose:
+        logging.getLogger().setLevel(logging.DEBUG)
+        logger.debug("Verbose logging enabled")
+
+    # Configure log file
+    if args.log_file:
+        # Remove existing file handler and add new one
+        logger.handlers = [
+            h for h in logger.handlers if not isinstance(h, logging.FileHandler)
+        ]
+        file_handler = logging.FileHandler(args.log_file)
+        file_handler.setFormatter(
+            logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+        )
+        logger.addHandler(file_handler)
+
+
+def _test_connection(args) -> None:
+    """
+    Test connection to SEC.gov.
+
+    Args:
+        args: Parsed command-line arguments
+
+    Exits:
+        System exit with code 1 on failure
+    """
+    logger.info("Testing connection to SEC.gov...")
+    rate_limiter = RateLimiter(calls_per_second=args.rate_limit)
+
+    try:
+        html_content = fetch_sec_sic_html(
+            user_agent=args.user_agent,
+            timeout=args.timeout,
+            retries=1,
+            rate_limiter=rate_limiter,
+        )
+        if html_content:
+            logger.info("✅ Connection test successful!")
+            logger.info(f"Retrieved {len(html_content)} characters")
+            print("✅ Connection to SEC.gov is working")
+        else:
+            logger.error("❌ Connection test failed")
+            print("❌ Unable to connect to SEC.gov")
+            sys.exit(1)
+    except Exception as e:
+        logger.error(f"Connection test failed: {e}")
+        print(f"❌ Connection test failed: {e}")
+        sys.exit(1)
+
+
+def _parse_legacy_mode(args) -> None:
+    """
+    Parse existing HTML file (legacy mode).
+
+    Args:
+        args: Parsed command-line arguments
+
+    Exits:
+        System exit with code 1 on failure
+    """
+    logger.info(f"Legacy mode: parsing existing HTML file {args.input}")
+
+    try:
+        count = parse_sic_html_file_to_csv(
+            args.input, args.output_file, args.parse_mode
+        )
+
+        if count > 0:
+            validate_csv_output(args.output_file)
+            logger.info(f"✅ Success! {count} SIC codes written to {args.output_file}")
+            print(f"✅ Success! {count} SIC codes written to {args.output_file}")
+        else:
+            logger.error("❌ Failed to parse any SIC codes")
+            print("❌ Failed to parse any SIC codes")
+            sys.exit(1)
+
+    except Exception as e:
+        logger.error(f"Error in legacy mode: {e}")
+        print(f"❌ Error: {e}")
+        sys.exit(1)
+
+
+def _download_and_parse_mode(args) -> None:
+    """
+    Download and parse mode (standard operation).
+
+    Args:
+        args: Parsed command-line arguments
+
+    Exits:
+        System exit with code 1 on failure
+    """
+    logger.info("Downloading and parsing SIC codes from SEC.gov...")
+
+    try:
+        rate_limiter = RateLimiter(calls_per_second=args.rate_limit)
+
+        count = download_and_parse_sic_codes(
+            csv_file=args.output_file,
+            user_agent=args.user_agent,
+            save_html=args.save_html,
+            timeout=args.timeout,
+            retries=args.retries,
+            parse_mode=args.parse_mode,
+            rate_limiter=rate_limiter,
+        )
+
+        if count > 0:
+            validate_csv_output(args.output_file)
+            logger.info(f"✅ Success! {count} SIC codes written to {args.output_file}")
+            print(f"✅ Success! {count} SIC codes written to {args.output_file}")
+        else:
+            logger.error("❌ Failed to parse any SIC codes")
+            print("❌ Failed to parse any SIC codes")
+            sys.exit(1)
+
+    except Exception as e:
+        logger.error(f"Error downloading and parsing: {e}")
+        print(f"❌ Error: {e}")
+        sys.exit(1)
 
 
 def main() -> None:
@@ -1124,49 +1524,14 @@ Examples:
 
     args = parser.parse_args()
 
-    # Configure logging level
-    if args.verbose:
-        logging.getLogger().setLevel(logging.DEBUG)
-        logger.debug("Verbose logging enabled")
-
-    # Configure log file
-    if args.log_file:
-        # Remove existing file handler and add new one
-        logger.handlers = [
-            h for h in logger.handlers if not isinstance(h, logging.FileHandler)
-        ]
-        file_handler = logging.FileHandler(args.log_file)
-        file_handler.setFormatter(
-            logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
-        )
-        logger.addHandler(file_handler)
+    # Configure logging
+    _configure_logging(args)
 
     try:
         # Test connection mode
         if args.test_connection:
-            logger.info("Testing connection to SEC.gov...")
-            rate_limiter = RateLimiter(calls_per_second=args.rate_limit)
-
-            try:
-                html_content = fetch_sec_sic_html(
-                    user_agent=args.user_agent,
-                    timeout=args.timeout,
-                    retries=1,
-                    rate_limiter=rate_limiter,
-                )
-                if html_content:
-                    logger.info("✅ Connection test successful!")
-                    logger.info(f"Retrieved {len(html_content)} characters")
-                    print("✅ Connection to SEC.gov is working")
-                    return
-                else:
-                    logger.error("❌ Connection test failed")
-                    print("❌ Unable to connect to SEC.gov")
-                    sys.exit(1)
-            except Exception as e:
-                logger.error(f"Connection test failed: {e}")
-                print(f"❌ Connection test failed: {e}")
-                sys.exit(1)
+            _test_connection(args)
+            return
 
         # Validate required arguments
         if not args.output_file:
@@ -1175,65 +1540,10 @@ Examples:
 
         # Legacy mode: parse existing HTML file
         if args.input:
-            logger.info(f"Legacy mode: parsing existing HTML file {args.input}")
-
-            try:
-                count = parse_sic_html_file_to_csv(
-                    args.input, args.output_file, args.parse_mode
-                )
-
-                if count > 0:
-                    validate_csv_output(args.output_file)
-                    logger.info(
-                        f"✅ Success! {count} SIC codes written to {args.output_file}"
-                    )
-                    print(
-                        f"✅ Success! {count} SIC codes written to {args.output_file}"
-                    )
-                else:
-                    logger.error("❌ Failed to parse any SIC codes")
-                    print("❌ Failed to parse any SIC codes")
-                    sys.exit(1)
-
-            except Exception as e:
-                logger.error(f"Error in legacy mode: {e}")
-                print(f"❌ Error: {e}")
-                sys.exit(1)
-
+            _parse_legacy_mode(args)
         # New mode: download and parse
         else:
-            logger.info("Downloading and parsing SIC codes from SEC.gov...")
-
-            try:
-                rate_limiter = RateLimiter(calls_per_second=args.rate_limit)
-
-                count = download_and_parse_sic_codes(
-                    csv_file=args.output_file,
-                    user_agent=args.user_agent,
-                    save_html=args.save_html,
-                    timeout=args.timeout,
-                    retries=args.retries,
-                    parse_mode=args.parse_mode,
-                    rate_limiter=rate_limiter,
-                )
-
-                if count > 0:
-                    validate_csv_output(args.output_file)
-                    logger.info(
-                        f"✅ Success! {count} SIC codes written to {args.output_file}"
-                    )
-                    print(
-                        f"✅ Success! {count} SIC codes written to {args.output_file}"
-                    )
-                else:
-                    logger.error("❌ Failed to parse any SIC codes")
-                    print("❌ Failed to parse any SIC codes")
-                    sys.exit(1)
-
-            except Exception as e:
-                logger.error(f"Error downloading and parsing: {e}")
-                print(f"❌ Error: {e}")
-                sys.exit(1)
+            _download_and_parse_mode(args)
 
     except KeyboardInterrupt:
         logger.info("Operation cancelled by user")

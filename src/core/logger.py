@@ -224,7 +224,7 @@ class LogContext:
             handler.addFilter(self.filter)
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, _exc_tb):
         """Remove context filter from all handlers."""
         for handler in self.logger.handlers:
             handler.removeFilter(self.filter)

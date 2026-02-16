@@ -110,6 +110,88 @@ class LoggingMigrationHelper:
 
         return "\n".join(report)
 
+    def _add_import_suggestions(self, suggestions: list, component_type: str):
+        """Add import change suggestions.
+
+        Args:
+            suggestions: List to append suggestions to
+            component_type: Component type for logger
+        """
+        suggestions.append("1. IMPORT CHANGES:")
+        suggestions.append("   Replace:")
+        suggestions.append("   import logging")
+        suggestions.append("   ")
+        suggestions.append("   With:")
+        if component_type:
+            suggestions.append(f"   from src.core import get_{component_type}_logger")
+        else:
+            suggestions.append("   from src.core import get_logger")
+        suggestions.append("")
+
+    def _add_logger_init_suggestions(
+        self, suggestions: list, patterns: dict, component_type: str, file_path: Path
+    ):
+        """Add logger initialization suggestions.
+
+        Args:
+            suggestions: List to append suggestions to
+            patterns: Dictionary of found patterns
+            component_type: Component type for logger
+            file_path: Path to the file
+        """
+        suggestions.append("2. LOGGER INITIALIZATION:")
+        suggestions.append("   Replace:")
+        if "get_logger" in patterns:
+            suggestions.append("   logger = logging.getLogger(__name__)")
+        if "basic_config" in patterns:
+            suggestions.append("   logging.basicConfig(...)")
+        suggestions.append("   ")
+        suggestions.append("   With:")
+        if component_type:
+            module_name = file_path.stem
+            suggestions.append(
+                f"   logger = get_{component_type}_logger('{module_name}')"
+            )
+        else:
+            suggestions.append("   logger = get_logger(__name__)")
+        suggestions.append("")
+
+    def _add_handler_removal_suggestions(self, suggestions: list, patterns: dict):
+        """Add handler removal suggestions.
+
+        Args:
+            suggestions: List to append suggestions to
+            patterns: Dictionary of found patterns
+        """
+        suggestions.append("3. REMOVE MANUAL HANDLER CONFIGURATION:")
+        if any(
+            pattern in patterns
+            for pattern in ["file_handler", "stream_handler", "formatter"]
+        ):
+            suggestions.append("   Remove all manual handler setup code:")
+            for pattern_name in [
+                "file_handler",
+                "stream_handler",
+                "formatter",
+                "add_handler",
+            ]:
+                if pattern_name in patterns:
+                    for match in patterns[pattern_name]:
+                        suggestions.append(f"   - {match}")
+        suggestions.append("")
+
+    def _add_initialization_suggestions(self, suggestions: list):
+        """Add application initialization suggestions.
+
+        Args:
+            suggestions: List to append suggestions to
+        """
+        suggestions.append("4. APPLICATION INITIALIZATION:")
+        suggestions.append("   Add to your main application entry point:")
+        suggestions.append("   from src.core import init_logging")
+        suggestions.append("   init_logging(log_level='INFO', log_dir='logs')")
+        suggestions.append("")
+
     def suggest_migration_for_file(self, file_path: Path) -> str:
         """
         Suggest migration steps for a specific file.
@@ -136,56 +218,13 @@ class LoggingMigrationHelper:
         # Determine component type from file path
         component_type = self._determine_component_type(file_path)
 
-        suggestions.append("1. IMPORT CHANGES:")
-        suggestions.append("   Replace:")
-        suggestions.append("   import logging")
-        suggestions.append("   ")
-        suggestions.append("   With:")
-        if component_type:
-            suggestions.append(f"   from src.core import get_{component_type}_logger")
-        else:
-            suggestions.append("   from src.core import get_logger")
-        suggestions.append("")
-
-        suggestions.append("2. LOGGER INITIALIZATION:")
-        suggestions.append("   Replace:")
-        if "get_logger" in patterns:
-            suggestions.append("   logger = logging.getLogger(__name__)")
-        if "basic_config" in patterns:
-            suggestions.append("   logging.basicConfig(...)")
-        suggestions.append("   ")
-        suggestions.append("   With:")
-        if component_type:
-            module_name = file_path.stem
-            suggestions.append(
-                f"   logger = get_{component_type}_logger('{module_name}')"
-            )
-        else:
-            suggestions.append("   logger = get_logger(__name__)")
-        suggestions.append("")
-
-        suggestions.append("3. REMOVE MANUAL HANDLER CONFIGURATION:")
-        if any(
-            pattern in patterns
-            for pattern in ["file_handler", "stream_handler", "formatter"]
-        ):
-            suggestions.append("   Remove all manual handler setup code:")
-            for pattern_name in [
-                "file_handler",
-                "stream_handler",
-                "formatter",
-                "add_handler",
-            ]:
-                if pattern_name in patterns:
-                    for match in patterns[pattern_name]:
-                        suggestions.append(f"   - {match}")
-        suggestions.append("")
-
-        suggestions.append("4. APPLICATION INITIALIZATION:")
-        suggestions.append("   Add to your main application entry point:")
-        suggestions.append("   from src.core import init_logging")
-        suggestions.append("   init_logging(log_level='INFO', log_dir='logs')")
-        suggestions.append("")
+        # Add all suggestions
+        self._add_import_suggestions(suggestions, component_type)
+        self._add_logger_init_suggestions(
+            suggestions, patterns, component_type, file_path
+        )
+        self._add_handler_removal_suggestions(suggestions, patterns)
+        self._add_initialization_suggestions(suggestions)
 
         return "\n".join(suggestions)
 

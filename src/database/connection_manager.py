@@ -90,7 +90,7 @@ class DatabaseConnection:
         """Context manager entry."""
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, _exc_tb):
         """Context manager exit."""
         if exc_type:
             self.rollback()
@@ -560,7 +560,7 @@ class DatabaseManager:
         """Context manager entry."""
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type, exc_val, _exc_tb):
         """Context manager exit."""
         self.close()
 

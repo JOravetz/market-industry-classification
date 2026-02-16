@@ -37,6 +37,85 @@ class OSHADataFetcher:
         else:
             return {}
 
+    def _find_division_range(self, div_list: list) -> tuple:
+        """Find the range of division elements in the list.
+
+        Args:
+            div_list: List of BeautifulSoup elements
+
+        Returns:
+            Tuple of (start_index, end_index)
+        """
+        start_index = next(
+            (i for i, item in enumerate(div_list) if "Division A" in item.text), None
+        )
+        end_index = next(
+            (i for i, item in enumerate(div_list) if "Division J" in item.text), None
+        )
+
+        if end_index is not None:
+            end_index += 1
+
+        return start_index, end_index
+
+    def _get_division_name(self, division) -> str:
+        """Extract division name from element.
+
+        Args:
+            division: BeautifulSoup division element
+
+        Returns:
+            Division name string
+        """
+        anchor = division.find("a")
+        return anchor.text if anchor else "No Division Title"
+
+    def _get_major_group_info(self, item) -> tuple:
+        """Extract major group name and URL from element.
+
+        Args:
+            item: BeautifulSoup list item element
+
+        Returns:
+            Tuple of (name, url)
+        """
+        anchor = item.find("a")
+
+        if not anchor:
+            return "No Major Group Title", None
+
+        mg_name = anchor.text
+        mg_url = None
+
+        if anchor.has_attr("href"):
+            mg_url = self.base_url + anchor["href"]
+
+        return mg_name, mg_url
+
+    def _process_major_groups(self, division) -> dict:
+        """Process all major groups within a division.
+
+        Args:
+            division: BeautifulSoup division element
+
+        Returns:
+            Dictionary of major groups and their data
+        """
+        major_groups = {}
+
+        for major_group in division.find_all("ul"):
+            for item in major_group.find_all("li"):
+                mg_name, mg_url = self._get_major_group_info(item)
+
+                if mg_url:
+                    print(f"Fetching data for Major Group: {mg_name}")
+                    mg_data = self.fetch_and_parse_major_group(mg_url)
+                    major_groups[mg_name] = mg_data
+                else:
+                    major_groups[mg_name] = []
+
+        return major_groups
+
     def parse_html(self, html_content):
         """Parse HTML to extract divisions and major groups."""
         print("Parsing main page HTML...")
@@ -44,42 +123,14 @@ class OSHADataFetcher:
         divisions = {}
         div_list = soup.find_all("li")
 
-        start_index = next(
-            (i for i, item in enumerate(div_list) if "Division A" in item.text), None
-        )
-        end_index = (
-            next(
-                (i for i, item in enumerate(div_list) if "Division J" in item.text),
-                None,
-            )
-            + 1
-        )
+        start_index, end_index = self._find_division_range(div_list)
 
         for division in div_list[start_index:end_index]:
-            division_name = (
-                division.find("a").text if division.find("a") else "No Division Title"
-            )
+            division_name = self._get_division_name(division)
             print(f"Processing {division_name}...")
-            major_groups = {}
-            for major_group in division.find_all("ul"):
-                for item in major_group.find_all("li"):
-                    mg_name = (
-                        item.find("a").text
-                        if item.find("a")
-                        else "No Major Group Title"
-                    )
-                    mg_url = (
-                        self.base_url + item.find("a")["href"]
-                        if item.find("a") and item.find("a").has_attr("href")
-                        else None
-                    )
-                    if mg_url:
-                        print(f"Fetching data for Major Group: {mg_name}")
-                        mg_data = self.fetch_and_parse_major_group(mg_url)
-                        major_groups[mg_name] = mg_data
-                    else:
-                        major_groups[mg_name] = []
+            major_groups = self._process_major_groups(division)
             divisions[division_name] = major_groups
+
         return divisions
 
     def fetch_and_parse_major_group(self, url):

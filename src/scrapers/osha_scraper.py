@@ -59,7 +59,9 @@ class OSHARequestsScraper:
 
         self.session.headers.update(
             {
-                "User-Agent": random.choice(user_agents),
+                "User-Agent": random.choice(
+                    user_agents
+                ),  # nosec B311 -- not used for security
                 "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
                 "Accept-Language": "en-US,en;q=0.9",
                 "Accept-Encoding": "gzip, deflate, br",
@@ -83,7 +85,9 @@ class OSHARequestsScraper:
 
     def random_delay(self, min_seconds: float = 2.0, max_seconds: float = 5.0):
         """Add random delay to be respectful to the server"""
-        delay = random.uniform(min_seconds, max_seconds)
+        delay = random.uniform(
+            min_seconds, max_seconds
+        )  # nosec B311 -- not used for security
         logging.debug(f"Waiting {delay:.2f} seconds")
         time.sleep(delay)
 
@@ -102,7 +106,9 @@ class OSHARequestsScraper:
                     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
                     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
                 ]
-                self.session.headers["User-Agent"] = random.choice(user_agents)
+                self.session.headers["User-Agent"] = random.choice(
+                    user_agents
+                )  # nosec B311 -- not used for security
 
                 response = self.session.get(url, timeout=30, allow_redirects=True)
 
@@ -291,15 +297,15 @@ class OSHARequestsScraper:
         logging.info(f"Generated {len(division_links)} potential division links")
         return division_links
 
-    def extract_sic_data_from_division(self, division_url: str) -> List[SICEntry]:
-        """Extract SIC codes and descriptions from a specific division page"""
-        soup = self.get_page_content(division_url)
-        if not soup:
-            return []
+    def _find_table_in_soup(self, soup) -> Optional:
+        """Find table in BeautifulSoup object using various selectors.
 
-        sic_entries = []
+        Args:
+            soup: BeautifulSoup object
 
-        # Try different table selectors
+        Returns:
+            Table element or None
+        """
         table_selectors = [
             "table.views-table",
             "table",
@@ -307,13 +313,59 @@ class OSHARequestsScraper:
             ".main-content table",
         ]
 
-        table = None
         for selector in table_selectors:
             table = soup.select_one(selector)
             if table:
                 logging.debug(f"Found table using selector: {selector}")
-                break
+                return table
 
+        return None
+
+    def _is_valid_sic_row(self, cells: list, row_index: int) -> bool:
+        """Check if table row contains valid SIC data.
+
+        Args:
+            cells: List of table cells
+            row_index: Row index (0 is header)
+
+        Returns:
+            True if row should be processed
+        """
+        return len(cells) >= 2 and row_index != 0
+
+    def _extract_sic_entry_from_row(
+        self, cells: list, division_url: str
+    ) -> Optional[SICEntry]:
+        """Extract SIC entry from table row cells.
+
+        Args:
+            cells: List of table cells
+            division_url: Source URL
+
+        Returns:
+            SICEntry or None if invalid
+        """
+        sic_code = cells[0].get_text(strip=True)
+        description = cells[1].get_text(strip=True)
+
+        # Validate data
+        if sic_code and description and sic_code.replace(".", "").isdigit():
+            return SICEntry(
+                sic_code=sic_code,
+                description=description,
+                source_url=division_url,
+            )
+
+        return None
+
+    def extract_sic_data_from_division(self, division_url: str) -> List[SICEntry]:
+        """Extract SIC codes and descriptions from a specific division page"""
+        soup = self.get_page_content(division_url)
+        if not soup:
+            return []
+
+        # Find table
+        table = self._find_table_in_soup(soup)
         if not table:
             logging.warning(f"No table found on {division_url}")
             return []
@@ -322,27 +374,17 @@ class OSHARequestsScraper:
         rows = table.find_all("tr")
         logging.debug(f"Found {len(rows)} rows in table")
 
+        sic_entries = []
         for i, row in enumerate(rows):
             try:
                 cells = row.find_all(["td", "th"])
 
-                # Skip header rows and rows with insufficient data
-                if len(cells) < 2 or i == 0:
+                if not self._is_valid_sic_row(cells, i):
                     continue
 
-                # Extract SIC code and description
-                sic_code = cells[0].get_text(strip=True)
-                description = cells[1].get_text(strip=True)
-
-                # Validate data
-                if sic_code and description and sic_code.replace(".", "").isdigit():
-                    sic_entries.append(
-                        SICEntry(
-                            sic_code=sic_code,
-                            description=description,
-                            source_url=division_url,
-                        )
-                    )
+                entry = self._extract_sic_entry_from_row(cells, division_url)
+                if entry:
+                    sic_entries.append(entry)
 
             except Exception as e:
                 logging.debug(f"Error processing row {i}: {e}")

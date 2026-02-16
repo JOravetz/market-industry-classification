@@ -258,6 +258,81 @@ def show(environment, config_file, format):
         sys.exit(1)
 
 
+def _load_test_config(environment, config_file):
+    """Load configuration for testing.
+
+    Args:
+        environment: Environment name
+        config_file: Path to config file
+
+    Returns:
+        Loaded configuration object
+    """
+    if config_file:
+        click.echo(f"Loading configuration from file: {config_file}")
+        return ConfigSchema.from_file(config_file)
+    elif environment:
+        click.echo(f"Loading configuration for environment: {environment}")
+        return load_config_for_environment(environment)
+    else:
+        click.echo("Loading default configuration...")
+        return initialize_config()
+
+
+def _test_api_configuration(config):
+    """Test API key configuration.
+
+    Args:
+        config: Configuration object
+    """
+    click.echo("Testing API configuration...")
+    api_validation = validate_api_keys(config)
+
+    for service, is_valid in api_validation.items():
+        status = "✓" if is_valid else "✗"
+        color = "green" if is_valid else "yellow"
+        click.echo(
+            click.style(
+                f"  {status} {service}: {'Valid' if is_valid else 'Not configured'}",
+                fg=color,
+            )
+        )
+
+
+def _test_database_configuration(config):
+    """Test database configuration.
+
+    Args:
+        config: Configuration object
+    """
+    click.echo("Testing database configuration...")
+    db_url = config.database.url
+    if db_url:
+        click.echo(click.style(f"  ✓ Database URL: {db_url}", fg="green"))
+    else:
+        click.echo(click.style("  ✗ Database URL not configured", fg="red"))
+
+
+def _test_logging_configuration(config):
+    """Test logging configuration.
+
+    Args:
+        config: Configuration object
+    """
+    click.echo("Testing logging configuration...")
+    if config.logging.file_path:
+        log_path = Path(config.logging.file_path)
+        try:
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+            click.echo(
+                click.style(
+                    f"  ✓ Log directory accessible: {log_path.parent}", fg="green"
+                )
+            )
+        except Exception as e:
+            click.echo(click.style(f"  ✗ Log directory error: {e}", fg="red"))
+
+
 @cli.command()
 @click.option(
     "--environment",
@@ -277,53 +352,13 @@ def test(environment, config_file):
 
     try:
         # Test configuration loading
-        if config_file:
-            click.echo(f"Loading configuration from file: {config_file}")
-            config = ConfigSchema.from_file(config_file)
-        elif environment:
-            click.echo(f"Loading configuration for environment: {environment}")
-            config = load_config_for_environment(environment)
-        else:
-            click.echo("Loading default configuration...")
-            config = initialize_config()
-
+        config = _load_test_config(environment, config_file)
         click.echo(click.style("✓ Configuration loaded successfully", fg="green"))
 
-        # Test API key validation
-        click.echo("Testing API configuration...")
-        api_validation = validate_api_keys(config)
-
-        for service, is_valid in api_validation.items():
-            status = "✓" if is_valid else "✗"
-            color = "green" if is_valid else "yellow"
-            click.echo(
-                click.style(
-                    f"  {status} {service}: {'Valid' if is_valid else 'Not configured'}",
-                    fg=color,
-                )
-            )
-
-        # Test database configuration
-        click.echo("Testing database configuration...")
-        db_url = config.database.url
-        if db_url:
-            click.echo(click.style(f"  ✓ Database URL: {db_url}", fg="green"))
-        else:
-            click.echo(click.style("  ✗ Database URL not configured", fg="red"))
-
-        # Test logging configuration
-        click.echo("Testing logging configuration...")
-        if config.logging.file_path:
-            log_path = Path(config.logging.file_path)
-            try:
-                log_path.parent.mkdir(parents=True, exist_ok=True)
-                click.echo(
-                    click.style(
-                        f"  ✓ Log directory accessible: {log_path.parent}", fg="green"
-                    )
-                )
-            except Exception as e:
-                click.echo(click.style(f"  ✗ Log directory error: {e}", fg="red"))
+        # Test various configuration aspects
+        _test_api_configuration(config)
+        _test_database_configuration(config)
+        _test_logging_configuration(config)
 
         click.echo(click.style("\n✓ Configuration test completed", fg="green"))
 

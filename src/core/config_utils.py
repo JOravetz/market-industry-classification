@@ -144,6 +144,110 @@ def setup_logging_from_config(config: ApplicationConfig) -> None:
     logger.info(f"Logging configured for {config.environment} environment")
 
 
+def _create_sqlite_url(database: str) -> str:
+    """Create SQLite database URL.
+
+    Args:
+        database: Database name or path
+
+    Returns:
+        SQLite database URL
+    """
+    if database == ":memory:":
+        return "sqlite:///:memory:"
+
+    db_path = Path(database)
+    if not db_path.is_absolute():
+        # Make relative to project root
+        project_root = Path(__file__).parent.parent.parent
+        db_path = project_root / db_path
+
+    return f"sqlite:///{db_path}"
+
+
+def _create_auth_string(username: Optional[str], password: Optional[str]) -> str:
+    """Create authentication string for database URL.
+
+    Args:
+        username: Database username
+        password: Database password
+
+    Returns:
+        Authentication string (empty if no username)
+    """
+    if not username:
+        return ""
+
+    auth = username
+    if password:
+        auth += f":{password}"
+    return f"{auth}@"
+
+
+def _create_postgresql_url(
+    host: str,
+    port: Optional[int],
+    database: str,
+    username: Optional[str],
+    password: Optional[str],
+) -> str:
+    """Create PostgreSQL database URL.
+
+    Args:
+        host: Database host
+        port: Database port
+        database: Database name
+        username: Database username
+        password: Database password
+
+    Returns:
+        PostgreSQL database URL
+    """
+    port = port or 5432
+    auth = _create_auth_string(username, password)
+    return f"postgresql://{auth}{host}:{port}/{database}"
+
+
+def _create_mysql_url(
+    host: str,
+    port: Optional[int],
+    database: str,
+    username: Optional[str],
+    password: Optional[str],
+) -> str:
+    """Create MySQL database URL.
+
+    Args:
+        host: Database host
+        port: Database port
+        database: Database name
+        username: Database username
+        password: Database password
+
+    Returns:
+        MySQL database URL
+    """
+    port = port or 3306
+    auth = _create_auth_string(username, password)
+    return f"mysql://{auth}{host}:{port}/{database}"
+
+
+def _add_url_parameters(url: str, **kwargs) -> str:
+    """Add query parameters to URL.
+
+    Args:
+        url: Base URL
+        **kwargs: Parameters to add
+
+    Returns:
+        URL with parameters
+    """
+    if kwargs:
+        params = "&".join(f"{k}={v}" for k, v in kwargs.items())
+        url += f"?{params}"
+    return url
+
+
 def create_database_url(
     db_type: str,
     host: str = "localhost",
@@ -168,47 +272,19 @@ def create_database_url(
     Returns:
         str: Database URL
     """
-    if db_type.lower() == "sqlite":
-        if database == ":memory:":
-            return "sqlite:///:memory:"
+    db_type_lower = db_type.lower()
 
-        db_path = Path(database)
-        if not db_path.is_absolute():
-            # Make relative to project root
-            project_root = Path(__file__).parent.parent.parent
-            db_path = project_root / db_path
-
-        return f"sqlite:///{db_path}"
-
-    elif db_type.lower() == "postgresql":
-        port = port or 5432
-        url = "postgresql://"
-        if username:
-            url += username
-            if password:
-                url += f":{password}"
-            url += "@"
-        url += f"{host}:{port}/{database}"
-
-    elif db_type.lower() == "mysql":
-        port = port or 3306
-        url = "mysql://"
-        if username:
-            url += username
-            if password:
-                url += f":{password}"
-            url += "@"
-        url += f"{host}:{port}/{database}"
-
+    if db_type_lower == "sqlite":
+        return _create_sqlite_url(database)
+    elif db_type_lower == "postgresql":
+        url = _create_postgresql_url(host, port, database, username, password)
+    elif db_type_lower == "mysql":
+        url = _create_mysql_url(host, port, database, username, password)
     else:
         raise ValueError(f"Unsupported database type: {db_type}")
 
     # Add additional parameters
-    if kwargs:
-        params = "&".join(f"{k}={v}" for k, v in kwargs.items())
-        url += f"?{params}"
-
-    return url
+    return _add_url_parameters(url, **kwargs)
 
 
 def get_environment_from_various_sources() -> str:

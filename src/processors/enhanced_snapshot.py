@@ -159,6 +159,43 @@ class EnhancedPatternAnalyzer:
             return f"BREAKOUT_DOWN_L{strength}"
         return None
 
+    def _detect_exhaustion_patterns(self, price_position, volume_exhaustion, vol_ratio):
+        """Detect exhaustion reversal patterns.
+
+        Args:
+            price_position: Price position in daily range
+            volume_exhaustion: Volume exhaustion metric
+            vol_ratio: Volume ratio
+
+        Returns:
+            list: Detected exhaustion patterns
+        """
+        patterns = []
+        if volume_exhaustion < 0.5 and vol_ratio > 2:
+            if price_position > 0.95:
+                patterns.append("BULLISH_EXHAUSTION")
+            elif price_position < 0.05:
+                patterns.append("BEARISH_EXHAUSTION")
+        return patterns
+
+    def _detect_divergence_patterns(self, vwap_div, vol_ratio):
+        """Detect volume divergence patterns.
+
+        Args:
+            vwap_div: VWAP divergence
+            vol_ratio: Volume ratio
+
+        Returns:
+            list: Detected divergence patterns
+        """
+        patterns = []
+        if abs(vwap_div) > 0.02 and vol_ratio < 0.7:
+            if vwap_div > 0:
+                patterns.append("BULLISH_DIVERGENCE")
+            else:
+                patterns.append("BEARISH_DIVERGENCE")
+        return patterns
+
     def detect_reversal_patterns(self, snapshot, momentum_data, volume_data):
         """Detect potential reversal patterns"""
         patterns = []
@@ -169,20 +206,14 @@ class EnhancedPatternAnalyzer:
         price_position = momentum_data.get("price_position", 0.5)
         volume_exhaustion = momentum_data.get("volume_exhaustion", 0)
         vol_ratio = volume_data.get("vol_ratio", 1)
-
-        # Exhaustion reversal signals
-        if price_position > 0.95 and volume_exhaustion < 0.5 and vol_ratio > 2:
-            patterns.append("BULLISH_EXHAUSTION")
-        elif price_position < 0.05 and volume_exhaustion < 0.5 and vol_ratio > 2:
-            patterns.append("BEARISH_EXHAUSTION")
-
-        # Volume divergence patterns
         vwap_div = momentum_data.get("daily_vwap_divergence", 0)
-        if abs(vwap_div) > 0.02 and vol_ratio < 0.7:
-            if vwap_div > 0:
-                patterns.append("BULLISH_DIVERGENCE")
-            else:
-                patterns.append("BEARISH_DIVERGENCE")
+
+        patterns.extend(
+            self._detect_exhaustion_patterns(
+                price_position, volume_exhaustion, vol_ratio
+            )
+        )
+        patterns.extend(self._detect_divergence_patterns(vwap_div, vol_ratio))
 
         return patterns
 
@@ -251,6 +282,42 @@ class IndustryAnalyzer:
                 return industry
         return None
 
+    def _get_peer_results(self, results: List[Dict], industry: str) -> List[Dict]:
+        """Get results for peers in same industry.
+
+        Args:
+            results: All analysis results
+            industry: Industry group
+
+        Returns:
+            list: Peer results in same industry
+        """
+        return [r for r in results if self.get_industry_group(r["symbol"]) == industry]
+
+    def _calculate_sector_averages(self, peer_results: List[Dict]) -> tuple:
+        """Calculate sector average metrics.
+
+        Args:
+            peer_results: Results for peer companies
+
+        Returns:
+            tuple: (sector_avg_change, sector_avg_volume)
+        """
+        sector_changes = [r["percent_change"] for r in peer_results]
+        sector_volumes = [r["volume_ratio"] for r in peer_results]
+        return np.mean(sector_changes), np.mean(sector_volumes)
+
+    def _calculate_sector_momentum_score(self, sector_changes: List[float]) -> float:
+        """Calculate sector momentum score.
+
+        Args:
+            sector_changes: List of percent changes for sector
+
+        Returns:
+            float: Sector momentum score (-1 to 1)
+        """
+        return (len([c for c in sector_changes if c > 0]) / len(sector_changes)) * 2 - 1
+
     def analyze_sector_momentum(self, results: List[Dict], symbol: str) -> Dict:
         """Analyze momentum relative to sector peers"""
         industry = self.get_industry_group(symbol)
@@ -261,10 +328,7 @@ class IndustryAnalyzer:
                 "sector_avg_change": 0,
             }
 
-        # Find peers in same industry
-        peer_results = [
-            r for r in results if self.get_industry_group(r["symbol"]) == industry
-        ]
+        peer_results = self._get_peer_results(results, industry)
         if len(peer_results) < 2:
             return {
                 "sector_momentum": 0,
@@ -272,14 +336,10 @@ class IndustryAnalyzer:
                 "sector_avg_change": 0,
             }
 
-        # Calculate sector averages
-        sector_changes = [r["percent_change"] for r in peer_results]
-        sector_volumes = [r["volume_ratio"] for r in peer_results]
+        sector_avg_change, sector_avg_volume = self._calculate_sector_averages(
+            peer_results
+        )
 
-        sector_avg_change = np.mean(sector_changes)
-        sector_avg_volume = np.mean(sector_volumes)
-
-        # Find current symbol's performance
         current_result = next((r for r in peer_results if r["symbol"] == symbol), None)
         if not current_result:
             return {
@@ -288,14 +348,11 @@ class IndustryAnalyzer:
                 "sector_avg_change": sector_avg_change,
             }
 
-        # Calculate relative metrics
         relative_strength = current_result["percent_change"] - sector_avg_change
         volume_relative = current_result["volume_ratio"] / max(sector_avg_volume, 0.1)
 
-        # Sector momentum score
-        sector_momentum = (
-            len([c for c in sector_changes if c > 0]) / len(sector_changes)
-        ) * 2 - 1
+        sector_changes = [r["percent_change"] for r in peer_results]
+        sector_momentum = self._calculate_sector_momentum_score(sector_changes)
 
         return {
             "sector_momentum": sector_momentum,
@@ -374,6 +431,38 @@ class EnhancedStockAnalyzer:
                 "volatility_class": "LOW",
             }
 
+    def _classify_volume(self, vol_ratio):
+        """Classify volume level based on ratio.
+
+        Args:
+            vol_ratio: Volume ratio vs historical average
+
+        Returns:
+            str: Volume classification
+        """
+        if vol_ratio > self.config.extreme_volume_threshold:
+            return "EXTREME"
+        elif vol_ratio > self.config.high_volume_threshold:
+            return "HIGH"
+        elif vol_ratio < 0.5:
+            return "LOW"
+        return "NORMAL"
+
+    def _prepare_historical_volumes(self, historical_volumes, daily_vol):
+        """Prepare and validate historical volume data.
+
+        Args:
+            historical_volumes: Raw historical volumes
+            daily_vol: Current daily volume
+
+        Returns:
+            list: Validated historical volumes
+        """
+        volumes = [v for v in historical_volumes if v > 0]
+        if not volumes:
+            volumes = [daily_vol]
+        return volumes
+
     def analyze_volume_pattern(self, snapshot, historical_volumes, historical_trades):
         """Enhanced volume analysis with multiple metrics"""
         try:
@@ -381,10 +470,9 @@ class EnhancedStockAnalyzer:
             daily_vol = float(snapshot.daily_bar.volume or 0)
             trades = int(snapshot.daily_bar.trades or 0)
 
-            # Filter and validate historical data
-            historical_volumes = [v for v in historical_volumes if v > 0]
-            if not historical_volumes:
-                historical_volumes = [daily_vol]
+            historical_volumes = self._prepare_historical_volumes(
+                historical_volumes, daily_vol
+            )
 
             # Enhanced volume metrics
             avg_minute_vol = max(daily_vol / 390, 1)
@@ -392,8 +480,7 @@ class EnhancedStockAnalyzer:
 
             # Z-scores and ratios
             trades_zscore = self.calculate_zscore(trades, historical_trades)
-            avg_historical_volume = np.mean(historical_volumes)
-            avg_historical_volume = max(avg_historical_volume, 1)
+            avg_historical_volume = max(np.mean(historical_volumes), 1)
 
             vol_ratio = daily_vol / avg_historical_volume
             vol_zscore = self.calculate_zscore(daily_vol, historical_volumes)
@@ -402,14 +489,7 @@ class EnhancedStockAnalyzer:
             avg_trade_size = daily_vol / max(trades, 1)
             volume_intensity = vol_ratio * vol_acceleration
 
-            # Volume classification
-            vol_class = "NORMAL"
-            if vol_ratio > self.config.extreme_volume_threshold:
-                vol_class = "EXTREME"
-            elif vol_ratio > self.config.high_volume_threshold:
-                vol_class = "HIGH"
-            elif vol_ratio < 0.5:
-                vol_class = "LOW"
+            vol_class = self._classify_volume(vol_ratio)
 
             return {
                 "vol_acceleration": vol_acceleration,
@@ -522,6 +602,51 @@ class EnhancedStockAnalyzer:
                 "trade_acceleration": 0,
             }
 
+    def _calculate_price_position(self, price, daily_high, daily_low):
+        """Calculate price position within daily range.
+
+        Args:
+            price: Current price
+            daily_high: Daily high
+            daily_low: Daily low
+
+        Returns:
+            float: Price position (0 to 1)
+        """
+        if (daily_high - daily_low) > 0:
+            return (price - daily_low) / (daily_high - daily_low)
+        return 0.5
+
+    def _calculate_vwap_divergences(self, price, minute_vwap, daily_vwap):
+        """Calculate VWAP divergences.
+
+        Args:
+            price: Current price
+            minute_vwap: Minute VWAP
+            daily_vwap: Daily VWAP
+
+        Returns:
+            tuple: (minute_vwap_divergence, daily_vwap_divergence)
+        """
+        minute_div = (price - minute_vwap) / max(minute_vwap, 0.01)
+        daily_div = (price - daily_vwap) / max(daily_vwap, 0.01)
+        return minute_div, daily_div
+
+    def _calculate_momentum_sustainability(self, volume_exhaustion, price_position):
+        """Calculate momentum sustainability score.
+
+        Args:
+            volume_exhaustion: Volume exhaustion metric
+            price_position: Price position in range
+
+        Returns:
+            float: Momentum sustainability score
+        """
+        sustainability = min(volume_exhaustion, 3.0) / 3.0
+        if price_position > 0.9 or price_position < 0.1:
+            sustainability *= 0.7
+        return sustainability
+
     def analyze_momentum_exhaustion(self, snapshot):
         """Enhanced momentum exhaustion analysis"""
         try:
@@ -531,16 +656,13 @@ class EnhancedStockAnalyzer:
             daily_high = float(snapshot.daily_bar.high or 0)
             daily_low = float(snapshot.daily_bar.low or 0)
 
-            # Enhanced position metrics
-            price_position = (
-                (price - daily_low) / (daily_high - daily_low)
-                if (daily_high - daily_low) > 0
-                else 0.5
+            price_position = self._calculate_price_position(
+                price, daily_high, daily_low
             )
 
-            # VWAP divergences
-            minute_vwap_divergence = (price - minute_vwap) / max(minute_vwap, 0.01)
-            daily_vwap_divergence = (price - daily_vwap) / max(daily_vwap, 0.01)
+            minute_vwap_divergence, daily_vwap_divergence = (
+                self._calculate_vwap_divergences(price, minute_vwap, daily_vwap)
+            )
 
             # Volume exhaustion indicators
             minute_vol = float(snapshot.minute_bar.volume or 0)
@@ -548,10 +670,9 @@ class EnhancedStockAnalyzer:
             expected_minute_vol = daily_vol / 390
             volume_exhaustion = minute_vol / max(expected_minute_vol, 1)
 
-            # Momentum sustainability score
-            momentum_sustainability = min(volume_exhaustion, 3.0) / 3.0
-            if price_position > 0.9 or price_position < 0.1:
-                momentum_sustainability *= 0.7  # Reduce at extremes
+            momentum_sustainability = self._calculate_momentum_sustainability(
+                volume_exhaustion, price_position
+            )
 
             return {
                 "price_position": price_position,
@@ -568,6 +689,148 @@ class EnhancedStockAnalyzer:
                 "volume_exhaustion": 0,
                 "momentum_sustainability": 0,
             }
+
+    def _generate_position_signals(self, momentum_data, signals, signal_strength):
+        """Generate position-based signals from momentum data.
+
+        Args:
+            momentum_data: Momentum analysis results
+            signals: List to append signals to
+            signal_strength: Current signal strength
+
+        Returns:
+            int: Updated signal strength
+        """
+        if not momentum_data:
+            return signal_strength
+
+        price_pos = momentum_data["price_position"]
+        sustainability = momentum_data.get("momentum_sustainability", 0)
+
+        if price_pos > 0.95 and sustainability < 0.3:
+            signals.append("EXTREME_HIGH_EXHAUSTION")
+            signal_strength -= 3
+        elif price_pos < 0.05 and sustainability < 0.3:
+            signals.append("EXTREME_LOW_EXHAUSTION")
+            signal_strength += 3
+        elif price_pos > 0.9:
+            signals.append("NEAR_DAY_HIGH")
+        elif price_pos < 0.1:
+            signals.append("NEAR_DAY_LOW")
+
+        return signal_strength
+
+    def _generate_momentum_confirmed_signals(
+        self, velocity_data, volume_data, signals, signal_strength, confidence_score
+    ):
+        """Generate volume-confirmed momentum signals.
+
+        Args:
+            velocity_data: Velocity analysis results
+            volume_data: Volume analysis results
+            signals: List to append signals to
+            signal_strength: Current signal strength
+            confidence_score: Current confidence score
+
+        Returns:
+            tuple: (updated signal_strength, updated confidence_score)
+        """
+        if not velocity_data or not volume_data:
+            return signal_strength, confidence_score
+
+        minute_vel = velocity_data["minute_velocity"]
+        vol_class = volume_data.get("volume_class", "NORMAL")
+
+        if abs(minute_vel) > self.config.strong_momentum_threshold:
+            if vol_class in ["HIGH", "EXTREME"]:
+                direction = "UPWARD" if minute_vel > 0 else "DOWNWARD"
+                strength_multiplier = 3 if vol_class == "EXTREME" else 2
+                signals.append(f"STRONG_{direction}_MOMENTUM_CONFIRMED")
+                signal_strength += strength_multiplier * (1 if minute_vel > 0 else -1)
+                confidence_score += 0.3
+
+        return signal_strength, confidence_score
+
+    def _generate_volatility_signals(
+        self,
+        volatility_data,
+        volume_data,
+        velocity_data,
+        signals,
+        signal_strength,
+        confidence_score,
+    ):
+        """Generate volatility breakout signals.
+
+        Args:
+            volatility_data: Volatility analysis results
+            volume_data: Volume analysis results
+            velocity_data: Velocity analysis results
+            signals: List to append signals to
+            signal_strength: Current signal strength
+            confidence_score: Current confidence score
+
+        Returns:
+            tuple: (updated signal_strength, updated confidence_score)
+        """
+        if not volatility_data or not volume_data:
+            return signal_strength, confidence_score
+
+        vol_class = volatility_data.get("volatility_class", "LOW")
+        trades_zscore = volume_data.get("trades_zscore", 0)
+
+        if (
+            vol_class in ["HIGH", "EXTREME"]
+            and abs(trades_zscore) > self.config.significant_zscore
+        ):
+            signals.append(f"{vol_class}_VOLATILITY_BREAKOUT")
+            signal_strength += (
+                abs(velocity_data["minute_velocity"] * 3) if velocity_data else 2
+            )
+            confidence_score += 0.4
+
+        return signal_strength, confidence_score
+
+    def _generate_pattern_signals(
+        self, snapshot, volume_data, signals, signal_strength, confidence_score
+    ):
+        """Generate consolidation and breakout pattern signals.
+
+        Args:
+            snapshot: Market snapshot
+            volume_data: Volume analysis results
+            signals: List to append signals to
+            signal_strength: Current signal strength
+            confidence_score: Current confidence score
+
+        Returns:
+            tuple: (updated signal_strength, updated confidence_score)
+        """
+        price = float(snapshot.latest_trade.price or 0)
+        daily_high = float(snapshot.daily_bar.high or 0)
+        daily_low = float(snapshot.daily_bar.low or 0)
+        daily_volume = float(snapshot.daily_bar.volume or 0)
+        vol_ratio = volume_data.get("vol_ratio", 1)
+
+        # Consolidation detection
+        if self.pattern_analyzer.detect_consolidation(
+            daily_high, daily_low, daily_volume, daily_volume
+        ):
+            signals.append("CONSOLIDATION")
+            confidence_score += 0.2
+
+        # Enhanced breakout detection
+        avg_volume = daily_volume / max(vol_ratio, 0.1)
+        pattern = self.pattern_analyzer.detect_breakout_pattern(
+            price, daily_high, daily_low, daily_volume, avg_volume
+        )
+        if pattern:
+            signals.append(pattern)
+            strength_mod = 3 if "L3" in pattern else 2 if "L2" in pattern else 1
+            signal_strength += strength_mod * (1 if "UP" in pattern else -1)
+            confidence_score += 0.5
+
+        return signal_strength, confidence_score
 
     def generate_enhanced_signals(
         self,
@@ -595,78 +858,33 @@ class EnhancedStockAnalyzer:
             signals.extend(reversal_patterns)
             signals.extend(momentum_patterns)
 
-            # Enhanced position-based signals
-            if momentum_data:
-                price_pos = momentum_data["price_position"]
-                sustainability = momentum_data.get("momentum_sustainability", 0)
-
-                if price_pos > 0.95 and sustainability < 0.3:
-                    signals.append("EXTREME_HIGH_EXHAUSTION")
-                    signal_strength -= 3
-                elif price_pos < 0.05 and sustainability < 0.3:
-                    signals.append("EXTREME_LOW_EXHAUSTION")
-                    signal_strength += 3
-                elif price_pos > 0.9:
-                    signals.append("NEAR_DAY_HIGH")
-                elif price_pos < 0.1:
-                    signals.append("NEAR_DAY_LOW")
-
-            # Volume-confirmed momentum signals
-            if velocity_data and volume_data:
-                minute_vel = velocity_data["minute_velocity"]
-                vol_class = volume_data.get("volume_class", "NORMAL")
-
-                if abs(minute_vel) > self.config.strong_momentum_threshold:
-                    if vol_class in ["HIGH", "EXTREME"]:
-                        direction = "UPWARD" if minute_vel > 0 else "DOWNWARD"
-                        strength_multiplier = 3 if vol_class == "EXTREME" else 2
-                        signals.append(f"STRONG_{direction}_MOMENTUM_CONFIRMED")
-                        signal_strength += strength_multiplier * (
-                            1 if minute_vel > 0 else -1
-                        )
-                        confidence_score += 0.3
-
-            # Volatility breakout signals
-            if volatility_data and volume_data:
-                vol_class = volatility_data.get("volatility_class", "LOW")
-                trades_zscore = volume_data.get("trades_zscore", 0)
-
-                if (
-                    vol_class in ["HIGH", "EXTREME"]
-                    and abs(trades_zscore) > self.config.significant_zscore
-                ):
-                    signals.append(f"{vol_class}_VOLATILITY_BREAKOUT")
-                    signal_strength += (
-                        abs(velocity_data["minute_velocity"] * 3)
-                        if velocity_data
-                        else 2
-                    )
-                    confidence_score += 0.4
-
-            # Enhanced pattern signals
-            price = float(snapshot.latest_trade.price or 0)
-            daily_high = float(snapshot.daily_bar.high or 0)
-            daily_low = float(snapshot.daily_bar.low or 0)
-            daily_volume = float(snapshot.daily_bar.volume or 0)
-            vol_ratio = volume_data.get("vol_ratio", 1)
-
-            # Consolidation detection
-            if self.pattern_analyzer.detect_consolidation(
-                daily_high, daily_low, daily_volume, daily_volume
-            ):
-                signals.append("CONSOLIDATION")
-                confidence_score += 0.2
-
-            # Enhanced breakout detection
-            avg_volume = daily_volume / max(vol_ratio, 0.1)  # Prevent division by zero
-            pattern = self.pattern_analyzer.detect_breakout_pattern(
-                price, daily_high, daily_low, daily_volume, avg_volume
+            # Generate various signal types
+            signal_strength = self._generate_position_signals(
+                momentum_data, signals, signal_strength
             )
-            if pattern:
-                signals.append(pattern)
-                strength_mod = 3 if "L3" in pattern else 2 if "L2" in pattern else 1
-                signal_strength += strength_mod * (1 if "UP" in pattern else -1)
-                confidence_score += 0.5
+
+            signal_strength, confidence_score = (
+                self._generate_momentum_confirmed_signals(
+                    velocity_data,
+                    volume_data,
+                    signals,
+                    signal_strength,
+                    confidence_score,
+                )
+            )
+
+            signal_strength, confidence_score = self._generate_volatility_signals(
+                volatility_data,
+                volume_data,
+                velocity_data,
+                signals,
+                signal_strength,
+                confidence_score,
+            )
+
+            signal_strength, confidence_score = self._generate_pattern_signals(
+                snapshot, volume_data, signals, signal_strength, confidence_score
+            )
 
             # Normalize confidence score
             confidence_score = min(confidence_score, 1.0)
@@ -768,25 +986,501 @@ async def fetch_symbol_data(session, url, params, headers):
         return {}
 
 
-def run(args):
-    """Enhanced run function with configurable parameters"""
-    # Parse configuration
-    config = AnalysisConfig()
-    if hasattr(args, "config_file") and args.config_file:
-        try:
-            with open(args.config_file, "r") as f:
-                config_data = json.load(f)
-                for key, value in config_data.items():
-                    if hasattr(config, key):
-                        setattr(config, key, value)
-        except Exception as e:
-            print(f"Warning: Could not load config file {args.config_file}: {e}")
+def _apply_config_file(config, config_file):
+    """Apply configuration from JSON file.
 
-    # Apply command line overrides
+    Args:
+        config: AnalysisConfig instance
+        config_file: Path to config file
+    """
+    try:
+        with open(config_file, "r") as f:
+            config_data = json.load(f)
+            for key, value in config_data.items():
+                if hasattr(config, key):
+                    setattr(config, key, value)
+    except Exception as e:
+        print(f"Warning: Could not load config file {config_file}: {e}")
+
+
+def _apply_cli_overrides(config, args):
+    """Apply command line configuration overrides.
+
+    Args:
+        config: AnalysisConfig instance
+        args: Command line arguments
+    """
     if hasattr(args, "volume_threshold") and args.volume_threshold:
         config.high_volume_threshold = args.volume_threshold
     if hasattr(args, "volatility_threshold") and args.volatility_threshold:
         config.high_volatility_threshold = args.volatility_threshold
+
+
+def _load_config(args):
+    """Load and apply configuration from file and command line arguments.
+
+    Args:
+        args: Command line arguments
+
+    Returns:
+        AnalysisConfig: Configured analysis parameters
+    """
+    config = AnalysisConfig()
+    if hasattr(args, "config_file") and args.config_file:
+        _apply_config_file(config, args.config_file)
+    _apply_cli_overrides(config, args)
+    return config
+
+
+def _load_symbols(symbol_list):
+    """Load symbols from file.
+
+    Args:
+        symbol_list: Path to symbol list file
+
+    Returns:
+        list: List of symbols or None on error
+    """
+    if not symbol_list:
+        print("No symbol list provided.")
+        return None
+
+    try:
+        with open(symbol_list, "r") as file:
+            universe = [
+                row.strip().split()[0].upper() for row in file if row.strip() != ""
+            ]
+        print(f"Read {len(universe)} symbols from {symbol_list}")
+        return universe
+    except Exception as e:
+        print(f"Error reading {symbol_list}: {e}")
+        return None
+
+
+def _fetch_market_snapshots(universe):
+    """Fetch market snapshots for symbols.
+
+    Args:
+        universe: List of symbols
+
+    Returns:
+        dict: Snapshot data or None on error
+    """
+    print("Fetching market data...")
+    try:
+        symbols = ",".join(universe)
+        url = f"{BASE_URL}/v2/stocks/snapshots?symbols={symbols}&feed=sip"
+        headers = {
+            "accept": "application/json",
+            "APCA-API-KEY-ID": API_KEY_ID,
+            "APCA-API-SECRET-KEY": SECRET_KEY_ID,
+        }
+        response = requests.get(url, headers=headers, timeout=30)
+        snapshots = response.json()
+        print(f"Retrieved data for {len(snapshots)} symbols")
+        return snapshots
+    except Exception as e:
+        print(f"Error fetching snapshots: {e}")
+        return None
+
+
+def _prepare_historical_data(snapshot, historical_data, symbol):
+    """Prepare historical data for analysis.
+
+    Args:
+        snapshot: Market snapshot
+        historical_data: Historical bars data
+        symbol: Symbol being analyzed
+
+    Returns:
+        tuple: (historical_volumes, historical_trades)
+    """
+    symbol_bars = historical_data.get(symbol, [])
+    historical_volumes = [bar["v"] for bar in symbol_bars if "v" in bar]
+    historical_trades = [bar.get("n", 0) for bar in symbol_bars]
+
+    daily_vol = float(snapshot.daily_bar.volume or 0)
+    if len(historical_volumes) < 2:
+        historical_volumes.append(daily_vol)
+    if len(historical_trades) < 2:
+        historical_trades.append(int(snapshot.daily_bar.trades or 0))
+
+    return historical_volumes, historical_trades
+
+
+def _perform_symbol_analysis(snapshot, analyzer, historical_volumes, historical_trades):
+    """Perform comprehensive analysis on a symbol.
+
+    Args:
+        snapshot: Market snapshot
+        analyzer: EnhancedStockAnalyzer instance
+        historical_volumes: Historical volume data
+        historical_trades: Historical trade counts
+
+    Returns:
+        tuple: (breakout_data, momentum_data, volume_data, velocity_data,
+                volatility_data, signals, signal_strength, confidence_score)
+    """
+    breakout_data = analyzer.analyze_breakout_potential(snapshot)
+    momentum_data = analyzer.analyze_momentum_exhaustion(snapshot)
+    volume_data = analyzer.analyze_volume_pattern(
+        snapshot, historical_volumes, historical_trades
+    )
+    velocity_data = analyzer.analyze_price_velocity(snapshot)
+    volatility_data = analyzer.calculate_advanced_volatility(snapshot)
+
+    signals, signal_strength, confidence_score = analyzer.generate_enhanced_signals(
+        snapshot,
+        breakout_data,
+        momentum_data,
+        volume_data,
+        velocity_data,
+        volatility_data,
+    )
+
+    return (
+        breakout_data,
+        momentum_data,
+        volume_data,
+        velocity_data,
+        volatility_data,
+        signals,
+        signal_strength,
+        confidence_score,
+    )
+
+
+def _create_analysis_result(
+    symbol,
+    snapshot,
+    momentum_data,
+    volume_data,
+    velocity_data,
+    volatility_data,
+    signals,
+    signal_strength,
+    confidence_score,
+):
+    """Create analysis result dictionary.
+
+    Args:
+        symbol: Stock symbol
+        snapshot: Market snapshot
+        momentum_data: Momentum analysis results
+        volume_data: Volume analysis results
+        velocity_data: Velocity analysis results
+        volatility_data: Volatility analysis results
+        signals: Generated signals
+        signal_strength: Signal strength score
+        confidence_score: Confidence score
+
+    Returns:
+        dict: Analysis result
+    """
+    price = float(snapshot.latest_trade.price or 0)
+    prev_close = float(snapshot.prev_daily_bar.close or 0)
+    percent_change = ((price - prev_close) / max(prev_close, 0.01)) * 100
+
+    return {
+        "symbol": symbol,
+        "price": price,
+        "percent_change": percent_change,
+        "signal_strength": signal_strength,
+        "confidence_score": confidence_score,
+        "volume_ratio": volume_data.get("vol_ratio", 0),
+        "volume_acceleration": volume_data.get("vol_acceleration", 0),
+        "volume_class": volume_data.get("volume_class", "NORMAL"),
+        "volatility": volatility_data.get("volatility", 0),
+        "volatility_class": volatility_data.get("volatility_class", "LOW"),
+        "velocity_class": velocity_data.get("velocity_class", "NEUTRAL"),
+        "vwap_divergence": momentum_data.get("daily_vwap_divergence", 0),
+        "trades": volume_data.get("trades", 0),
+        "trades_zscore": volume_data.get("trades_zscore", 0),
+        "volume_zscore": volume_data.get("volume_zscore", 0),
+        "momentum_sustainability": momentum_data.get("momentum_sustainability", 0),
+        "signals": signals,
+    }
+
+
+def _print_filtering_summary(
+    filtered_count,
+    price_filtered,
+    volume_filtered,
+    error_count,
+    analysis_results,
+    min_price,
+    min_volume,
+):
+    """Print filtering summary statistics.
+
+    Args:
+        filtered_count: Count of filtered symbols (no data)
+        price_filtered: Count filtered by price
+        volume_filtered: Count filtered by volume
+        error_count: Count of errors
+        analysis_results: Analysis results list
+        min_price: Minimum price filter
+        min_volume: Minimum volume filter
+    """
+    print("\nFiltering results:")
+    print(f"No data: {filtered_count}")
+    print(f"Price < ${min_price}: {price_filtered}")
+    print(f"Volume < {min_volume:,}: {volume_filtered}")
+    print(f"Errors: {error_count}")
+    print(f"Passing symbols: {len(analysis_results)}")
+
+
+def _print_report_header(config):
+    """Print analysis report header.
+
+    Args:
+        config: AnalysisConfig instance
+    """
+    print("\n" + "=" * 120)
+    print("ENHANCED MARKET ANALYSIS REPORT")
+    print(f"Generated at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(
+        f"Analysis Configuration: Vol={config.high_volume_threshold}, Volatility={config.high_volatility_threshold}"
+    )
+    print("=" * 120)
+    print(
+        "Symbol  Price     %Chg    Conf   V-Cls   Vol-Cls  Vel-Cls  VWAP.Div  Trades  Rel.Str  Signals"
+    )
+    print("-" * 120)
+
+
+def _print_analysis_results(analysis_results):
+    """Print individual analysis results.
+
+    Args:
+        analysis_results: List of analysis result dictionaries
+    """
+    for result in analysis_results:
+        signal_str = ", ".join(result["signals"][:3]) if result["signals"] else ""
+        rel_strength = result.get("relative_strength", 0)
+
+        print(
+            f"{result['symbol']:<6} {result['price']:8.3f} {result['percent_change']:8.2f} "
+            f"{result['confidence_score']:6.2f} {result['volume_class']:<7} {result['volatility_class']:<8} "
+            f"{result['velocity_class']:<8} {result['vwap_divergence']:9.2f} "
+            f"{int(result['trades']):7d} {rel_strength:8.2f}  {signal_str}"
+        )
+
+
+def _calculate_summary_groups(analysis_results):
+    """Calculate summary groups from analysis results.
+
+    Args:
+        analysis_results: List of analysis result dictionaries
+
+    Returns:
+        tuple: (high_conf_results, extreme_vol_results, strong_signals)
+    """
+    high_conf_results = [r for r in analysis_results if r["confidence_score"] > 0.5]
+    extreme_vol_results = [
+        r for r in analysis_results if r["volume_class"] == "EXTREME"
+    ]
+    strong_signals = [r for r in analysis_results if abs(r["signal_strength"]) > 2]
+    return high_conf_results, extreme_vol_results, strong_signals
+
+
+def _print_top_symbols(high_conf_results):
+    """Print top high-confidence symbols.
+
+    Args:
+        high_conf_results: List of high confidence results
+    """
+    if not high_conf_results:
+        return
+
+    print("\nTop High-Confidence Symbols:")
+    high_conf_sorted = sorted(
+        high_conf_results, key=lambda x: x["confidence_score"], reverse=True
+    )
+    for result in high_conf_sorted[:5]:
+        print(
+            f"  {result['symbol']}: {result['confidence_score']:.2f} confidence, {', '.join(result['signals'][:2])}"
+        )
+
+
+def _print_summary_statistics(analysis_results):
+    """Print summary statistics section.
+
+    Args:
+        analysis_results: List of analysis result dictionaries
+    """
+    if not analysis_results:
+        return
+
+    print("\n" + "=" * 60)
+    print("SUMMARY STATISTICS")
+    print("=" * 60)
+
+    high_conf_results, extreme_vol_results, strong_signals = _calculate_summary_groups(
+        analysis_results
+    )
+
+    print(f"High Confidence (>0.5): {len(high_conf_results)} symbols")
+    print(f"Extreme Volume: {len(extreme_vol_results)} symbols")
+    print(f"Strong Signals (|strength| > 2): {len(strong_signals)} symbols")
+
+    _print_top_symbols(high_conf_results)
+
+
+def _validate_snapshot(snapshot, min_price, min_volume):
+    """Validate snapshot meets filtering criteria.
+
+    Args:
+        snapshot: Wrapped snapshot data
+        min_price: Minimum price filter
+        min_volume: Minimum volume filter
+
+    Returns:
+        tuple: (is_valid, filter_reason) where filter_reason is:
+               None if valid, 'price' or 'volume' if filtered
+    """
+    if not snapshot or not snapshot.latest_trade:
+        return False, "no_data"
+
+    price = float(snapshot.latest_trade.price or 0)
+    if price < min_price:
+        return False, "price"
+
+    daily_vol = float(snapshot.daily_bar.volume or 0)
+    if daily_vol < min_volume:
+        return False, "volume"
+
+    return True, None
+
+
+def _analyze_single_symbol(
+    symbol, raw_snapshot, analyzer, historical_data, min_price, min_volume
+):
+    """Analyze a single symbol.
+
+    Args:
+        symbol: Stock symbol
+        raw_snapshot: Raw snapshot data
+        analyzer: EnhancedStockAnalyzer instance
+        historical_data: Historical bars data
+        min_price: Minimum price filter
+        min_volume: Minimum volume filter
+
+    Returns:
+        tuple: (result_dict, filter_reason) where result_dict is None if filtered
+    """
+    if not raw_snapshot:
+        return None, "no_data"
+
+    snapshot = wrap_snapshot(raw_snapshot)
+    is_valid, filter_reason = _validate_snapshot(snapshot, min_price, min_volume)
+    if not is_valid:
+        return None, filter_reason
+
+    historical_volumes, historical_trades = _prepare_historical_data(
+        snapshot, historical_data, symbol
+    )
+
+    (
+        breakout_data,
+        momentum_data,
+        volume_data,
+        velocity_data,
+        volatility_data,
+        signals,
+        signal_strength,
+        confidence_score,
+    ) = _perform_symbol_analysis(
+        snapshot, analyzer, historical_volumes, historical_trades
+    )
+
+    result = _create_analysis_result(
+        symbol,
+        snapshot,
+        momentum_data,
+        volume_data,
+        velocity_data,
+        volatility_data,
+        signals,
+        signal_strength,
+        confidence_score,
+    )
+
+    return result, None
+
+
+def _analyze_all_symbols(
+    universe, snapshots, analyzer, historical_data, min_price, min_volume
+):
+    """Analyze all symbols and collect results.
+
+    Args:
+        universe: List of symbols
+        snapshots: Snapshot data dict
+        analyzer: EnhancedStockAnalyzer instance
+        historical_data: Historical bars data
+        min_price: Minimum price filter
+        min_volume: Minimum volume filter
+
+    Returns:
+        tuple: (analysis_results, filtered_count, price_filtered,
+                volume_filtered, error_count)
+    """
+    filtered_count = 0
+    price_filtered = 0
+    volume_filtered = 0
+    error_count = 0
+    analysis_results = []
+
+    print(f"\nApplying filters (min_price: ${min_price}, min_volume: {min_volume:,})")
+
+    for symbol in universe:
+        try:
+            raw_snapshot = snapshots.get(symbol)
+            result, filter_reason = _analyze_single_symbol(
+                symbol, raw_snapshot, analyzer, historical_data, min_price, min_volume
+            )
+
+            if result is None:
+                if filter_reason == "price":
+                    price_filtered += 1
+                elif filter_reason == "volume":
+                    volume_filtered += 1
+                else:
+                    filtered_count += 1
+            else:
+                analysis_results.append(result)
+
+        except Exception:
+            error_count += 1
+            continue
+
+    return (
+        analysis_results,
+        filtered_count,
+        price_filtered,
+        volume_filtered,
+        error_count,
+    )
+
+
+def _add_industry_analysis(analysis_results, analyzer):
+    """Add industry analysis to results.
+
+    Args:
+        analysis_results: List of analysis results
+        analyzer: EnhancedStockAnalyzer instance
+    """
+    for result in analysis_results:
+        industry_data = analyzer.industry_analyzer.analyze_sector_momentum(
+            analysis_results, result["symbol"]
+        )
+        result.update(industry_data)
+
+
+def run(args):
+    """Enhanced run function with configurable parameters"""
+    config = _load_config(args)
 
     symbol_list = os.path.expanduser(str(args.list))
     min_price = float(args.min_price) if args.min_price else 0.0
@@ -800,209 +1494,44 @@ def run(args):
         f"Configuration: Volume threshold: {config.high_volume_threshold}, Volatility threshold: {config.high_volatility_threshold}"
     )
 
-    # Load symbols
-    if symbol_list:
-        try:
-            with open(symbol_list, "r") as file:
-                universe = [
-                    row.strip().split()[0].upper() for row in file if row.strip() != ""
-                ]
-            print(f"Read {len(universe)} symbols from {symbol_list}")
-        except Exception as e:
-            print(f"Error reading {symbol_list}: {e}")
-            return
-    else:
-        print("No symbol list provided.")
+    universe = _load_symbols(symbol_list)
+    if not universe:
         return
 
-    # Fetch market data
-    print("Fetching market data...")
-    try:
-        symbols = ",".join(universe)
-        url = f"{BASE_URL}/v2/stocks/snapshots?symbols={symbols}&feed=sip"
-        headers = {
-            "accept": "application/json",
-            "APCA-API-KEY-ID": API_KEY_ID,
-            "APCA-API-SECRET-KEY": SECRET_KEY_ID,
-        }
-        response = requests.get(url, headers=headers, timeout=30)
-        snapshots = response.json()
-        print(f"Retrieved data for {len(snapshots)} symbols")
-    except Exception as e:
-        print(f"Error fetching snapshots: {e}")
+    snapshots = _fetch_market_snapshots(universe)
+    if not snapshots:
         return
 
-    # Fetch historical data
     print("Fetching historical data for enhanced analysis...")
     historical_data = asyncio.run(
         fetch_historical_data(universe, timeframe=timeframe, trading_days=trading_days)
     )
 
-    # Initialize enhanced analyzer
     analyzer = EnhancedStockAnalyzer(config)
-    filtered_count = 0
-    price_filtered = 0
-    volume_filtered = 0
-    error_count = 0
-    analysis_results = []
 
-    print(f"\nApplying filters (min_price: ${min_price}, min_volume: {min_volume:,})")
-
-    # Analyze each symbol
-    for symbol in universe:
-        try:
-            raw_snapshot = snapshots.get(symbol)
-            if not raw_snapshot:
-                filtered_count += 1
-                continue
-
-            snapshot = wrap_snapshot(raw_snapshot)
-            if not snapshot or not snapshot.latest_trade:
-                filtered_count += 1
-                continue
-
-            price = float(snapshot.latest_trade.price or 0)
-            if price < min_price:
-                price_filtered += 1
-                continue
-
-            daily_vol = float(snapshot.daily_bar.volume or 0)
-            if daily_vol < min_volume:
-                volume_filtered += 1
-                continue
-
-            # Get historical data for analysis
-            symbol_bars = historical_data.get(symbol, [])
-            historical_volumes = [bar["v"] for bar in symbol_bars if "v" in bar]
-            historical_trades = [bar.get("n", 0) for bar in symbol_bars]
-
-            if len(historical_volumes) < 2:
-                historical_volumes.append(daily_vol)
-            if len(historical_trades) < 2:
-                historical_trades.append(int(snapshot.daily_bar.trades or 0))
-
-            # Enhanced analysis
-            breakout_data = analyzer.analyze_breakout_potential(snapshot)
-            momentum_data = analyzer.analyze_momentum_exhaustion(snapshot)
-            volume_data = analyzer.analyze_volume_pattern(
-                snapshot, historical_volumes, historical_trades
-            )
-            velocity_data = analyzer.analyze_price_velocity(snapshot)
-            volatility_data = analyzer.calculate_advanced_volatility(snapshot)
-
-            signals, signal_strength, confidence_score = (
-                analyzer.generate_enhanced_signals(
-                    snapshot,
-                    breakout_data,
-                    momentum_data,
-                    volume_data,
-                    velocity_data,
-                    volatility_data,
-                )
-            )
-
-            # Calculate percent change
-            prev_close = float(snapshot.prev_daily_bar.close or 0)
-            percent_change = ((price - prev_close) / max(prev_close, 0.01)) * 100
-
-            # Store enhanced results
-            result = {
-                "symbol": symbol,
-                "price": price,
-                "percent_change": percent_change,
-                "signal_strength": signal_strength,
-                "confidence_score": confidence_score,
-                "volume_ratio": volume_data.get("vol_ratio", 0),
-                "volume_acceleration": volume_data.get("vol_acceleration", 0),
-                "volume_class": volume_data.get("volume_class", "NORMAL"),
-                "volatility": volatility_data.get("volatility", 0),
-                "volatility_class": volatility_data.get("volatility_class", "LOW"),
-                "velocity_class": velocity_data.get("velocity_class", "NEUTRAL"),
-                "vwap_divergence": momentum_data.get("daily_vwap_divergence", 0),
-                "trades": volume_data.get("trades", 0),
-                "trades_zscore": volume_data.get("trades_zscore", 0),
-                "volume_zscore": volume_data.get("volume_zscore", 0),
-                "momentum_sustainability": momentum_data.get(
-                    "momentum_sustainability", 0
-                ),
-                "signals": signals,
-            }
-
-            analysis_results.append(result)
-
-        except Exception:
-            error_count += 1
-            continue
-
-    # Add industry analysis for results
-    for result in analysis_results:
-        industry_data = analyzer.industry_analyzer.analyze_sector_momentum(
-            analysis_results, result["symbol"]
+    (analysis_results, filtered_count, price_filtered, volume_filtered, error_count) = (
+        _analyze_all_symbols(
+            universe, snapshots, analyzer, historical_data, min_price, min_volume
         )
-        result.update(industry_data)
+    )
 
-    print("\nFiltering results:")
-    print(f"No data: {filtered_count}")
-    print(f"Price < ${min_price}: {price_filtered}")
-    print(f"Volume < {min_volume:,}: {volume_filtered}")
-    print(f"Errors: {error_count}")
-    print(f"Passing symbols: {len(analysis_results)}")
+    _add_industry_analysis(analysis_results, analyzer)
 
-    # Sort results (ascending order so best results appear last)
+    _print_filtering_summary(
+        filtered_count,
+        price_filtered,
+        volume_filtered,
+        error_count,
+        analysis_results,
+        min_price,
+        min_volume,
+    )
+
     analysis_results.sort(key=lambda x: x.get(sort_column, 0), reverse=False)
 
-    # Print enhanced results
-    print("\n" + "=" * 120)
-    print("ENHANCED MARKET ANALYSIS REPORT")
-    print(f"Generated at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print(
-        f"Analysis Configuration: Vol={config.high_volume_threshold}, Volatility={config.high_volatility_threshold}"
-    )
-    print("=" * 120)
-    print(
-        "Symbol  Price     %Chg    Conf   V-Cls   Vol-Cls  Vel-Cls  VWAP.Div  Trades  Rel.Str  Signals"
-    )
-    print("-" * 120)
-
-    for result in analysis_results:
-        signal_str = (
-            ", ".join(result["signals"][:3]) if result["signals"] else ""
-        )  # Limit to 3 signals
-        rel_strength = result.get("relative_strength", 0)
-
-        print(
-            f"{result['symbol']:<6} {result['price']:8.3f} {result['percent_change']:8.2f} "
-            f"{result['confidence_score']:6.2f} {result['volume_class']:<7} {result['volatility_class']:<8} "
-            f"{result['velocity_class']:<8} {result['vwap_divergence']:9.2f} "
-            f"{int(result['trades']):7d} {rel_strength:8.2f}  {signal_str}"
-        )
-
-    # Print summary statistics
-    if analysis_results:
-        print("\n" + "=" * 60)
-        print("SUMMARY STATISTICS")
-        print("=" * 60)
-
-        high_conf_results = [r for r in analysis_results if r["confidence_score"] > 0.5]
-        extreme_vol_results = [
-            r for r in analysis_results if r["volume_class"] == "EXTREME"
-        ]
-        strong_signals = [r for r in analysis_results if abs(r["signal_strength"]) > 2]
-
-        print(f"High Confidence (>0.5): {len(high_conf_results)} symbols")
-        print(f"Extreme Volume: {len(extreme_vol_results)} symbols")
-        print(f"Strong Signals (|strength| > 2): {len(strong_signals)} symbols")
-
-        if high_conf_results:
-            print("\nTop High-Confidence Symbols:")
-            # Sort high confidence results by confidence score descending for display
-            high_conf_sorted = sorted(
-                high_conf_results, key=lambda x: x["confidence_score"], reverse=True
-            )
-            for result in high_conf_sorted[:5]:
-                print(
-                    f"  {result['symbol']}: {result['confidence_score']:.2f} confidence, {', '.join(result['signals'][:2])}"
-                )
+    _print_report_header(config)
+    _print_analysis_results(analysis_results)
+    _print_summary_statistics(analysis_results)
 
 
 if __name__ == "__main__":
