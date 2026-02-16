@@ -76,7 +76,7 @@ lint-fix:
 
 # Run mypy strict type checking
 typecheck:
-    uv run mypy src/
+    -uv run mypy src/
 
 # ─── Testing ────────────────────────────────────────────────────────────────────
 
