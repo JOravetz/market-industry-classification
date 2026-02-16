@@ -995,6 +995,25 @@ Output: Catalyst: REGULATORY
 
 This transforms the system from "something unusual is happening in pharma" to "here is exactly what is happening, who it affects, and how long it will last."
 
+## Disclaimer
+
+**This project is for educational and informational purposes only. It does not constitute investment advice, trading advice, financial advice, or any other kind of professional advice.**
+
+The author is not a registered investment advisor, broker-dealer, or financial planner. Nothing in this repository — including source code, documentation, example output, and performance data — should be construed as a recommendation to buy, sell, or hold any security or financial instrument.
+
+**Past performance is not indicative of future results.** Trading results presented in this document reflect historical performance under specific market conditions and are not a guarantee, promise, or prediction of future returns. Markets change. Strategies that performed well in the past may produce losses in the future.
+
+**Trading involves substantial risk of loss.** Trading volatile, low-priced securities carries a high degree of risk and is not suitable for all investors. You may lose some or all of your invested capital. You should not trade with money you cannot afford to lose. Before making any trading or investment decision, consult a licensed financial advisor who can evaluate your personal financial situation, risk tolerance, and investment objectives.
+
+**This software is provided "as is," without warranty of any kind, express or implied**, including but not limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement. In no event shall the author or copyright holder be liable for any claim, damages, or other liability — whether in an action of contract, tort, or otherwise — arising from, out of, or in connection with the software or the use or other dealings in the software.
+
+**By using this software, you acknowledge that:**
+
+- You are solely responsible for your own trading and investment decisions
+- You have read and understand the risks involved in trading securities
+- You will not hold the author liable for any financial losses resulting from the use of this software
+- Any trading you conduct based on information from this project is done entirely at your own risk
+
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
