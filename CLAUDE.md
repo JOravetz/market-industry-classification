@@ -101,7 +101,7 @@ SEC EDGAR / OSHA / Alpaca APIs
 
 ### Key Patterns
 
-- **Configuration**: Pydantic `BaseSettings` classes in `src/core/settings.py` reading from `.env` file. Sections: `APISettings`, `DatabaseSettings`, `ProcessingSettings`, `LoggingSettings`. Access via `get_settings()`.
+- **Configuration**: Pydantic `BaseSettings` classes in `src/core/settings.py` reading from environment variables. Sections: `APISettings`, `DatabaseSettings`, `ProcessingSettings`, `LoggingSettings`. Access via `get_settings()`.
 - **Retry/Resilience**: `@retry` decorator and `CircuitBreaker` class in `src/core/retry.py` with configurable `BackoffStrategy` (exponential/linear/constant)
 - **Validation**: Factory functions `create_company_validator()`, `create_sic_validator()` producing `DataValidator` instances. Standalone validators: `is_valid_sic_code()`, `is_valid_ticker_symbol()`, `is_valid_cik()`. `SanitizationLevel` enum (Basic/Standard/Strict).
 - **Database**: Context manager pattern for transactions with auto-commit/rollback. `ConnectionStats` tracks metrics.
@@ -117,11 +117,11 @@ Single `sic_codes` table with hierarchical SIC structure:
 
 ### Required Environment Variables
 ```bash
-APCA_API_KEY_ID=...        # Alpaca API key (for market data)
-APCA_API_SECRET_KEY=...    # Alpaca API secret
+export APCA_API_KEY_ID=...        # Alpaca API key (for market data)
+export APCA_API_SECRET_KEY=...    # Alpaca API secret
 ```
 
-See `.env.example` for all 47 configurable variables across API, database, processing, logging, and feature flag sections. Environment-specific YAML configs in `config/`.
+See `.env.example` for a reference of all 47 configurable variables across API, database, processing, logging, and feature flag sections. Environment-specific YAML configs in `config/`.
 
 ### Key Paths
 - Database: `data/cache/sic_database.db`

@@ -2,7 +2,7 @@
 Centralized configuration management for JJO Industry Classification System.
 
 This module provides a unified configuration system using Pydantic for validation
-and environment variable support with .env files.
+and environment variable support.
 """
 
 from pathlib import Path
@@ -13,7 +13,7 @@ try:
     from pydantic_settings import BaseSettings
 except ImportError:
     from pydantic import BaseSettings
-from pydantic import Field, validator
+from pydantic import AliasChoices, Field, validator
 from pydantic.types import SecretStr
 
 
@@ -21,49 +21,53 @@ class APISettings(BaseSettings):
     """API configuration settings."""
 
     class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
         extra = "ignore"
 
     # Alpaca API settings
-    alpaca_api_key_id: Optional[str] = Field(default=None, env="APCA_API_KEY_ID")
+    alpaca_api_key_id: Optional[str] = Field(
+        default=None,
+        validation_alias=AliasChoices("APCA_API_KEY_ID", "ALPACA_API_KEY_ID"),
+    )
     alpaca_api_secret_key: Optional[SecretStr] = Field(
-        default=None, env="APCA_API_SECRET_KEY"
+        default=None,
+        validation_alias=AliasChoices("APCA_API_SECRET_KEY", "ALPACA_API_SECRET_KEY"),
     )
-    alpaca_base_url: str = Field(
-        default="https://data.alpaca.markets", env="ALPACA_BASE_URL"
-    )
+    alpaca_base_url: str = Field(default="https://data.alpaca.markets")
 
     # SEC API settings
-    sec_base_url: str = Field(
-        default="https://data.sec.gov/submissions/", env="SEC_BASE_URL"
-    )
+    sec_base_url: str = Field(default="https://data.sec.gov/submissions/")
     sec_user_agent: str = Field(
-        default="JJO Industry Classification (jjoravet@gmail.com)", env="SEC_USER_AGENT"
+        default="JJO Industry Classification (jjoravet@gmail.com)"
     )
-    sec_rate_limit: int = Field(default=10, env="SEC_RATE_LIMIT")  # requests per second
+    sec_rate_limit: int = Field(default=10)  # requests per second
 
     # OSHA scraping settings
-    osha_base_url: str = Field(
-        default="https://www.osha.gov/pls/imis/sic_manual", env="OSHA_BASE_URL"
-    )
-    osha_scrape_delay: float = Field(default=1.0, env="OSHA_SCRAPE_DELAY")
+    osha_base_url: str = Field(default="https://www.osha.gov/pls/imis/sic_manual")
+    osha_scrape_delay: float = Field(default=1.0)
 
 
 class DatabaseSettings(BaseSettings):
     """Database configuration settings."""
 
     class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
         extra = "ignore"
 
     database_path: Path = Field(
-        default=Path("data/cache/sic_database.db"), env="SIC_DATABASE_PATH"
+        default=Path("data/cache/sic_database.db"),
+        validation_alias=AliasChoices("SIC_DATABASE_PATH", "DATABASE_PATH"),
     )
-    connection_timeout: int = Field(default=30, env="DB_CONNECTION_TIMEOUT")
-    enable_connection_pooling: bool = Field(default=True, env="DB_ENABLE_POOLING")
-    pool_size: int = Field(default=5, env="DB_POOL_SIZE")
+    connection_timeout: int = Field(
+        default=30,
+        validation_alias=AliasChoices("DB_CONNECTION_TIMEOUT", "CONNECTION_TIMEOUT"),
+    )
+    enable_connection_pooling: bool = Field(
+        default=True,
+        validation_alias=AliasChoices("DB_ENABLE_POOLING", "ENABLE_CONNECTION_POOLING"),
+    )
+    pool_size: int = Field(
+        default=5,
+        validation_alias=AliasChoices("DB_POOL_SIZE", "POOL_SIZE"),
+    )
 
     @validator("database_path")
     def ensure_database_dir_exists(cls, v: Path) -> Path:
@@ -76,17 +80,16 @@ class ProcessingSettings(BaseSettings):
     """Data processing configuration settings."""
 
     class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
         extra = "ignore"
 
-    default_input_dir: Path = Field(default=Path("data/raw"), env="DEFAULT_INPUT_DIR")
-    default_output_dir: Path = Field(
-        default=Path("data/processed"), env="DEFAULT_OUTPUT_DIR"
+    default_input_dir: Path = Field(default=Path("data/raw"))
+    default_output_dir: Path = Field(default=Path("data/processed"))
+    batch_size: int = Field(
+        default=100,
+        validation_alias=AliasChoices("PROCESSING_BATCH_SIZE", "BATCH_SIZE"),
     )
-    batch_size: int = Field(default=100, env="PROCESSING_BATCH_SIZE")
-    max_retries: int = Field(default=3, env="MAX_RETRIES")
-    retry_delay: float = Field(default=1.0, env="RETRY_DELAY")
+    max_retries: int = Field(default=3)
+    retry_delay: float = Field(default=1.0)
 
     @validator("default_input_dir", "default_output_dir")
     def ensure_dirs_exist(cls, v: Path) -> Path:
@@ -99,18 +102,16 @@ class LoggingSettings(BaseSettings):
     """Logging configuration settings."""
 
     class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
         extra = "ignore"
 
-    log_level: str = Field(default="INFO", env="LOG_LEVEL")
+    log_level: str = Field(default="INFO")
     log_format: str = Field(
-        default="%(asctime)s - %(name)s - %(levelname)s - %(message)s", env="LOG_FORMAT"
+        default="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
     )
-    log_dir: Path = Field(default=Path("logs"), env="LOG_DIR")
-    enable_file_logging: bool = Field(default=True, env="ENABLE_FILE_LOGGING")
-    log_rotation: str = Field(default="midnight", env="LOG_ROTATION")
-    log_retention_days: int = Field(default=30, env="LOG_RETENTION_DAYS")
+    log_dir: Path = Field(default=Path("logs"))
+    enable_file_logging: bool = Field(default=True)
+    log_rotation: str = Field(default="midnight")
+    log_retention_days: int = Field(default=30)
 
     @validator("log_level")
     def validate_log_level(cls, v: str) -> str:
@@ -131,9 +132,9 @@ class Settings(BaseSettings):
     """Main settings class combining all configuration sections."""
 
     # Project metadata
-    project_name: str = Field(default="JJO Industry Classification", env="PROJECT_NAME")
-    version: str = Field(default="1.0.0", env="PROJECT_VERSION")
-    environment: str = Field(default="production", env="ENVIRONMENT")
+    project_name: str = Field(default="JJO Industry Classification")
+    version: str = Field(default="1.0.0")
+    environment: str = Field(default="production")
 
     # Sub-configurations
     api: APISettings = Field(default_factory=APISettings)
@@ -142,30 +143,15 @@ class Settings(BaseSettings):
     logging: LoggingSettings = Field(default_factory=LoggingSettings)
 
     # Feature flags
-    enable_async_processing: bool = Field(default=True, env="ENABLE_ASYNC_PROCESSING")
-    enable_caching: bool = Field(default=True, env="ENABLE_CACHING")
-    cache_ttl: int = Field(default=3600, env="CACHE_TTL")  # seconds
+    enable_async_processing: bool = Field(default=True)
+    enable_caching: bool = Field(default=True)
+    cache_ttl: int = Field(default=3600)  # seconds
 
     class Config:
         """Pydantic configuration."""
 
-        env_file = ".env"
-        env_file_encoding = "utf-8"
         case_sensitive = False
         extra = "ignore"
-
-        @classmethod
-        def customise_sources(
-            cls,
-            init_settings,
-            env_settings,
-            file_secret_settings,
-        ):
-            return (
-                init_settings,
-                env_settings,
-                file_secret_settings,
-            )
 
 
 @lru_cache()
