@@ -8,42 +8,62 @@ JJO Industry Classification System analyzes stock market data by industry sector
 
 ## Development Commands
 
-This project uses UV for package management.
+This project uses UV for package management. All commands are available as `just` recipes (`just --list` to see all).
 
 ```bash
-# Install dependencies
-pip install -r requirements.txt
-pip install -r requirements-dev.txt
+# Setup
+just install                              # Production deps
+just install-dev                          # All dev deps + tools (vulture, radon, xenon, pylint, pip-audit)
 
-# Run analysis by SIC code
-python src/processors/process_snapshot.py -s 2834          # Pharma
-python src/processors/process_snapshot.py -s 2834 --verbose # With debug output
-./scripts/process_snapshot.sh -s 2834                       # Wrapper with error handling
+# Analysis
+just analyze 2834                         # Analyze stocks by SIC code (default: 2834 Pharma)
+just analyze-verbose 2834                 # With debug output
+just snapshot                             # Generate market snapshot
 
-# Update SEC data / generate market snapshot
-python src/processors/SEC_api_update.py
-python src/processors/snapshot.py
-
-# Tests
-pytest                                    # All tests with coverage (configured in pyproject.toml)
-pytest --cov=src                          # Explicit coverage
-pytest -m unit                            # Unit tests only
-pytest -m integration                     # Integration tests only
-pytest -m "not slow"                      # Skip slow tests
-pytest tests/test_core_validation.py      # Single test file
+# Data
+just update-sec                           # SEC EDGAR data sync
+just update-db                            # Full DB update pipeline
+just init-db                              # Initialize database from scratch
 
 # Code quality
-pre-commit run --all-files                # All hooks (black, isort, flake8, mypy, bandit, autoflake, interrogate)
-black src/ tests/                         # Format (line-length=88)
-isort src/ tests/                         # Sort imports (profile=black)
-ruff check src/ tests/                    # Fast lint
-flake8 src/ tests/                        # Lint (max-complexity=12, google docstrings)
-mypy src/                                 # Type check
-bandit -r src/                            # Security scan
+just check                                # fmt + lint + typecheck
+just fmt                                  # black + isort
+just lint                                 # ruff + flake8
+just lint-fix                             # Auto-fix lint issues
+just typecheck                            # mypy
 
-# Database initialization
-python src/database/create_sic_table_db.py
-python src/database/import_sic_data.py
+# Testing
+just test                                 # All tests with coverage
+just test-unit                            # Unit tests only
+just test-integration                     # Integration tests only
+just test-fast                            # Skip slow tests
+just test-file tests/test_core_validation.py  # Single file
+just test-cov                             # HTML coverage report
+
+# Code health
+just dead-code                            # Vulture: unused code detection
+just complexity                           # Radon: cyclomatic complexity >= C
+just maintainability                      # Radon: maintainability index B or worse
+just complexity-report                    # Full complexity + xenon threshold gate
+just duplicates                           # Pylint: copy-pasted code blocks
+just srp                                  # SRP check: large files, complex functions, low maintainability
+just coupling                             # Import density and most-imported modules
+just loc                                  # Lines of code by directory
+
+# Security
+just security                             # Bandit security scanner
+just audit-deps                           # pip-audit: dependency vulnerabilities
+
+# Profiling & docs
+just profile-mem <script>                 # Memory profiler
+just docs-coverage                        # Interrogate: docstring coverage
+
+# CI & meta
+just ci                                   # Full pipeline: fmt-check, lint, typecheck, test, security, dead-code, audit-deps
+just ci-quick                             # Quick: fmt-check, lint, test-fast
+just audit                                # Full audit: security, deps, dead-code, duplicates, srp, complexity, docs
+just pre-commit                           # All pre-commit hooks
+just clean                                # Remove caches and build artifacts
 ```
 
 ### Installed CLI Entry Points
