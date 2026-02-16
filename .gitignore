@@ -47,6 +47,7 @@ Thumbs.db
 
 # Audit reports
 audit-report-*.txt
+ci-report-*.txt
 
 # Tox
 .tox/
