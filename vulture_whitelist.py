@@ -56,6 +56,7 @@ validate_environment_settings
 
 # ── Pydantic BaseSettings fields and Config classes (settings.py) ────────────
 Config
+model_config
 extra
 case_sensitive
 alpaca_api_key_id

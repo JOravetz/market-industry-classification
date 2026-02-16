@@ -221,7 +221,7 @@ profile-mem script *args:
 
 # Check docstring coverage
 docs-coverage:
-    -uv run interrogate src/ -v
+    -uv run docstr-coverage src/ --skip-init --skip-magic
 
 # ─── CI Pipelines ──────────────────────────────────────────────────────────────
 
