@@ -8,15 +8,16 @@ default:
 
 # ─── Setup ──────────────────────────────────────────────────────────────────────
 
-# Install production dependencies
+# Install production dependencies only
 install:
-    uv pip install -r requirements.txt
+    uv pip install -e .
 
-# Install all dev dependencies and tools
-install-dev:
-    uv pip install -r requirements.txt
-    uv pip install -r requirements-dev.txt
-    uv pip install vulture radon xenon pylint pip-audit docstr-coverage
+# Sync all dev dependencies (fast when already installed)
+sync:
+    uv pip install -e ".[dev]"
+
+# Full dev environment setup (sync + pre-commit hooks)
+install-dev: sync
     uv run pre-commit install
 
 # ─── Analysis ───────────────────────────────────────────────────────────────────
@@ -226,14 +227,14 @@ docs-coverage:
 # ─── CI Pipelines ──────────────────────────────────────────────────────────────
 
 # Full CI pipeline: format check, lint, typecheck, test, security, dead code (saves report)
-ci:
+ci: sync
     #!/usr/bin/env bash
     report="ci-report-$(date +%Y-%m-%d).txt"
     { just fmt-check && just lint && just typecheck && just test && just security && just dead-code && just audit-deps; } > "$report" 2>&1
     echo "CI report saved to $report"
 
 # Quick CI: format check, lint, fast tests
-ci-quick: fmt-check lint test-fast
+ci-quick: sync fmt-check lint test-fast
 
 # ─── Cleanup ────────────────────────────────────────────────────────────────────
 
@@ -250,14 +251,14 @@ clean:
 # ─── Meta Recipes ───────────────────────────────────────────────────────────────
 
 # Run all code quality checks: format, lint, typecheck
-check: fmt lint typecheck
+check: sync fmt lint typecheck
 
 # Run all pre-commit hooks on all files
-pre-commit:
+pre-commit: sync
     uv run pre-commit run --all-files
 
 # Full code audit: security, deps, dead code, duplicates, SRP, complexity, docs (saves report)
-audit:
+audit: sync
     #!/usr/bin/env bash
     report="audit-report-$(date +%Y-%m-%d).txt"
     { just security; just audit-deps; just dead-code; just duplicates; just srp; just complexity-report; just docs-coverage; } > "$report" 2>&1
