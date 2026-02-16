@@ -61,7 +61,7 @@ Based on our entire conversation, you're in an **exceptionally strong position**
 ### **2. Signal Degradation Over Time (40% risk)**
 **The concern:** As more people use similar approaches, edge diminishes
 
-**Reality check:** 
+**Reality check:**
 - You have proprietary institutional flow detection others don't
 - Market microstructure signals are harder to arbitrage away
 - You'll likely have 1-2+ years of edge minimum
@@ -74,7 +74,7 @@ Based on our entire conversation, you're in an **exceptionally strong position**
 - 15-25% annual returns with reasonable drawdowns
 - Valuable learning experience and potential commercial product
 
-### **Moderately Likely (25% probability): "Exceptional Success"** 
+### **Moderately Likely (25% probability): "Exceptional Success"**
 - System achieves 65-70%+ win rates consistently
 - Significant outperformance vs benchmarks
 - Strong commercial potential as SaaS product

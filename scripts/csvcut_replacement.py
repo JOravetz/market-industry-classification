@@ -3,9 +3,10 @@
 Simple replacement for csvcut command
 Usage: python csvcut_replacement.py -c <column_number> [input_file]
 """
-import sys
-import csv
+
 import argparse
+import csv
+import sys
 
 
 def main():

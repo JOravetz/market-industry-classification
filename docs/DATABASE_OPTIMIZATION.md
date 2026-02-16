@@ -259,7 +259,7 @@ conn.close()
 from database import get_database_manager
 db_manager = get_database_manager()
 result = db_manager.execute_with_retry(
-    "SELECT * FROM sic_codes", 
+    "SELECT * FROM sic_codes",
     fetch_all=True
 )
 ```

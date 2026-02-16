@@ -12311,16 +12311,16 @@ BCH/USD|Bitcoin Cash / US Dollar
 BTC/USDC|Bitcoin / USD Coin
 GRT/USDC|The Graph / USD Coin
 PEPE/USD|Pepe / US Dollar
-ETH/BTC|Ethereum / Bitcoin 
+ETH/BTC|Ethereum / Bitcoin
 DOGE/USD|Dogecoin / US Dollar
-LTC/BTC|Litecoin / Bitcoin 
+LTC/BTC|Litecoin / Bitcoin
 AAVE/USD|Aave / US Dollar
 AAVE/USDT|Aave / USD Tether
 AVAX/USD|Avalanche / US Dollar
 AVAX/USDC|Avalanche / USD Coin
 BAT/USD|Basic Attention Token / US Dollar
 BAT/USDC|Basic Attention Token / USD Coin
-BCH/BTC|Bitcoin Cash / Bitcoin 
+BCH/BTC|Bitcoin Cash / Bitcoin
 BCH/USDC|Bitcoin Cash / USD Coin
 BCH/USDT|Bitcoin Cash / USD Tether
 BTC/USD|Bitcoin  / US Dollar
@@ -12334,7 +12334,7 @@ DOT/USDC|Polkadot / USD Coin
 ETH/USDC|Ethereum / USD Coin
 ETH/USDT|Ethereum / USD Tether
 GRT/USD|The Graph / US Dollar
-LINK/BTC|Chainlink / Bitcoin 
+LINK/BTC|Chainlink / Bitcoin
 LINK/USD|Chainlink / US Dollar
 LINK/USDC|Chainlink / USD Coin
 LINK/USDT|Chainlink / USD Tether

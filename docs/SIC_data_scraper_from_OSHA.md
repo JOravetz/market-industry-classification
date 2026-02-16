@@ -160,7 +160,7 @@ sic_code,description,source_url
     "source_url": "https://www.osha.gov/data/sic-manual/sic/01"
   },
   {
-    "sic_code": "0112", 
+    "sic_code": "0112",
     "description": "Rice",
     "source_url": "https://www.osha.gov/data/sic-manual/sic/01"
   }
@@ -188,7 +188,7 @@ import json
 
 def validate_sic_data():
     """Validate the completeness and quality of scraped SIC data"""
-    
+
     # Load the CSV data
     try:
         df = pd.read_csv('sic_manual_data.csv')
@@ -196,42 +196,42 @@ def validate_sic_data():
     except FileNotFoundError:
         print("❌ SIC data file not found. Run the scraper first.")
         return
-    
+
     # Check for required columns
     required_columns = ['sic_code', 'description', 'source_url']
     missing_columns = [col for col in required_columns if col not in df.columns]
-    
+
     if missing_columns:
         print(f"❌ Missing columns: {missing_columns}")
     else:
         print("✅ All required columns present")
-    
+
     # Check for empty values
     empty_codes = df['sic_code'].isna().sum()
     empty_descriptions = df['description'].isna().sum()
     empty_urls = df['source_url'].isna().sum()
-    
+
     print(f"Data Quality Report:")
     print(f"  Empty SIC codes: {empty_codes}")
-    print(f"  Empty descriptions: {empty_descriptions}")  
+    print(f"  Empty descriptions: {empty_descriptions}")
     print(f"  Empty URLs: {empty_urls}")
-    
+
     # Check SIC code format
     invalid_codes = 0
     for code in df['sic_code']:
         if not str(code).isdigit() or len(str(code)) < 2:
             invalid_codes += 1
-    
+
     print(f"  Invalid SIC code formats: {invalid_codes}")
-    
+
     # Division analysis
     divisions = {}
     for code in df['sic_code']:
         division = str(code)[0] if len(str(code)) > 0 else 'Unknown'
         divisions[division] = divisions.get(division, 0) + 1
-    
+
     print(f"Division distribution: {dict(sorted(divisions.items()))}")
-    
+
     # Sample data preview
     print(f"\nSample data:")
     print(df.head(3).to_string(index=False))
@@ -244,30 +244,30 @@ def validate_sic_data():
 ```python
 def compare_with_sec_data(sec_file_path):
     """Compare OSHA SIC data with SEC SIC data for validation"""
-    
+
     # Load OSHA data
     osha_df = pd.read_csv('sic_manual_data.csv')
     osha_codes = set(osha_df['sic_code'].astype(str))
-    
+
     # Load SEC data (assuming it has a 'sic' column)
     sec_df = pd.read_csv(sec_file_path, sep='|')  # Assuming pipe-delimited
     sec_codes = set(sec_df['sic'].astype(str))
-    
+
     # Find differences
     only_in_osha = osha_codes - sec_codes
     only_in_sec = sec_codes - osha_codes
     common_codes = osha_codes & sec_codes
-    
+
     print(f"Comparison Report:")
     print(f"  OSHA SIC codes: {len(osha_codes)}")
     print(f"  SEC SIC codes: {len(sec_codes)}")
     print(f"  Common codes: {len(common_codes)}")
     print(f"  Only in OSHA: {len(only_in_osha)}")
     print(f"  Only in SEC: {len(only_in_sec)}")
-    
+
     if only_in_osha:
         print(f"  Sample OSHA-only codes: {list(only_in_osha)[:10]}")
-    
+
     if only_in_sec:
         print(f"  Sample SEC-only codes: {list(only_in_sec)[:10]}")
 
@@ -282,27 +282,27 @@ def compare_with_sec_data(sec_file_path):
 ```python
 class CustomOSHASeleniumScraper(OSHASeleniumScraper):
     """Extended scraper with additional configuration options"""
-    
+
     def __init__(self, headless=True, custom_delay_range=(1, 3)):
         super().__init__()
         self.headless = headless
         self.delay_range = custom_delay_range
         self.setup_custom_driver()
-    
+
     def setup_custom_driver(self):
         """Setup driver with custom options"""
         chrome_options = Options()
-        
+
         if self.headless:
             chrome_options.add_argument('--headless')
-        
+
         # Add custom options for different environments
         chrome_options.add_argument('--window-size=1920,1080')
         chrome_options.add_argument('--disable-web-security')
         chrome_options.add_argument('--allow-running-insecure-content')
-        
+
         # Rest of setup...
-    
+
     def custom_random_delay(self):
         """Use custom delay range"""
         min_delay, max_delay = self.delay_range
@@ -328,10 +328,10 @@ def setup_docker_driver(self):
     chrome_options.add_argument('--disable-extensions')
     chrome_options.add_argument('--disable-plugins')
     chrome_options.add_argument('--disable-images')
-    
+
     # Use specific Chrome binary if needed
     chrome_options.binary_location = '/usr/bin/google-chrome'
-    
+
     return webdriver.Chrome(options=chrome_options)
 ```
 
@@ -348,7 +348,7 @@ def setup_ci_driver(self):
     chrome_options.add_argument('--disable-plugins')
     chrome_options.add_argument('--disable-default-apps')
     chrome_options.add_argument('--disable-background-timer-throttling')
-    
+
     return webdriver.Chrome(options=chrome_options)
 ```
 
@@ -360,13 +360,13 @@ import sqlite3
 
 def store_sic_data_in_database():
     """Store scraped SIC data in SQLite database"""
-    
+
     # Load CSV data
     df = pd.read_csv('sic_manual_data.csv')
-    
+
     # Connect to database
     conn = sqlite3.connect('sic_osha_data.db')
-    
+
     # Create table
     conn.execute('''
         CREATE TABLE IF NOT EXISTS osha_sic_codes (
@@ -376,18 +376,18 @@ def store_sic_data_in_database():
             scraped_date DATE DEFAULT CURRENT_DATE
         )
     ''')
-    
+
     # Insert data
     for _, row in df.iterrows():
         conn.execute('''
-            INSERT OR REPLACE INTO osha_sic_codes 
+            INSERT OR REPLACE INTO osha_sic_codes
             (sic_code, description, source_url)
             VALUES (?, ?, ?)
         ''', (row['sic_code'], row['description'], row['source_url']))
-    
+
     conn.commit()
     conn.close()
-    
+
     print(f"Stored {len(df)} SIC codes in database")
 
 # Usage
@@ -406,12 +406,12 @@ sic_data = pd.read_csv('sic_manual_data.csv').to_dict('records')
 @app.route('/sic/<sic_code>')
 def get_sic_info(sic_code):
     """API endpoint to get SIC code information"""
-    
+
     matching_codes = [
-        item for item in sic_data 
+        item for item in sic_data
         if str(item['sic_code']) == str(sic_code)
     ]
-    
+
     if matching_codes:
         return jsonify({
             'success': True,
@@ -427,16 +427,16 @@ def get_sic_info(sic_code):
 @app.route('/sic/search')
 def search_sic_codes():
     """Search SIC codes by description"""
-    
+
     query = request.args.get('q', '').lower()
     if not query:
         return jsonify({'error': 'Query parameter "q" required'}), 400
-    
+
     matches = [
         item for item in sic_data
         if query in item['description'].lower()
     ]
-    
+
     return jsonify({
         'success': True,
         'query': query,
@@ -452,21 +452,21 @@ if __name__ == '__main__':
 ```python
 def create_enhanced_sic_dataset():
     """Create enhanced SIC dataset with additional processing"""
-    
+
     # Load OSHA data
     df = pd.read_csv('sic_manual_data.csv')
-    
+
     # Add derived fields
     df['major_group'] = df['sic_code'].astype(str).str[:2]
     df['industry_group'] = df['sic_code'].astype(str).str[:3]
     df['description_length'] = df['description'].str.len()
     df['word_count'] = df['description'].str.split().str.len()
-    
+
     # Add industry division mapping
     division_mapping = {
         '01': 'Agriculture, Forestry, Fishing',
         '10': 'Mining',
-        '15': 'Construction', 
+        '15': 'Construction',
         '20': 'Manufacturing',
         '40': 'Transportation, Communications, Utilities',
         '50': 'Wholesale Trade',
@@ -475,23 +475,23 @@ def create_enhanced_sic_dataset():
         '70': 'Services',
         '80': 'Public Administration'
     }
-    
+
     df['division'] = df['major_group'].map(division_mapping)
-    
+
     # Create summary statistics
     summary = df.groupby('division').agg({
         'sic_code': 'count',
         'description_length': 'mean',
         'word_count': 'mean'
     }).round(2)
-    
+
     # Save enhanced dataset
     df.to_csv('sic_manual_enhanced.csv', index=False)
     summary.to_csv('sic_division_summary.csv')
-    
+
     print("Enhanced SIC dataset created:")
     print(summary)
-    
+
     return df
 
 # Usage
@@ -522,25 +522,25 @@ brew upgrade google-chrome
 ```python
 def debug_page_load():
     """Debug page loading issues"""
-    
+
     try:
         scraper = OSHASeleniumScraper()
         scraper.driver.get("https://www.osha.gov/data/sic-manual")
-        
+
         # Check if page loaded
         print(f"Current URL: {scraper.driver.current_url}")
         print(f"Page title: {scraper.driver.title}")
-        
+
         # Look for expected elements
         elements = scraper.driver.find_elements(By.CLASS_NAME, "view-content")
         print(f"Found {len(elements)} view-content elements")
-        
+
         # Save page source for inspection
         with open('debug_page_source.html', 'w') as f:
             f.write(scraper.driver.page_source)
-        
+
         print("Page source saved to debug_page_source.html")
-        
+
     except Exception as e:
         print(f"Debug error: {e}")
     finally:
@@ -585,24 +585,24 @@ curl -H "User-Agent: Mozilla/5.0 (compatible; Scraper/1.0)" \
 ```python
 def resume_from_checkpoint():
     """Resume scraping from saved progress"""
-    
+
     try:
         # Load existing progress
         with open('sic_data_progress.json', 'r') as f:
             existing_data = json.load(f)
-        
+
         print(f"Found {len(existing_data)} existing records")
-        
+
         # Get processed URLs to avoid duplicates
         processed_urls = set(item['source_url'] for item in existing_data)
-        
+
         # Continue scraping with modified scraper
         scraper = OSHASeleniumScraper()
         scraper.all_data = existing_data  # Start with existing data
-        
+
         # Modify run method to skip processed URLs
         # (Implementation would need to be added to main class)
-        
+
     except FileNotFoundError:
         print("No checkpoint file found. Starting fresh.")
         scraper = OSHASeleniumScraper()
@@ -618,11 +618,11 @@ def resume_from_checkpoint():
 ```python
 class FastOSHASeleniumScraper(OSHASeleniumScraper):
     """Optimized version for faster scraping"""
-    
+
     def setup_driver(self):
         """Setup optimized Chrome driver"""
         chrome_options = Options()
-        
+
         # Performance optimizations
         chrome_options.add_argument('--disable-images')
         chrome_options.add_argument('--disable-plugins')
@@ -630,7 +630,7 @@ class FastOSHASeleniumScraper(OSHASeleniumScraper):
         chrome_options.add_argument('--disable-dev-shm-usage')
         chrome_options.add_argument('--no-sandbox')
         chrome_options.add_argument('--disable-gpu')
-        
+
         # Reduce resource usage
         chrome_options.add_experimental_option('prefs', {
             'profile.default_content_setting_values': {
@@ -642,10 +642,10 @@ class FastOSHASeleniumScraper(OSHASeleniumScraper):
                 'media_stream': 2,  # Block media stream
             }
         })
-        
+
         self.driver = webdriver.Chrome(options=chrome_options)
         self.wait = WebDriverWait(self.driver, 10)  # Shorter timeout
-    
+
     def random_delay(self, min_seconds=1, max_seconds=2):
         """Shorter delays for faster processing"""
         delay = random.uniform(min_seconds, max_seconds)
@@ -659,12 +659,12 @@ import psutil
 
 def monitor_resources():
     """Monitor system resources during scraping"""
-    
+
     process = psutil.Process()
-    
+
     print(f"Memory usage: {process.memory_info().rss / 1024 / 1024:.1f} MB")
     print(f"CPU usage: {process.cpu_percent()}%")
-    
+
     # Force garbage collection
     gc.collect()
 
@@ -692,31 +692,31 @@ timeout 3600 uv run python SIC_data_scraper_from_OSHA.py >> "$LOG_FILE" 2>&1
 
 if [ $? -eq 0 ]; then
     echo "[$DATE] ✅ OSHA scraping completed successfully" >> "$LOG_FILE"
-    
+
     # Archive previous data
     if [ -f "sic_manual_data.csv" ]; then
         cp "sic_manual_data.csv" "archive/sic_manual_data_${DATE}.csv"
     fi
-    
+
     # Validate data quality
     python -c "
 import pandas as pd
 try:
-    df = pd.read_csv('sic_manual_data.csv')  
+    df = pd.read_csv('sic_manual_data.csv')
     print(f'✅ Validated {len(df)} SIC codes')
 except Exception as e:
     print(f'❌ Validation failed: {e}')
     exit(1)
 " >> "$LOG_FILE" 2>&1
-    
+
     # Send success notification
     echo "OSHA SIC data updated successfully. Found $(wc -l < sic_manual_data.csv) records." | \
         mail -s "OSHA SIC Update - Success" admin@company.com
-    
+
 else
     echo "[$DATE] ❌ OSHA scraping failed" >> "$LOG_FILE"
-    
-    # Send failure notification  
+
+    # Send failure notification
     echo "OSHA SIC data update failed. Check logs for details." | \
         mail -s "OSHA SIC Update - FAILED" admin@company.com
 fi
@@ -798,7 +798,7 @@ This tool is provided for educational and research purposes. **Important conside
 
 - ⚠️ **Web Scraping**: Respect OSHA website terms of service and server resources
 - ⚠️ **Rate Limiting**: Be considerate with request frequency and timing
-- ⚠️ **Data Accuracy**: Verify critical information independently 
+- ⚠️ **Data Accuracy**: Verify critical information independently
 - ⚠️ **Maintenance**: OSHA website structure may change without notice
 - ⚠️ **Resource Usage**: Monitor system resources during execution
 

@@ -134,10 +134,10 @@ The script generates a CSV file with the following structure:
 download_sic_codes() {
     local output_file="data/sic_codes.csv"
     local user_agent="StockAnalyzer/1.0 (+mailto:analyst@firm.com)"
-    
+
     echo "Downloading SIC codes..."
     uv run python sic_parser.py "$output_file" "$user_agent"
-    
+
     if [[ $? -eq 0 ]]; then
         echo "✅ SIC codes downloaded successfully"
         return 0
@@ -159,17 +159,17 @@ import pandas as pd
 
 def get_sic_codes():
     """Download and load SIC codes into a pandas DataFrame"""
-    
+
     # Download using the parser
     result = subprocess.run([
-        'uv', 'run', 'python', 'sic_parser.py', 
-        'temp_sic.csv', 
+        'uv', 'run', 'python', 'sic_parser.py',
+        'temp_sic.csv',
         'DataAnalyzer/1.0 (+mailto:analyst@company.com)'
     ], capture_output=True, text=True)
-    
+
     if result.returncode != 0:
         raise Exception(f"Failed to download SIC codes: {result.stderr}")
-    
+
     # Load into DataFrame
     df = pd.read_csv('temp_sic.csv')
     return df
@@ -269,19 +269,19 @@ from pathlib import Path
 
 def update_sic_data():
     """Update SIC codes as part of larger data pipeline"""
-    
+
     output_file = Path("data/sic_codes.csv")
     user_agent = "DataPipeline/2.0 (+mailto:data@company.com)"
-    
+
     try:
         result = subprocess.run([
             'uv', 'run', 'python', 'sic_parser.py',
             str(output_file), user_agent
         ], check=True, capture_output=True, text=True)
-        
+
         print(f"✅ SIC codes updated: {output_file}")
         return True
-        
+
     except subprocess.CalledProcessError as e:
         print(f"❌ SIC update failed: {e.stderr}")
         return False
@@ -295,7 +295,7 @@ if __name__ == "__main__":
 This tool is provided for educational and research purposes. When using this script:
 
 - ✅ **Do**: Include proper contact information in User-Agent
-- ✅ **Do**: Respect SEC.gov's rate limits and fair access policy  
+- ✅ **Do**: Respect SEC.gov's rate limits and fair access policy
 - ✅ **Do**: Use for legitimate research, analysis, and compliance purposes
 - ❌ **Don't**: Use for high-frequency automated requests
 - ❌ **Don't**: Redistribute SEC data without proper attribution

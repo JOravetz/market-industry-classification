@@ -6,7 +6,7 @@ An advanced stock market analysis tool that extends the original snapshot proces
 
 ### 🔍 Enhanced Pattern Recognition
 - **Advanced Breakout Detection**: Multi-level strength indicators (L1-L3) based on volume intensity
-- **Reversal Pattern Analysis**: Bullish/bearish exhaustion and volume divergence patterns  
+- **Reversal Pattern Analysis**: Bullish/bearish exhaustion and volume divergence patterns
 - **Momentum Detection**: Strong/extreme momentum with acceleration analysis
 - **Multi-timeframe Analysis**: Minute, daily, and multi-day velocity calculations
 

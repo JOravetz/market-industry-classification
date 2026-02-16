@@ -92,7 +92,6 @@ class PatternAnalyzer:
 
     def __init__(self):
         """Initialize pattern analyzer."""
-        pass
 
     def detect_consolidation(self, high, low, volume, avg_volume):
         """Detect consolidation pattern based on range and volume."""

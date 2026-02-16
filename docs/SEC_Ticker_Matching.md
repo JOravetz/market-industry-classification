@@ -44,7 +44,7 @@ pip install requests beautifulsoup4 pandas lxml
 **Ticker Database File**: `tickers.txt`
 ```
 AAPL|Apple Inc.
-MSFT|Microsoft Corporation  
+MSFT|Microsoft Corporation
 GOOGL|Alphabet Inc.
 TSLA|Tesla, Inc.
 NVDA|NVIDIA Corporation
@@ -103,7 +103,7 @@ Edit the script to change the target industry:
 ```python
 def main():
     sic_code = '3571'  # Technology - Electronic Computers
-    # sic_code = '6021'  # Banking - National Commercial Banks  
+    # sic_code = '6021'  # Banking - National Commercial Banks
     # sic_code = '2911'  # Energy - Petroleum Refining
     # sic_code = '3674'  # Semiconductors
 ```
@@ -128,7 +128,7 @@ def main():
 uv run python SEC_Ticker_Matching.py
 ```
 
-#### Technology Companies  
+#### Technology Companies
 ```bash
 # Edit script: sic_code = '3571'
 uv run python SEC_Ticker_Matching.py
@@ -171,18 +171,18 @@ import json
 
 def build_ticker_database():
     """Build comprehensive ticker database from SEC and other sources"""
-    
+
     # SEC official tickers
     sec_url = "https://www.sec.gov/files/company_tickers.json"
     response = requests.get(sec_url)
     sec_data = response.json()
-    
+
     with open('tickers.txt', 'w') as f:
         for key, company in sec_data.items():
             ticker = company['ticker']
             name = company['title']
             f.write(f"{ticker}|{name}\n")
-    
+
     print(f"Built ticker database with {len(sec_data)} companies")
 
 # Run this to create a comprehensive database
@@ -224,20 +224,20 @@ def process_multiple_sics():
     """Process multiple SIC codes in batch"""
     sic_codes = ['2834', '3571', '3674', '6021', '7372']
     all_results = []
-    
+
     for sic in sic_codes:
         print(f"\n=== Processing SIC {sic} ===")
         html_content = fetch_sec_data(sic)
         companies = parse_html(html_content)
         ticker_df = read_tickers()
         results = match_companies(companies, ticker_df)
-        
+
         # Add SIC code to results
         for result in results:
             result['SIC'] = sic
-            
+
         all_results.extend(results)
-        
+
     return all_results
 
 # Usage
@@ -251,13 +251,13 @@ import csv
 
 def save_results_to_csv(results, filename='sec_ticker_matches.csv'):
     """Save matching results to CSV file"""
-    
+
     fieldnames = ['CIK', 'SEC Company', 'Ticker', 'Matched Company', 'Match Quality']
-    
+
     with open(filename, 'w', newline='', encoding='utf-8') as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
-        
+
         for result in results:
             # Determine match quality
             if result['Ticker'] == 'No ticker found':
@@ -266,7 +266,7 @@ def save_results_to_csv(results, filename='sec_ticker_matches.csv'):
                 match_quality = 'Exact Match'
             else:
                 match_quality = 'Partial Match'
-                
+
             writer.writerow({
                 'CIK': result['CIK'],
                 'SEC Company': result['SEC Company'],
@@ -274,7 +274,7 @@ def save_results_to_csv(results, filename='sec_ticker_matches.csv'):
                 'Matched Company': result['Matched Company'],
                 'Match Quality': match_quality
             })
-    
+
     print(f"Results saved to {filename}")
 
 # Usage in main function
@@ -289,21 +289,21 @@ from difflib import SequenceMatcher
 def enhanced_match_companies(companies, ticker_df, threshold=0.8):
     """Enhanced matching using fuzzy string matching"""
     results = []
-    
+
     for company in companies:
         best_match = None
         best_score = 0
-        
+
         for index, ticker_row in ticker_df.iterrows():
             # Calculate similarity score
-            score = SequenceMatcher(None, 
-                                  company['Company'].lower(), 
+            score = SequenceMatcher(None,
+                                  company['Company'].lower(),
                                   ticker_row['Company'].lower()).ratio()
-            
+
             if score > best_score and score >= threshold:
                 best_score = score
                 best_match = ticker_row
-        
+
         if best_match is not None:
             results.append({
                 'CIK': company['CIK'],
@@ -320,7 +320,7 @@ def enhanced_match_companies(companies, ticker_df, threshold=0.8):
                 'Matched Company': 'No match found',
                 'Match Score': 0.0
             })
-    
+
     return results
 ```
 
@@ -334,9 +334,9 @@ import pandas as pd
 
 def store_matches_in_database(results):
     """Store matching results in SQLite database"""
-    
+
     conn = sqlite3.connect('sec_ticker_matches.db')
-    
+
     # Create table
     conn.execute('''
         CREATE TABLE IF NOT EXISTS company_matches (
@@ -349,11 +349,11 @@ def store_matches_in_database(results):
             updated_date DATE DEFAULT CURRENT_DATE
         )
     ''')
-    
+
     # Insert results
     for result in results:
         conn.execute('''
-            INSERT OR REPLACE INTO company_matches 
+            INSERT OR REPLACE INTO company_matches
             (cik, sec_company_name, ticker, matched_company_name, match_quality, sic_code)
             VALUES (?, ?, ?, ?, ?, ?)
         ''', (
@@ -364,7 +364,7 @@ def store_matches_in_database(results):
             'Exact' if result['SEC Company'] == result['Matched Company'] else 'Partial',
             '2834'  # Or pass as parameter
         ))
-    
+
     conn.commit()
     conn.close()
     print(f"Stored {len(results)} matches in database")
@@ -389,7 +389,7 @@ def match_tickers_api(sic_code):
         companies = parse_html(html_content)
         ticker_df = read_tickers()
         results = match_companies(companies, ticker_df)
-        
+
         return jsonify({
             'success': True,
             'sic_code': sic_code,
@@ -397,7 +397,7 @@ def match_tickers_api(sic_code):
             'matched_companies': len([r for r in results if r['Ticker'] != 'No ticker found']),
             'results': results
         })
-        
+
     except Exception as e:
         return jsonify({
             'success': False,
@@ -428,18 +428,18 @@ echo "Starting ticker matching process: $(date)"
 
 for sic in "${SIC_CODES[@]}"; do
     echo "Processing SIC code: $sic"
-    
+
     # Modify the script to use this SIC code (you'd need to implement this)
     # For now, manually edit the script or create a version that accepts command line args
-    
+
     uv run python SEC_Ticker_Matching.py > "$OUTPUT_DIR/sic_${sic}_results.txt" 2>&1
-    
+
     if [ $? -eq 0 ]; then
         echo "✅ Successfully processed SIC $sic"
     else
         echo "❌ Failed to process SIC $sic"
     fi
-    
+
     # Rate limiting - be respectful to SEC servers
     sleep 5
 done
@@ -460,12 +460,12 @@ echo "Processed $TOTAL_FILES SIC codes. Results in $OUTPUT_DIR" | \
 ```python
 def analyze_match_quality(results):
     """Analyze the quality of ticker matching results"""
-    
+
     total = len(results)
     exact_matches = 0
     partial_matches = 0
     no_matches = 0
-    
+
     for result in results:
         if result['Ticker'] == 'No ticker found':
             no_matches += 1
@@ -473,14 +473,14 @@ def analyze_match_quality(results):
             exact_matches += 1
         else:
             partial_matches += 1
-    
+
     print(f"\n=== Match Quality Analysis ===")
     print(f"Total companies processed: {total}")
     print(f"Exact matches: {exact_matches} ({exact_matches/total*100:.1f}%)")
     print(f"Partial matches: {partial_matches} ({partial_matches/total*100:.1f}%)")
     print(f"No matches: {no_matches} ({no_matches/total*100:.1f}%)")
     print(f"Overall success rate: {(exact_matches + partial_matches)/total*100:.1f}%")
-    
+
     return {
         'total': total,
         'exact_matches': exact_matches,
@@ -499,26 +499,26 @@ def analyze_match_quality(results):
 def validate_results(results):
     """Validate the integrity of matching results"""
     errors = []
-    
+
     for i, result in enumerate(results):
         # Check for required fields
         required_fields = ['CIK', 'SEC Company', 'Ticker', 'Matched Company']
         for field in required_fields:
             if field not in result or not result[field]:
                 errors.append(f"Row {i}: Missing {field}")
-        
+
         # Validate CIK format (should be numeric)
         if 'CIK' in result:
             try:
                 int(result['CIK'])
             except ValueError:
                 errors.append(f"Row {i}: Invalid CIK format: {result['CIK']}")
-        
+
         # Check ticker format (should be uppercase letters)
         if result.get('Ticker') and result['Ticker'] != 'No ticker found':
             if not result['Ticker'].isupper() or not result['Ticker'].isalpha():
                 errors.append(f"Row {i}: Suspicious ticker format: {result['Ticker']}")
-    
+
     if errors:
         print(f"⚠️  Found {len(errors)} validation errors:")
         for error in errors[:10]:  # Show first 10 errors
@@ -527,7 +527,7 @@ def validate_results(results):
             print(f"  ... and {len(errors) - 10} more errors")
     else:
         print("✅ All results passed validation")
-    
+
     return errors
 
 # Usage
@@ -591,21 +591,21 @@ print(df.head(10))
 def debug_html_parsing(sic_code):
     html_content = fetch_sec_data(sic_code)
     soup = BeautifulSoup(html_content, 'html.parser')
-    
+
     # Check for expected table structure
     tables = soup.find_all('table', class_='tableFile2')
     print(f"Found {len(tables)} tables with class 'tableFile2'")
-    
+
     if tables:
         rows = tables[0].find_all('tr')
         print(f"First table has {len(rows)} rows")
-        
+
         if len(rows) > 1:
             # Check first data row
             first_data_row = rows[1]
             cells = first_data_row.find_all('td')
             print(f"First data row has {len(cells)} cells")
-            
+
             if len(cells) >= 2:
                 print(f"Sample data - CIK: {cells[0].text.strip()}")
                 print(f"Sample data - Company: {cells[1].text.strip()}")
@@ -664,7 +664,7 @@ print(f'Execution time: {time.time() - start:.2f} seconds')
 
 ### Code Improvements
 - ✅ **Add command-line arguments** - Make SIC code configurable
-- ✅ **Implement fuzzy matching** - Handle company name variations better  
+- ✅ **Implement fuzzy matching** - Handle company name variations better
 - ✅ **Add logging** - Track processing progress and errors
 - ✅ **Output to files** - Save results in structured formats (CSV, JSON)
 
@@ -688,7 +688,7 @@ def main():
     parser.add_argument('--tickers', default='tickers.txt', help='Ticker database file')
     parser.add_argument('--output', help='Output CSV file')
     args = parser.parse_args()
-    
+
     # Use args.sic, args.tickers, args.output
 
 # 2. Configuration file support
@@ -704,7 +704,7 @@ output_dir = config.get('DEFAULT', 'output_directory')
 def load_ticker_sources():
     sources = [
         'nasdaq_tickers.txt',
-        'nyse_tickers.txt', 
+        'nyse_tickers.txt',
         'sec_tickers.txt'
     ]
     combined_df = pd.DataFrame()
@@ -720,7 +720,7 @@ def load_ticker_sources():
 This tool is provided for educational and research purposes. **Important considerations:**
 
 - ⚠️ **Web Scraping**: Respect SEC website terms of service
-- ⚠️ **Rate Limiting**: Be considerate of server resources  
+- ⚠️ **Rate Limiting**: Be considerate of server resources
 - ⚠️ **Data Accuracy**: Verify matches independently for critical applications
 - ⚠️ **Maintenance**: SEC website structure may change without notice
 

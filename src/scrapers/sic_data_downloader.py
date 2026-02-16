@@ -328,7 +328,7 @@ Sample entries:
             report += """
 Files Generated:
 - osha_sic_comprehensive.csv (Raw OSHA data)
-- sic4_simple.csv (Simple SIC4 data) 
+- sic4_simple.csv (Simple SIC4 data)
 - sec_sic_codes.csv (SEC comparison data)
 - sic_codes_unified.csv (Unified dataset)
 - sic_codes_unified.json (JSON format)

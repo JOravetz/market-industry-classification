@@ -363,18 +363,18 @@ import pandas as pd
 def get_sector_stocks(sic_code):
     """Get stocks for specific sector"""
     result = subprocess.run([
-        './process_snapshot.sh', 
+        './process_snapshot.sh',
         '-s', str(sic_code),
         '-o', f'temp_sic_{sic_code}.lis'
     ], capture_output=True, text=True)
-    
+
     if result.returncode != 0:
         raise Exception(f"Analysis failed: {result.stderr}")
-    
+
     # Read results
     with open(f'temp_sic_{sic_code}.lis') as f:
         stocks = [line.strip() for line in f]
-    
+
     return stocks
 
 # Usage
@@ -432,13 +432,13 @@ ExecStart=/opt/trading/scripts/process_snapshot.sh -s 2834
 
 ## License and Disclaimer
 
-**Author**: JJ Oravetz (jjoravet@gmail.com)  
+**Author**: JJ Oravetz (jjoravet@gmail.com)
 **Date**: October 28, 2024
 
 This script is provided for educational and research purposes. When using for trading or investment decisions:
 
 - ⚠️ **Market Risk**: Stock analysis involves financial risk
-- ⚠️ **Data Accuracy**: Verify all data sources independently  
+- ⚠️ **Data Accuracy**: Verify all data sources independently
 - ⚠️ **Compliance**: Ensure regulatory compliance for your use case
 - ⚠️ **No Warranty**: Script provided as-is without guarantees
 

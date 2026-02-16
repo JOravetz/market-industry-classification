@@ -99,7 +99,7 @@ Create a `.env` file in your project directory:
 # Required: Anthropic API Key
 ANTHROPIC_API_KEY=sk-ant-api03-your-key-here
 
-# Required: E2B API Key  
+# Required: E2B API Key
 E2B_API_KEY=your-e2b-key-here
 
 # Optional: Logging level
@@ -280,7 +280,7 @@ agent = Agent(
     "source_url": "https://www.osha.gov/data/sic-manual/sic/agriculture"
   },
   {
-    "sic_code": "0112", 
+    "sic_code": "0112",
     "description": "Rice",
     "source_url": "https://www.osha.gov/data/sic-manual/sic/agriculture"
   }
@@ -315,14 +315,14 @@ Division Distribution:
 - Division 3: 234 codes (Manufacturing)
 - Division 4: 89 codes (Transportation)
 - Division 5: 167 codes (Wholesale Trade)
-- Division 6: 98 codes (Retail Trade) 
+- Division 6: 98 codes (Retail Trade)
 - Division 7: 123 codes (Finance, Insurance, Real Estate)
 - Division 8: 78 codes (Services)
 - Division 9: 2 codes (Public Administration)
 
 Sample Entries:
 - SIC 0111: Wheat
-- SIC 0112: Rice  
+- SIC 0112: Rice
 - SIC 0115: Corn
 - SIC 0116: Soybeans
 - SIC 0119: Cash grains, not elsewhere classified
@@ -470,7 +470,7 @@ import asyncio
 
 async def process_divisions_parallel(divisions):
     tasks = [
-        extract_sic_data_from_division(url) 
+        extract_sic_data_from_division(url)
         for url in divisions[:5]  # Limit concurrent requests
     ]
     results = await asyncio.gather(*tasks)
@@ -499,7 +499,7 @@ import sqlite3
 def save_to_database(entries: List[SICEntry]):
     conn = sqlite3.connect('sic_data.db')
     cursor = conn.cursor()
-    
+
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS sic_codes (
             code TEXT PRIMARY KEY,
@@ -507,13 +507,13 @@ def save_to_database(entries: List[SICEntry]):
             source_url TEXT
         )
     ''')
-    
+
     for entry in entries:
         cursor.execute(
             'INSERT OR REPLACE INTO sic_codes VALUES (?, ?, ?)',
             (entry.sic_code, entry.description, entry.source_url)
         )
-    
+
     conn.commit()
     conn.close()
 ```

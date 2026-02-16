@@ -42,12 +42,10 @@ class Migration(ABC):
     @abstractmethod
     def up(self, db_manager: DatabaseManager) -> None:
         """Apply the migration."""
-        pass
 
     @abstractmethod
     def down(self, db_manager: DatabaseManager) -> None:
         """Rollback the migration."""
-        pass
 
     def get_checksum(self) -> str:
         """Generate checksum for migration validation."""
@@ -346,7 +344,7 @@ def create_initial_migrations() -> List[Migration]:
             sic_examples TEXT,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
-        
+
         CREATE INDEX IF NOT EXISTS idx_group_code ON sic_codes(group_code);
         CREATE INDEX IF NOT EXISTS idx_division_code ON sic_codes(division_code);
         CREATE INDEX IF NOT EXISTS idx_sic_name ON sic_codes(sic_name COLLATE NOCASE);
@@ -382,7 +380,7 @@ def create_initial_migrations() -> List[Migration]:
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (sic_code) REFERENCES sic_codes (sic_code)
         );
-        
+
         CREATE INDEX IF NOT EXISTS idx_companies_cik ON companies(cik);
         CREATE INDEX IF NOT EXISTS idx_companies_ticker ON companies(ticker);
         CREATE INDEX IF NOT EXISTS idx_companies_sic ON companies(sic_code);
@@ -410,7 +408,7 @@ def create_initial_migrations() -> List[Migration]:
     # Migration 003: Add views
     views_up = """
         CREATE VIEW IF NOT EXISTS sic_hierarchy AS
-        SELECT 
+        SELECT
             sic_code,
             sic_name,
             group_code,
@@ -419,9 +417,9 @@ def create_initial_migrations() -> List[Migration]:
             division_name
         FROM sic_codes
         ORDER BY division_code, group_code, sic_code;
-        
+
         CREATE VIEW IF NOT EXISTS company_sic_view AS
-        SELECT 
+        SELECT
             c.id,
             c.cik,
             c.company_name,

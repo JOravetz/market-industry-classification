@@ -7,7 +7,7 @@ A robust Python tool for fetching and maintaining comprehensive SEC company data
 The SEC API Update Tool provides automated data synchronization between the SEC's official company database and your local data systems. It fetches complete company profiles including:
 
 - 📊 **Company Information**: Names, CIK numbers, tickers, exchanges
-- 🏭 **Industry Classification**: SIC codes for sector analysis  
+- 🏭 **Industry Classification**: SIC codes for sector analysis
 - ✅ **Data Validation**: Ensures completeness and accuracy
 - 🔄 **Checkpoint Recovery**: Resume interrupted updates
 - 📈 **Progress Tracking**: Real-time processing status
@@ -182,7 +182,7 @@ Incomplete records: 924 (7.2%)
 
 Common error types:
 - No SIC code available: 650 occurrences
-- Rate limit exceeded: 89 occurrences  
+- Rate limit exceeded: 89 occurrences
 - HTTP Status 404: 185 occurrences
 ```
 
@@ -297,17 +297,17 @@ uv run python SEC_api_update.py
 # Check if successful
 if [ $? -eq 0 ]; then
     echo "✅ SEC update completed successfully"
-    
+
     # Archive old files
     mkdir -p archive/$(date +%Y%m)
     mv output/sec_data_complete_*.csv archive/$(date +%Y%m)/ 2>/dev/null
-    
+
     # Notify success
     echo "Daily SEC update completed successfully" | \
         mail -s "SEC Data Update - Success" admin@company.com
 else
     echo "❌ SEC update failed"
-    
+
     # Send failure notification
     echo "SEC data update failed. Check logs for details." | \
         mail -s "SEC Data Update - FAILED" admin@company.com
@@ -322,28 +322,28 @@ from pathlib import Path
 
 def update_and_load_sec_data():
     """Update SEC data and load into DataFrame"""
-    
+
     # Run the updater
     result = subprocess.run([
         'uv', 'run', 'python', 'SEC_api_update.py'
     ], capture_output=True, text=True)
-    
+
     if result.returncode != 0:
         raise Exception(f"SEC update failed: {result.stderr}")
-    
+
     # Find the latest complete data file
     output_dir = Path('output')
     complete_files = list(output_dir.glob('sec_data_complete_*.csv'))
-    
+
     if not complete_files:
         raise Exception("No complete data files found")
-    
+
     latest_file = max(complete_files, key=lambda x: x.stat().st_mtime)
-    
+
     # Load data
     df = pd.read_csv(latest_file, sep='|', quoting=1)  # QUOTE_ALL
     print(f"Loaded {len(df)} companies from {latest_file.name}")
-    
+
     return df
 
 # Usage
@@ -361,32 +361,32 @@ import pandas as pd
 
 def load_sec_data_to_database():
     """Load SEC data into SQLite database"""
-    
+
     # Update data first
     update_and_load_sec_data()
-    
+
     # Connect to database
     conn = sqlite3.connect('companies.db')
-    
+
     # Load latest data
     output_dir = Path('output')
-    latest_file = max(output_dir.glob('sec_data_complete_*.csv'), 
+    latest_file = max(output_dir.glob('sec_data_complete_*.csv'),
                      key=lambda x: x.stat().st_mtime)
-    
+
     df = pd.read_csv(latest_file, sep='|', quoting=1)
-    
+
     # Create table and insert data
     df.to_sql('companies', conn, if_exists='replace', index=False)
-    
+
     conn.execute("""
         CREATE INDEX IF NOT EXISTS idx_ticker ON companies(ticker);
         CREATE INDEX IF NOT EXISTS idx_sic ON companies(sic);
         CREATE INDEX IF NOT EXISTS idx_cik ON companies(cik);
     """)
-    
+
     conn.commit()
     conn.close()
-    
+
     print(f"Loaded {len(df)} companies into database")
 
 # Usage
@@ -403,7 +403,7 @@ tail -f logs/sec_update.log
 # Check for errors
 grep -i error logs/sec_update.log
 
-# View completion statistics  
+# View completion statistics
 grep "Complete records\|Incomplete records" output/update_summary_*.txt | tail -5
 ```
 
@@ -557,7 +557,7 @@ sudo systemctl status sec-updater.service
 - ✅ **Backup Critical Data**: SEC data changes frequently
 - ✅ **Monitor Quality**: Track completion rates over time
 
-### Performance Optimization  
+### Performance Optimization
 - ✅ **Batch Size Tuning**: Adjust based on network and system performance
 - ✅ **Rate Limiting**: Respect SEC API guidelines
 - ✅ **Resource Monitoring**: Watch memory and network usage
@@ -601,7 +601,7 @@ sudo systemctl status sec-updater.service
 This tool is provided for educational and research purposes. **Important considerations:**
 
 - ⚠️ **Data Accuracy**: Verify critical data independently
-- ⚠️ **API Terms**: Comply with SEC.gov terms of service  
+- ⚠️ **API Terms**: Comply with SEC.gov terms of service
 - ⚠️ **Rate Limiting**: Be respectful of SEC server resources
 - ⚠️ **Data Usage**: Ensure compliance with your organization's data policies
 

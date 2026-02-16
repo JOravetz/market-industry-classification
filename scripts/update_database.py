@@ -16,8 +16,8 @@ import argparse
 import logging
 import sys
 import time
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 # Add src to path for imports and get project root
 PROJECT_ROOT = Path(__file__).parent.parent

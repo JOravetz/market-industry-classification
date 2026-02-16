@@ -315,9 +315,9 @@ import pandas as pd
 
 def run_market_analysis(symbol_list, filters=None):
     """Run market analysis and return structured data"""
-    
+
     cmd = ['uv', 'run', 'python', 'snapshot.py', '--list', symbol_list]
-    
+
     if filters:
         if 'min_price' in filters:
             cmd.extend(['--min-price', str(filters['min_price'])])
@@ -325,12 +325,12 @@ def run_market_analysis(symbol_list, filters=None):
             cmd.extend(['--min-volume', str(filters['min_volume'])])
         if 'sort' in filters:
             cmd.extend(['--sort', filters['sort']])
-    
+
     result = subprocess.run(cmd, capture_output=True, text=True)
-    
+
     if result.returncode != 0:
         raise Exception(f"Analysis failed: {result.stderr}")
-    
+
     # Parse output (you'd implement parsing logic here)
     return result.stdout
 
@@ -342,7 +342,7 @@ def find_breakout_candidates():
         'min_volume': 500000,
         'sort': 'signal_strength'
     }
-    
+
     results = run_market_analysis('breakout_watchlist.txt', filters)
     return [line for line in results.split('\n') if 'BREAKOUT' in line]
 
@@ -352,7 +352,7 @@ def daily_momentum_scan():
         'min_price': 5.0,
         'sort': 'volume_ratio'
     }
-    
+
     return run_market_analysis('universe.txt', filters)
 ```
 
@@ -363,7 +363,7 @@ import schedule
 
 def market_monitor():
     """Continuous market monitoring"""
-    
+
     # High-frequency scan for day trading
     def intraday_scan():
         result = subprocess.run([
@@ -371,7 +371,7 @@ def market_monitor():
             '--list', 'daytrading.txt',
             '--sort', 'signal_strength'
         ], capture_output=True, text=True)
-        
+
         # Process results and trigger alerts
         lines = result.stdout.split('\n')
         for line in lines:
@@ -507,7 +507,7 @@ uv run python snapshot.py --list watchlist.txt --sort signal_strength | \
 while read line; do
     # Extract signal strength (assuming it's in a specific column)
     strength=$(echo "$line" | awk '{print $(NF-1)}')
-    
+
     if [[ "$strength" -ge "$ALERT_THRESHOLD" ]] 2>/dev/null; then
         echo "STRONG SIGNAL: $line"
         # Send email, webhook, etc.
@@ -523,20 +523,20 @@ from datetime import datetime
 
 def save_analysis_snapshot():
     """Save current analysis for backtesting"""
-    
+
     timestamp = datetime.now().isoformat()
-    
+
     # Run analysis
     result = subprocess.run([
         'uv', 'run', 'python', 'snapshot.py',
         '--list', 'universe.txt'
     ], capture_output=True, text=True)
-    
+
     # Save with timestamp
     filename = f"analysis_{timestamp.replace(':', '_')}.txt"
     with open(filename, 'w') as f:
         f.write(result.stdout)
-    
+
     print(f"Analysis saved to {filename}")
 
 # Run every hour during market hours

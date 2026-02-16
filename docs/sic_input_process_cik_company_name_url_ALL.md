@@ -71,7 +71,7 @@ The `read_json_data` function is responsible for reading and processing the SEC 
 
 - **Exclusion of OTC Exchanges:**
   - The function filters out companies listed on the OTC (Over-The-Counter) exchange.
-  
+
 - **Data Transformation:**
   - CIK numbers have their leading zeros removed.
   - Company names have spaces replaced with underscores.

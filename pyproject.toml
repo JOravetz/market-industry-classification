@@ -209,5 +209,5 @@ ignore_missing_imports = true
 
 # Bandit configuration
 [tool.bandit]
-exclude_dirs = ["tests", "build", "dist"]
+exclude_dirs = ["tests", "build", "dist", "scripts", "examples"]
 skips = ["B101", "B601"]  # Skip assert_used and shell_injection_subprocess

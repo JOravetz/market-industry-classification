@@ -191,7 +191,7 @@ uv run python edgar_search_test_v2.py --sic 6311 --output_format html
         "State/Country": "CA"
     },
     {
-        "CIK": "0000789019", 
+        "CIK": "0000789019",
         "Company Name": "Microsoft Corporation",
         "State/Country": "WA"
     },
@@ -290,7 +290,7 @@ for sic in "${SIC_CODES[@]}"; do
     uv run python edgar_search_test_v2.py \
         --sic "$sic" \
         --output_format "$OUTPUT_FORMAT"
-    
+
     # Rate limiting - be respectful to SEC servers
     sleep 5
 done
@@ -305,25 +305,25 @@ import csv
 
 def validate_edgar_data(filename, format_type):
     """Validate the integrity of EDGAR search results"""
-    
+
     if format_type == 'json':
         with open(filename, 'r') as f:
             data = json.load(f)
-            
+
         print(f"Validation Report for {filename}")
         print(f"Total companies: {len(data)}")
-        
+
         # Check for required fields
         required_fields = ['CIK', 'Company Name', 'State/Country']
         missing_fields = 0
-        
+
         for company in data:
             for field in required_fields:
                 if field not in company or not company[field]:
                     missing_fields += 1
-                    
+
         print(f"Missing field instances: {missing_fields}")
-        
+
         # Check CIK format
         invalid_ciks = 0
         for company in data:
@@ -331,25 +331,25 @@ def validate_edgar_data(filename, format_type):
             if not cik.isdigit() or len(cik) != 10:
                 invalid_ciks += 1
         print(f"Invalid CIK formats: {invalid_ciks}")
-        
+
         # State/Country analysis
         locations = {}
         for company in data:
             loc = company.get('State/Country', 'Unknown')
             locations[loc] = locations.get(loc, 0) + 1
-            
+
         print(f"Top locations: {sorted(locations.items(), key=lambda x: x[1], reverse=True)[:5]}")
-        
+
     elif format_type == 'csv':
         with open(filename, 'r') as f:
             reader = csv.DictReader(f)
             data = list(reader)
-            
+
         print(f"CSV Validation Report for {filename}")
         print(f"Total companies: {len(data)}")
-        
+
         # Similar validation logic for CSV
-        
+
 # Usage
 # validate_edgar_data('edgar_companies_2834.json', 'json')
 ```
@@ -361,11 +361,11 @@ import json
 
 def load_edgar_data_to_database(json_file, sic_code):
     """Load EDGAR search results into SQLite database"""
-    
+
     # Connect to database
     conn = sqlite3.connect('edgar_companies.db')
     cursor = conn.cursor()
-    
+
     # Create table if it doesn't exist
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS companies (
@@ -376,27 +376,27 @@ def load_edgar_data_to_database(json_file, sic_code):
             date_added DATE DEFAULT CURRENT_DATE
         )
     ''')
-    
+
     # Load JSON data
     with open(json_file, 'r') as f:
         companies = json.load(f)
-    
+
     # Insert data
     for company in companies:
         cursor.execute('''
-            INSERT OR REPLACE INTO companies 
+            INSERT OR REPLACE INTO companies
             (cik, company_name, state_country, sic_code)
             VALUES (?, ?, ?, ?)
         ''', (
             company['CIK'],
-            company['Company Name'], 
+            company['Company Name'],
             company['State/Country'],
             sic_code
         ))
-    
+
     conn.commit()
     conn.close()
-    
+
     print(f"Loaded {len(companies)} companies for SIC {sic_code} into database")
 
 # Usage
@@ -414,51 +414,51 @@ app = Flask(__name__)
 @app.route('/companies/<int:sic_code>')
 def get_companies_by_sic(sic_code):
     """API endpoint to get companies by SIC code"""
-    
+
     filename = f'edgar_companies_{sic_code}.json'
-    
+
     if not os.path.exists(filename):
         return jsonify({
             'error': f'No data available for SIC code {sic_code}',
             'message': 'Run the EDGAR search tool first to generate data'
         }), 404
-    
+
     try:
         with open(filename, 'r') as f:
             companies = json.load(f)
-        
+
         # Optional filtering and pagination
         state_filter = request.args.get('state')
         if state_filter:
             companies = [c for c in companies if c['State/Country'] == state_filter]
-        
+
         return jsonify({
             'sic_code': sic_code,
             'total_companies': len(companies),
             'companies': companies
         })
-        
+
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
 @app.route('/stats/<int:sic_code>')
 def get_sic_stats(sic_code):
     """Get statistics for a SIC code"""
-    
+
     filename = f'edgar_companies_{sic_code}.json'
-    
+
     if not os.path.exists(filename):
         return jsonify({'error': 'Data not found'}), 404
-    
+
     with open(filename, 'r') as f:
         companies = json.load(f)
-    
+
     # Calculate statistics
     locations = {}
     for company in companies:
         loc = company['State/Country']
         locations[loc] = locations.get(loc, 0) + 1
-    
+
     return jsonify({
         'sic_code': sic_code,
         'total_companies': len(companies),
@@ -481,26 +481,26 @@ import time
 
 def enhanced_main():
     """Enhanced main function with performance monitoring"""
-    
+
     start_time = time.time()
     company_count = 0
-    
+
     # ... existing logic ...
-    
+
     while has_more_companies:
         batch_start = time.time()
-        
+
         # ... fetch and process data ...
-        
+
         company_count += len(company_data)
         batch_time = time.time() - batch_start
-        
+
         logging.info(f"Processed batch of {len(company_data)} companies in {batch_time:.2f}s")
         logging.info(f"Total companies: {company_count}, Elapsed: {time.time() - start_time:.2f}s")
-        
+
         # Rate limiting
         time.sleep(1)  # Be respectful to SEC servers
-    
+
     total_time = time.time() - start_time
     logging.info(f"Processing complete: {company_count} companies in {total_time:.2f}s")
 ```
@@ -509,20 +509,20 @@ def enhanced_main():
 ```python
 def memory_efficient_processing():
     """Process large datasets with minimal memory usage"""
-    
+
     # For very large SIC codes, process in chunks
     chunk_size = 1000
     current_chunk = []
-    
+
     # ... in the main processing loop ...
-    
+
     current_chunk.extend(company_data)
-    
+
     if len(current_chunk) >= chunk_size:
         # Process chunk (save to file, send to database, etc.)
         process_chunk(current_chunk)
         current_chunk = []  # Clear memory
-    
+
     # Process final chunk
     if current_chunk:
         process_chunk(current_chunk)
@@ -545,22 +545,22 @@ curl "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&SIC=2834&count=
 ```python
 def debug_sic_code(sic_code):
     """Debug why a SIC code returns no results"""
-    
+
     url = f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&SIC={sic_code}&count=10"
     headers = {"User-Agent": "Debug Script (email@example.com)"}
-    
+
     response = requests.get(url, headers=headers)
     soup = BeautifulSoup(response.content, 'html.parser')
-    
+
     # Check for error messages
     error_divs = soup.find_all('div', class_='error')
     if error_divs:
         print(f"SEC Error: {error_divs[0].text}")
-    
+
     # Check for empty results message
     if "No matching" in response.text:
         print(f"SIC code {sic_code} has no registered companies")
-    
+
     # Look for table
     table = soup.find("table", class_="tableFile2")
     if table:
@@ -577,24 +577,24 @@ def debug_sic_code(sic_code):
 ```python
 def analyze_html_structure(url):
     """Analyze HTML structure if parsing fails"""
-    
+
     response = requests.get(url, headers={"User-Agent": "Analysis Script"})
     soup = BeautifulSoup(response.content, 'html.parser')
-    
+
     # Look for all tables
     tables = soup.find_all('table')
     print(f"Found {len(tables)} tables")
-    
+
     for i, table in enumerate(tables):
         print(f"Table {i}: class='{table.get('class')}'")
-        
+
         # Check for company data patterns
         rows = table.find_all('tr')
         if len(rows) > 1:  # Has data rows
             first_row = rows[1]
             cells = first_row.find_all('td')
             print(f"  First row has {len(cells)} cells")
-            
+
             if len(cells) >= 3:
                 print(f"  Sample data: {cells[0].text.strip()}, {cells[1].text.strip()}")
 
@@ -605,7 +605,7 @@ def analyze_html_structure(url):
 #### File Output Issues
 ```bash
 # Check file permissions
-ls -la edgar_companies_*.* 
+ls -la edgar_companies_*.*
 
 # Verify file contents
 head -10 edgar_companies_2834.json
@@ -665,15 +665,15 @@ INDUSTRIES=(
 
 for sic in "${INDUSTRIES[@]}"; do
     echo "[$DATE] Processing SIC $sic" >> "$LOG_FILE"
-    
+
     # Generate JSON for API consumption
     uv run python edgar_search_test_v2.py \
         --sic "$sic" \
         --output_format json >> "$LOG_FILE" 2>&1
-    
+
     if [ $? -eq 0 ]; then
         echo "[$DATE] ✅ SIC $sic completed successfully" >> "$LOG_FILE"
-        
+
         # Archive previous day's data
         if [ -f "edgar_companies_${sic}_${DATE}.json" ]; then
             mv "edgar_companies_${sic}.json" "archive/edgar_companies_${sic}_${DATE}.json"
@@ -681,7 +681,7 @@ for sic in "${INDUSTRIES[@]}"; do
     else
         echo "[$DATE] ❌ SIC $sic failed" >> "$LOG_FILE"
     fi
-    
+
     # Rate limiting
     sleep 10
 done

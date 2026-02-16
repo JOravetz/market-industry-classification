@@ -115,7 +115,7 @@ class SICDataExtractor:
     def _get_sic_by_code_impl(self, sic_code: str) -> Optional[SICCode]:
         """Implementation for getting SIC by code."""
         sql = """
-            SELECT * FROM sic_codes 
+            SELECT * FROM sic_codes
             WHERE sic_code = ?
         """
 
@@ -134,7 +134,7 @@ class SICDataExtractor:
     ) -> List[SICCode]:
         """Implementation for searching SIC by name."""
         sql = """
-            SELECT * FROM sic_codes 
+            SELECT * FROM sic_codes
             WHERE sic_name LIKE ? OR sic_description LIKE ?
             ORDER BY sic_code
             LIMIT ?
@@ -150,7 +150,7 @@ class SICDataExtractor:
     def get_sic_codes_by_division(self, division_code: str) -> List[SICCode]:
         """Get all SIC codes in a division."""
         sql = """
-            SELECT * FROM sic_codes 
+            SELECT * FROM sic_codes
             WHERE division_code = ?
             ORDER BY sic_code
         """
@@ -164,7 +164,7 @@ class SICDataExtractor:
     def get_division_summary(self) -> List[Dict[str, Any]]:
         """Get summary statistics by division."""
         sql = """
-            SELECT 
+            SELECT
                 division_code,
                 division_name,
                 COUNT(*) as sic_count,

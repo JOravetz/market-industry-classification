@@ -278,8 +278,8 @@ class SICDataImporter:
             # Process CSV in batches
             insert_sql = """
                 INSERT OR REPLACE INTO sic_codes (
-                    sic_code, sic_name, group_code, group_name, 
-                    division_code, division_name, url, 
+                    sic_code, sic_name, group_code, group_name,
+                    division_code, division_name, url,
                     sic_description, sic_examples
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             """
@@ -393,7 +393,7 @@ class SICDataImporter:
     def _verify_import(self) -> Dict[str, Any]:
         """Verify the import by checking database contents."""
         verification_sql = """
-            SELECT 
+            SELECT
                 COUNT(*) as total_records,
                 COUNT(DISTINCT division_code) as divisions,
                 COUNT(DISTINCT group_code) as groups,
@@ -406,8 +406,8 @@ class SICDataImporter:
 
         # Get sample records
         sample_sql = """
-            SELECT sic_code, sic_name, group_code, division_code 
-            FROM sic_codes 
+            SELECT sic_code, sic_name, group_code, division_code
+            FROM sic_codes
             ORDER BY RANDOM()
             LIMIT 5
         """
