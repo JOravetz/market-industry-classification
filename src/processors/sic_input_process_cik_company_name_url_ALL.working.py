@@ -49,7 +49,7 @@ def fetch_html(url, retries=5, backoff_factor=0.5):
     headers = {"User-Agent": "YourCompanyName Script (email@example.com)"}
     for attempt in range(retries):
         try:
-            response = requests.get(url, headers=headers)
+            response = requests.get(url, headers=headers, timeout=30)
             response.raise_for_status()
             return response.text
         except requests.exceptions.HTTPError as e:

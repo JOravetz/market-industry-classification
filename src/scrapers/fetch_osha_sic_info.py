@@ -22,7 +22,7 @@ def sec_get_webpage(url):
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
     }
     try:
-        response = requests.get(url, headers=headers)
+        response = requests.get(url, headers=headers, timeout=30)
         response.raise_for_status()  # This will raise an exception for HTTP errors
         return response.text
     except requests.RequestException as e:

@@ -19,7 +19,9 @@ class OSHADataFetcher:
         """Fetch content for any given URL."""
         print(f"Fetching content from URL: {url}")
         try:
-            response = requests.get(url, headers=self.headers, allow_redirects=True)
+            response = requests.get(
+                url, headers=self.headers, allow_redirects=True, timeout=30
+            )
             response.raise_for_status()
             return response.text
         except requests.RequestException as e:

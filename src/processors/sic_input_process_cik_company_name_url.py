@@ -25,7 +25,7 @@ def fetch_html(url):
     headers = {
         "User-Agent": "Mozilla/5.0 (compatible; MyDataHarvester/1.0; +http://mywebsite.com/info)"
     }
-    response = requests.get(url, headers=headers)
+    response = requests.get(url, headers=headers, timeout=30)
     response.raise_for_status()  # Raises an exception for HTTP errors
     return response.text
 

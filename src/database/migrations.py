@@ -54,7 +54,7 @@ class Migration(ABC):
         import hashlib
 
         content = f"{self.version}{self.name}{self.description}"
-        return hashlib.md5(content.encode()).hexdigest()
+        return hashlib.md5(content.encode(), usedforsecurity=False).hexdigest()
 
 
 class SQLMigration(Migration):

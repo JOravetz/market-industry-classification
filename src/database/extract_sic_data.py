@@ -374,7 +374,7 @@ class SICDataExtractor:
                 sic_codes_in_division = [sic.sic_code for sic in sic_codes]
                 if sic_codes_in_division:
                     placeholders = ",".join("?" * len(sic_codes_in_division))
-                    company_sql = f"SELECT * FROM companies WHERE sic_code IN ({placeholders}) ORDER BY company_name"
+                    company_sql = f"SELECT * FROM companies WHERE sic_code IN ({placeholders}) ORDER BY company_name"  # nosec B608 -- placeholders are ? params
                     company_results = self.db_manager.execute_with_retry(
                         company_sql, sic_codes_in_division, fetch_all=True
                     )

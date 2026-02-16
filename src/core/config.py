@@ -25,6 +25,7 @@ Usage:
 import json
 import logging
 import os
+import tempfile
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
@@ -132,7 +133,7 @@ class ProcessingConfig:
     chunk_size: int = 10000
     max_workers: int = 4
     memory_limit_mb: int = 1024
-    temp_dir: str = "/tmp/jjo_industry_classification"
+    temp_dir: str = os.path.join(tempfile.gettempdir(), "jjo_industry_classification")
     enable_caching: bool = True
     cache_ttl_seconds: int = 3600
 

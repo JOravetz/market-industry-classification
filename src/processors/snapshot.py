@@ -464,7 +464,7 @@ def run(args):
             "APCA-API-KEY-ID": API_KEY_ID,
             "APCA-API-SECRET-KEY": SECRET_KEY_ID,
         }
-        response = requests.get(url, headers=headers)
+        response = requests.get(url, headers=headers, timeout=30)
         snapshots = response.json()
         print(f"Retrieved data for {len(snapshots)} symbols")
     except Exception as e:

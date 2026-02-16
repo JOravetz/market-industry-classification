@@ -11,7 +11,7 @@ def fetch_sec_data(sic_code):
     headers = {
         "User-Agent": "Mozilla/5.0 (compatible; MyDataHarvester/1.0; +http://mywebsite.com/info)"
     }
-    response = requests.get(url, headers=headers)
+    response = requests.get(url, headers=headers, timeout=30)
     return response.text
 
 

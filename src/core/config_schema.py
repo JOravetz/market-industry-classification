@@ -17,6 +17,8 @@ Usage:
 
 import json
 import logging
+import os
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
@@ -165,7 +167,7 @@ class ProcessingSchema(BaseModel):
         default=1024, ge=128, le=32768, description="Memory limit in MB"
     )
     temp_dir: str = Field(
-        default="/tmp/jjo_industry_classification",
+        default=os.path.join(tempfile.gettempdir(), "jjo_industry_classification"),
         description="Temporary directory path",
     )
     enable_caching: bool = Field(default=True, description="Enable data caching")
