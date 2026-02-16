@@ -493,47 +493,6 @@ class DatabaseManager:
             "failed_connections": stats.failed_connections,
         }
 
-    @property
-    def pool(self):
-        """Get access to the connection pool for compatibility."""
-        return self._pool
-
-    def get_table_info(self, table_name: str) -> List[Dict[str, Any]]:
-        """
-        Get information about a table's structure.
-
-        Args:
-            table_name: Name of the table
-
-        Returns:
-            List of column information dictionaries
-        """
-        query = f"PRAGMA table_info({table_name})"
-        results = self.execute_query(query)
-
-        columns = []
-        for row in results:
-            columns.append(
-                {
-                    "name": row[1],
-                    "type": row[2],
-                    "nullable": not row[3],
-                    "default": row[4],
-                    "primary_key": bool(row[5]),
-                }
-            )
-
-        return columns
-
-    def table_exists(self, table_name: str) -> bool:
-        """Check if a table exists in the database."""
-        query = """
-            SELECT name FROM sqlite_master 
-            WHERE type='table' AND name=?
-        """
-        results = self.execute_query(query, (table_name,))
-        return len(results) > 0
-
     def get_stats(self) -> ConnectionStats:
         """Get connection pool statistics."""
         with self._stats_lock:

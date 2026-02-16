@@ -107,9 +107,9 @@ test-cov:
 
 # ─── Dead Code ──────────────────────────────────────────────────────────────────
 
-# Detect dead/unused code (confidence >= 80%)
+# Detect dead/unused code (confidence >= 60%)
 dead-code:
-    -uv run vulture src/ --min-confidence 80
+    -uv run vulture src/ vulture_whitelist.py --min-confidence 60
 
 # ─── Complexity ─────────────────────────────────────────────────────────────────
 

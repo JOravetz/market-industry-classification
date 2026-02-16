@@ -30,17 +30,6 @@ def sec_get_webpage(url):
         return None
 
 
-def sec_parse_html(html_content, keyword="div"):
-    """Extract text from all matching HTML elements."""
-    try:
-        soup = BeautifulSoup(html_content, "html.parser")
-        elements = soup.find_all(keyword)
-        return [element.get_text(strip=True) for element in elements]
-    except Exception as e:
-        print(e)
-        return []
-
-
 def sec_osha():
     """Fetch and display SIC manual data from the OSHA website."""
     url = "https://www.osha.gov/data/sic-manual"

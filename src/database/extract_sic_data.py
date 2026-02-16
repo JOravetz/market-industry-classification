@@ -161,18 +161,6 @@ class SICDataExtractor:
 
         return [SICCode.from_row(row) for row in results]
 
-    def get_sic_codes_by_group(self, group_code: str) -> List[SICCode]:
-        """Get all SIC codes in a group."""
-        sql = """
-            SELECT * FROM sic_codes 
-            WHERE group_code = ?
-            ORDER BY sic_code
-        """
-
-        results = self.db_manager.execute_with_retry(sql, (group_code,), fetch_all=True)
-
-        return [SICCode.from_row(row) for row in results]
-
     def get_division_summary(self) -> List[Dict[str, Any]]:
         """Get summary statistics by division."""
         sql = """
@@ -190,102 +178,6 @@ class SICDataExtractor:
 
         results = self.db_manager.execute_with_retry(sql, fetch_all=True)
         return [dict(row) for row in results]
-
-    def get_group_summary(
-        self, division_code: Optional[str] = None
-    ) -> List[Dict[str, Any]]:
-        """Get summary statistics by group."""
-        if division_code:
-            sql = """
-                SELECT 
-                    group_code,
-                    group_name,
-                    division_code,
-                    division_name,
-                    COUNT(*) as sic_count,
-                    MIN(sic_code) as min_sic,
-                    MAX(sic_code) as max_sic
-                FROM sic_codes
-                WHERE division_code = ?
-                GROUP BY group_code, group_name, division_code, division_name
-                ORDER BY group_code
-            """
-            params = (division_code,)
-        else:
-            sql = """
-                SELECT 
-                    group_code,
-                    group_name,
-                    division_code,
-                    division_name,
-                    COUNT(*) as sic_count,
-                    MIN(sic_code) as min_sic,
-                    MAX(sic_code) as max_sic
-                FROM sic_codes
-                GROUP BY group_code, group_name, division_code, division_name
-                ORDER BY division_code, group_code
-            """
-            params = None
-
-        results = self.db_manager.execute_with_retry(sql, params, fetch_all=True)
-        return [dict(row) for row in results]
-
-    def get_companies_by_sic(self, sic_code: str, limit: int = 100) -> List[Company]:
-        """Get companies by SIC code."""
-        sql = """
-            SELECT * FROM companies 
-            WHERE sic_code = ?
-            ORDER BY company_name
-            LIMIT ?
-        """
-
-        results = self.db_manager.execute_with_retry(
-            sql, (sic_code, limit), fetch_all=True
-        )
-
-        return [Company.from_row(row) for row in results]
-
-    def search_companies(self, name_pattern: str, limit: int = 20) -> List[Company]:
-        """Search companies by name pattern."""
-        sql = """
-            SELECT * FROM companies 
-            WHERE company_name LIKE ? OR ticker LIKE ?
-            ORDER BY company_name
-            LIMIT ?
-        """
-
-        pattern = f"%{name_pattern}%"
-        results = self.db_manager.execute_with_retry(
-            sql, (pattern, pattern, limit), fetch_all=True
-        )
-
-        return [Company.from_row(row) for row in results]
-
-    def get_company_with_sic_info(
-        self, company_identifier: str
-    ) -> Optional[Dict[str, Any]]:
-        """Get company with full SIC information by CIK, ticker, or name."""
-        sql = """
-            SELECT 
-                c.*,
-                s.sic_name,
-                s.group_code,
-                s.group_name,
-                s.division_code,
-                s.division_name,
-                s.sic_description
-            FROM companies c
-            LEFT JOIN sic_codes s ON c.sic_code = s.sic_code
-            WHERE c.cik = ? OR c.ticker = ? OR c.company_name LIKE ?
-            LIMIT 1
-        """
-
-        pattern = f"%{company_identifier}%"
-        result = self.db_manager.execute_with_retry(
-            sql, (company_identifier, company_identifier, pattern), fetch_one=True
-        )
-
-        return dict(result) if result else None
 
     def get_database_statistics(self) -> Dict[str, Any]:
         """Get comprehensive database statistics."""
@@ -455,13 +347,6 @@ class SICDataExtractor:
             f"Exported {export_stats['sic_codes_exported']} SIC codes to {output_file}"
         )
         return export_stats
-
-    def clear_cache(self):
-        """Clear the query cache."""
-        if self.enable_cache and hasattr(self, "_cached_get_sic_by_code"):
-            self._cached_get_sic_by_code.cache_clear()
-            self._cached_search_sic_by_name.cache_clear()
-            logger.info("Query cache cleared")
 
     def get_cache_info(self) -> Dict[str, Any]:
         """Get cache statistics."""

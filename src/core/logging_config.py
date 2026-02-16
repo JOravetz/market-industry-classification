@@ -456,22 +456,6 @@ class LoggingConfig:
         """
         return self.configure_logger(name)
 
-    def create_module_logger(self, module_name: str) -> logging.Logger:
-        """
-        Create a logger specifically for a module with appropriate file naming.
-
-        Args:
-            module_name: Name of the module
-
-        Returns:
-            Configured logger for the module
-        """
-        # Create a clean filename from module name
-        clean_name = module_name.replace("src.", "").replace(".", "_")
-        log_file = f"{clean_name}.log"
-
-        return self.configure_logger(name=module_name, log_file=log_file)
-
     def create_component_logger(
         self, component: str, subcomponent: Optional[str] = None
     ) -> logging.Logger:
@@ -513,40 +497,6 @@ class LoggingConfig:
         loggers["app"] = self.configure_logger("jjo_industry_classification")
 
         return loggers
-
-    def add_file_handler_to_existing_logger(
-        self, logger_name: str, filename: str, level: Optional[Union[str, int]] = None
-    ):
-        """
-        Add a file handler to an existing logger.
-
-        Args:
-            logger_name: Name of the existing logger
-            filename: Log file name
-            level: Log level for the handler
-        """
-        logger = logging.getLogger(logger_name)
-        handler_level = self._parse_log_level(level) if level else self.log_level
-
-        file_handler = self._create_file_handler(filename, level=handler_level)
-        logger.addHandler(file_handler)
-
-    def set_log_level(self, level: Union[str, int], logger_name: Optional[str] = None):
-        """
-        Change log level for a specific logger or all loggers.
-
-        Args:
-            level: New log level
-            logger_name: Specific logger name, or None for root logger
-        """
-        new_level = self._parse_log_level(level)
-
-        if logger_name:
-            logger = logging.getLogger(logger_name)
-            logger.setLevel(new_level)
-        else:
-            logging.getLogger().setLevel(new_level)
-            self.log_level = new_level
 
     def get_log_stats(self) -> Dict[str, Any]:
         """

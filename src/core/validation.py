@@ -582,18 +582,3 @@ def create_company_validator() -> DataValidator:
     )
 
     return validator
-
-
-def create_url_validator() -> DataValidator:
-    """Create a validator for URL data."""
-    validator = DataValidator()
-
-    validator.add_rule(
-        "url",
-        is_valid_url,
-        "Invalid URL format",
-        required=True,
-        sanitizer=lambda x: str(x).strip() if x else None,
-    )
-
-    return validator

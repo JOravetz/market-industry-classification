@@ -5,24 +5,19 @@ This module provides schema validation for configuration files using Pydantic
 for robust type checking and validation.
 
 Usage:
-    from src.core.config_schema import validate_config, ConfigSchema
+    from src.core.config_schema import ConfigSchema
 
     # Validate configuration dictionary
     config_dict = {...}
-    validated_config = validate_config(config_dict)
-
-    # Or validate from file
-    validated_config = ConfigSchema.from_file("config.yaml")
+    validated_config = ConfigSchema(**config_dict)
 """
 
-import json
 import logging
 import os
 import tempfile
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional
 
-import yaml
 from pydantic import BaseModel, Field, root_validator, validator
 from pydantic.networks import HttpUrl
 
@@ -333,93 +328,3 @@ class ConfigSchema(BaseModel):
                 values["database"]["url"] = "sqlite:///:memory:"
 
         return values
-
-    @classmethod
-    def from_file(cls, file_path: Union[str, Path]) -> "ConfigSchema":
-        """Load and validate configuration from file."""
-        file_path = Path(file_path)
-
-        if not file_path.exists():
-            raise FileNotFoundError(f"Configuration file not found: {file_path}")
-
-        try:
-            with open(file_path, "r", encoding="utf-8") as f:
-                if file_path.suffix.lower() in [".yaml", ".yml"]:
-                    data = yaml.safe_load(f) or {}
-                elif file_path.suffix.lower() == ".json":
-                    data = json.load(f)
-                else:
-                    raise ValueError(f"Unsupported file format: {file_path.suffix}")
-
-            return cls(**data)
-
-        except Exception as e:
-            logger.error(f"Error loading configuration from {file_path}: {e}")
-            raise
-
-    def to_file(self, file_path: Union[str, Path], format: str = "yaml") -> None:
-        """Save configuration to file."""
-        file_path = Path(file_path)
-        file_path.parent.mkdir(parents=True, exist_ok=True)
-
-        try:
-            with open(file_path, "w", encoding="utf-8") as f:
-                if format.lower() == "yaml":
-                    yaml.dump(self.dict(), f, default_flow_style=False, indent=2)
-                elif format.lower() == "json":
-                    json.dump(self.dict(), f, indent=2)
-                else:
-                    raise ValueError(f"Unsupported format: {format}")
-
-            logger.info(f"Configuration saved to {file_path}")
-        except Exception as e:
-            logger.error(f"Error saving configuration to {file_path}: {e}")
-            raise
-
-
-def validate_config(config_dict: Dict[str, Any]) -> ConfigSchema:
-    """
-    Validate configuration dictionary against schema.
-
-    Args:
-        config_dict: Configuration dictionary to validate
-
-    Returns:
-        ConfigSchema: Validated configuration object
-
-    Raises:
-        ValidationError: If configuration is invalid
-    """
-    try:
-        return ConfigSchema(**config_dict)
-    except Exception as e:
-        logger.error(f"Configuration validation failed: {e}")
-        raise
-
-
-def create_default_config_file(
-    file_path: Union[str, Path], format: str = "yaml"
-) -> None:
-    """
-    Create a default configuration file with all options documented.
-
-    Args:
-        file_path: Path to create configuration file
-        format: File format ('yaml' or 'json')
-    """
-    default_config = ConfigSchema()
-    default_config.to_file(file_path, format)
-    logger.info(f"Default configuration file created: {file_path}")
-
-
-if __name__ == "__main__":
-    # Example usage and testing
-    print("Creating example configuration files...")
-
-    # Create example YAML config
-    create_default_config_file("config.example.yaml", "yaml")
-
-    # Create example JSON config
-    create_default_config_file("config.example.json", "json")
-
-    print("Example configuration files created successfully!")

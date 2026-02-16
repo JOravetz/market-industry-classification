@@ -13,7 +13,6 @@ from .connection_manager import (
     get_database_manager,
 )
 from .create_sic_table_db import SICDatabaseManager, create_sic_database
-from .database_utils import DatabaseMaintenanceManager
 from .extract_sic_data import Company, SICCode, SICDataExtractor, extract_sic_summary
 from .import_sic_data import (
     SICDataImporter,
@@ -60,6 +59,4 @@ __all__ = [
     # Database creation
     "SICDatabaseManager",
     "create_sic_database",
-    # Database utilities
-    "DatabaseMaintenanceManager",
 ]

@@ -7,7 +7,7 @@ and environment variable support.
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Optional
 
 try:
     from pydantic_settings import BaseSettings
@@ -164,23 +164,6 @@ def get_settings() -> Settings:
         Settings: The application settings
     """
     return Settings()
-
-
-def get_config_dict() -> Dict[str, Any]:
-    """
-    Get configuration as a dictionary (for compatibility).
-
-    Returns:
-        Dict[str, Any]: Configuration dictionary
-    """
-    settings = get_settings()
-    return settings.dict()
-
-
-# Convenience function for backward compatibility
-def get_api_config() -> APISettings:
-    """Get API configuration settings."""
-    return get_settings().api
 
 
 def get_db_config() -> DatabaseSettings:

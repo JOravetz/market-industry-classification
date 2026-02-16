@@ -152,7 +152,6 @@ JJO_Industry_Classification/
 │   │   ├── retry.py            # Retry mechanisms & circuit breaker
 │   │   └── validation.py       # Input validation & sanitization
 │   ├── scrapers/               # Data collection modules
-│   │   ├── base.py             # 🆕 Abstract scraper framework
 │   │   ├── Edgar_sic_parser.py # SEC HTML table scraping
 │   │   └── SIC_data_scraper_from_OSHA.py # OSHA data collection
 │   ├── processors/             # Core analysis engines

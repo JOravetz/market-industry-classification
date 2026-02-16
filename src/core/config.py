@@ -396,31 +396,6 @@ class ConfigManager:
             security=SecurityConfig(**self._config_data.get("security", {})),
         )
 
-    def save_config(self, file_path: Union[str, Path], format: str = "yaml") -> None:
-        """
-        Save current configuration to file.
-
-        Args:
-            file_path: Path to save configuration file
-            format: File format ('yaml' or 'json')
-        """
-        file_path = Path(file_path)
-        file_path.parent.mkdir(parents=True, exist_ok=True)
-
-        try:
-            with open(file_path, "w", encoding="utf-8") as f:
-                if format.lower() == "yaml":
-                    yaml.dump(self._config_data, f, default_flow_style=False, indent=2)
-                elif format.lower() == "json":
-                    json.dump(self._config_data, f, indent=2)
-                else:
-                    raise ValueError(f"Unsupported format: {format}")
-
-            logger.info(f"Configuration saved to {file_path}")
-        except Exception as e:
-            logger.error(f"Error saving configuration to {file_path}: {e}")
-            raise
-
 
 # Global configuration instance
 _config_manager = None
@@ -462,18 +437,6 @@ def get_config() -> ApplicationConfig:
     """Get the current application configuration."""
     global config
     if config is None:
-        config = initialize_config()
-    return config
-
-
-def reload_config() -> ApplicationConfig:
-    """Reload configuration from sources."""
-    global _config_manager, config
-    if _config_manager:
-        _config_manager._load_configuration()
-        config = _config_manager.get_config()
-        logger.info("Configuration reloaded")
-    else:
         config = initialize_config()
     return config
 

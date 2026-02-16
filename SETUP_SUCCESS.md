@@ -72,7 +72,6 @@ bandit -r src/
 - `src/core/logger.py` - Advanced logging system
 - `src/core/retry.py` - Retry mechanisms and circuit breaker
 - `src/core/validation.py` - Input validation and sanitization
-- `src/scrapers/base.py` - Abstract scraper framework
 - `tests/test_core_validation.py` - Comprehensive unit tests
 
 ### Enhanced Existing Files

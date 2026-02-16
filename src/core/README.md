@@ -139,8 +139,6 @@ logs/
 
 ## Migration from Basic Logging
 
-See `logging_migration_guide.py` for detailed migration instructions.
-
 ### Before (Old Way)
 ```python
 import logging
@@ -211,7 +209,6 @@ This will demonstrate:
 
 - `logging_config.py` - Main logging configuration module
 - `logging_example.py` - Comprehensive usage examples
-- `logging_migration_guide.py` - Migration helper and examples
 - `README.md` - This documentation
 
 ## Best Practices
@@ -230,4 +227,4 @@ This will demonstrate:
 - **Permission errors**: Ensure the log directory is writable by the application user
 - **Performance issues**: Reduce log level or disable console logging in production
 
-For more help, see the examples in `logging_example.py` or the migration guide in `logging_migration_guide.py`.
+For more help, see the examples in `logging_example.py`.

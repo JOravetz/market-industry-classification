@@ -94,7 +94,7 @@ SEC EDGAR / OSHA / Alpaca APIs
 ### Module Responsibilities
 
 - **src/core/** — Infrastructure layer: Pydantic settings (`get_settings()` cached via `@lru_cache`), structured logging with rotation/color, retry decorators with circuit breaker, input validation/sanitization framework
-- **src/scrapers/** — Data collection: abstract `BaseScraper` in `base.py` with `WebScraper` (HTTP) and `BrowserScraper` (Selenium) subclasses, produces `ScrapingResult` dataclasses
+- **src/scrapers/** — Data collection: various scrapers for SEC EDGAR and OSHA data sources
 - **src/processors/** — Business logic: `SnapshotProcessor` (process_snapshot.py, ~663 lines) is the main analysis engine; `SEC_api_update.py` uses async/await with checkpoint/resume; `snapshot.py` fetches Alpaca market data
 - **src/database/** — Storage: `ConnectionManager` handles pooling (max 5-10 connections), RLock thread safety, WAL mode, auto-retry; schema in `config/schema.sql`
 - **src/utils/** — Helpers: SIC code extraction, format conversion, ticker operations

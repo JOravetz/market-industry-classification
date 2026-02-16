@@ -52,17 +52,6 @@ def setup_logging(log_file="sec_update.log"):
     return logger
 
 
-def load_checkpoint(checkpoint_file):
-    """Load progress from checkpoint file if it exists"""
-    try:
-        if os.path.exists(checkpoint_file):
-            df = pd.read_csv(checkpoint_file, sep="|", quoting=csv.QUOTE_ALL)
-            return df
-    except Exception as e:
-        logging.warning(f"Failed to load checkpoint: {e}")
-    return None
-
-
 async def get_company_info(session, company: CompanyData, logger, retries=3, delay=1):
     """Get SIC code and validate company information"""
     company_info_url = (
