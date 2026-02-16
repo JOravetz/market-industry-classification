@@ -26,7 +26,10 @@ project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 from src.core.config import ConfigManager, initialize_config  # noqa: E402
-from src.core.config_schema import ConfigSchema, create_default_config_file  # noqa: E402
+from src.core.config_schema import (  # noqa: E402
+    ConfigSchema,
+    create_default_config_file,
+)
 from src.core.config_utils import (  # noqa: E402
     get_config_summary,
     get_environment_from_various_sources,

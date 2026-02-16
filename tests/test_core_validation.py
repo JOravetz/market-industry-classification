@@ -2,7 +2,6 @@
 Unit tests for core validation functionality.
 """
 
-
 import pytest
 
 from src.core.validation import (
