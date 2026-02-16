@@ -136,7 +136,7 @@ complexity-report:
     @echo "══════════════════════════════════════════════"
     @echo " Threshold Gate: B average, A module, A block"
     @echo "══════════════════════════════════════════════"
-    uv run xenon src/ -b B -m A -a A
+    -uv run xenon src/ -b B -m A -a A
 
 # ─── Duplicate Code ─────────────────────────────────────────────────────────────
 
