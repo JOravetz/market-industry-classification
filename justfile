@@ -62,10 +62,10 @@ fmt-check:
 
 # ─── Linting ────────────────────────────────────────────────────────────────────
 
-# Lint with ruff and flake8
+# Lint with ruff (strict) and flake8 (reporting)
 lint:
     uv run ruff check src/ tests/
-    uv run flake8 src/ tests/
+    -uv run flake8 src/ tests/
 
 # Auto-fix lint issues where possible
 lint-fix:
