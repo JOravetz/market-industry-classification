@@ -5,19 +5,19 @@ This module provides base classes and interfaces for implementing consistent
 scraping functionality across different data sources (SEC, OSHA, etc.).
 """
 
-from abc import ABC, abstractmethod
-from typing import Dict, List, Any, Optional
-from dataclasses import dataclass, field
-from pathlib import Path
-from datetime import datetime
-import json
 import csv
+import json
 import time
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
 import requests
 
 from ..core.logger import get_logger, log_execution_time
-from ..core.retry import retry, CircuitBreaker
-
+from ..core.retry import CircuitBreaker, retry
 
 logger = get_logger(__name__)
 

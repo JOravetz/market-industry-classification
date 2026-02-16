@@ -1,14 +1,15 @@
-import logging
-import time
 import json
+import logging
+import os
+import random
+import time
+from dataclasses import dataclass
+from typing import Dict, List, Optional
+from urllib.parse import urljoin
+
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin
-import random
-from typing import List, Dict, Optional
-from dataclasses import dataclass
-import os
 
 # Configure logging
 logging.basicConfig(

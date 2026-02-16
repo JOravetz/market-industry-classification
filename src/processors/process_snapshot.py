@@ -20,11 +20,11 @@ Created: November 16, 2024
 Updated: January 2025
 """
 
+import argparse
+import logging
+import subprocess
 import sys
 import time
-import logging
-import argparse
-import subprocess
 from typing import Dict, List, Optional
 
 import pandas as pd
@@ -54,8 +54,8 @@ class SnapshotProcessor:
         """
         # Handle both direct execution and module import
         try:
-            from ..core.validation import is_valid_sic_code
             from ..core.logger import get_logger
+            from ..core.validation import is_valid_sic_code
         except ImportError:
             # Fallback for direct execution
             import sys
@@ -65,8 +65,8 @@ class SnapshotProcessor:
             project_root = Path(__file__).parent.parent.parent
             sys.path.insert(0, str(project_root))
 
-            from src.core.validation import is_valid_sic_code
             from src.core.logger import get_logger
+            from src.core.validation import is_valid_sic_code
 
         self.logger = get_logger(__name__)
 

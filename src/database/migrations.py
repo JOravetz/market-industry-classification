@@ -5,19 +5,17 @@ and data transformations over time.
 """
 
 import logging
-import re
-from typing import List, Dict, Any, Optional, Callable
-from datetime import datetime
-from dataclasses import dataclass
-from abc import ABC, abstractmethod
-
-import sys
 import os
+import re
+import sys
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Any, Callable, Dict, List, Optional
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from connection_manager import DatabaseManager, get_database_manager
-
 
 logger = logging.getLogger(__name__)
 

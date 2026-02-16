@@ -1,10 +1,10 @@
-import sqlite3
 import csv
 import logging
-from pathlib import Path
-from typing import List, Dict, Any, Optional, Iterator
-from dataclasses import dataclass
+import sqlite3
 import time
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Dict, Iterator, List, Optional
 
 from create_sic_table_db import SICDatabaseManager
 

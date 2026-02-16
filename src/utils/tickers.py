@@ -9,8 +9,9 @@ import sys
 sys.path.insert(0, "/home/jjoravet/autotrade")
 #!/usr/bin/env python3
 
-import os
 import argparse
+import os
+
 import pandas as pd
 
 # Import Alpaca API's REST client

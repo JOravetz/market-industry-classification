@@ -15,13 +15,14 @@ Usage:
     validated_config = ConfigSchema.from_file("config.yaml")
 """
 
-from typing import Dict, Any, Optional, List, Union
-from pathlib import Path
 import json
-import yaml
-from pydantic import BaseModel, Field, validator, root_validator
-from pydantic.networks import HttpUrl
 import logging
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Union
+
+import yaml
+from pydantic import BaseModel, Field, root_validator, validator
+from pydantic.networks import HttpUrl
 
 logger = logging.getLogger(__name__)
 

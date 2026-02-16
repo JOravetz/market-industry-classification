@@ -4,9 +4,9 @@ This module handles the creation and initialization of the SIC (Standard Industr
 database schema using SQLite.
 """
 
-import sqlite3
 import csv
 import logging
+import sqlite3
 from pathlib import Path
 from typing import Optional
 
@@ -213,8 +213,8 @@ def create_sic_database(
 
 
 if __name__ == "__main__":
-    import sys
     import argparse
+    import sys
 
     # Configure logging
     logging.basicConfig(

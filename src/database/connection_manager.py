@@ -4,18 +4,17 @@ This module provides a robust database connection manager with connection poolin
 retry logic, transaction management, and performance monitoring for SQLite operations.
 """
 
-import sqlite3
 import logging
-import time
+import queue
+import sqlite3
 import threading
+import time
+import weakref
 from contextlib import contextmanager
-from pathlib import Path
-from typing import Optional, Any, Dict, List, Tuple, Union
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-import queue
-import weakref
-
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 logger = logging.getLogger(__name__)
 

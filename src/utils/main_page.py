@@ -1,7 +1,8 @@
 import json
+import re  # Import the regular expressions library
+
 import requests
 from bs4 import BeautifulSoup
-import re  # Import the regular expressions library
 
 
 class OSHADataFetcher:

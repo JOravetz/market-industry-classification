@@ -12,15 +12,15 @@ This module provides centralized logging configuration with:
 Author: JJO Industry Classification Team
 """
 
+import json
 import logging
 import logging.handlers
 import os
 import sys
+import traceback
 from datetime import datetime
 from pathlib import Path
-from typing import Optional, Dict, Any, Union
-import json
-import traceback
+from typing import Any, Dict, Optional, Union
 
 
 class StructuredFormatter(logging.Formatter):

@@ -12,19 +12,20 @@ Features:
 - Data validation and integrity checks
 """
 
-import re
 import csv
-import sys
-import requests
-import time
 import logging
-from html import unescape
-from pathlib import Path
-from typing import Optional, Tuple, Dict, Any
-from urllib.parse import urlparse
+import re
+import sys
+import time
 from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import Enum
+from html import unescape
+from pathlib import Path
+from typing import Any, Dict, Optional, Tuple
+from urllib.parse import urlparse
+
+import requests
 
 # Configure logging
 logging.basicConfig(

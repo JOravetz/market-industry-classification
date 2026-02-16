@@ -1,12 +1,13 @@
-import os
-import requests
 import argparse
-from datetime import datetime, timedelta
-import numpy as np
 import asyncio
+import os
+from datetime import datetime, timedelta
+
 import aiohttp
-import pandas_market_calendars as mcal
+import numpy as np
 import pandas as pd
+import pandas_market_calendars as mcal
+import requests
 
 # Load Alpaca API credentials from the environment variables
 API_KEY_ID = os.environ.get("APCA_API_KEY_ID")

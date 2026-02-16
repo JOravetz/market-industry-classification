@@ -1,5 +1,5 @@
-import json
 import csv
+import json
 
 # Assuming the JSON data is stored in a file called 'company_tickers.json'
 with open("SEC_all_cik_company_tickers.json", "r") as file:

@@ -1,14 +1,15 @@
+import asyncio
+import json
 import logging
 import time
-import json
+from typing import Dict, List
+
 import pandas as pd
-import asyncio
 from browser_use import Agent
-from pydantic import BaseModel
-from typing import List, Dict
 
 # Load environment variables
 from dotenv import load_dotenv
+from pydantic import BaseModel
 
 load_dotenv()
 
@@ -48,9 +49,10 @@ class OSHABrowserUseScraper:
             """
 
             # Create a new agent instance for this specific task
-            from langchain_openai import ChatOpenAI
-            from langchain_anthropic import ChatAnthropic
             import os
+
+            from langchain_anthropic import ChatAnthropic
+            from langchain_openai import ChatOpenAI
 
             # Initialize LLM
             llm = None
@@ -147,10 +149,11 @@ class OSHABrowserUseScraper:
             """
 
             # Create a new agent for this specific division extraction with browser config
-            from langchain_openai import ChatOpenAI
-            from langchain_anthropic import ChatAnthropic
-            from browser_use import BrowserSession
             import os
+
+            from browser_use import BrowserSession
+            from langchain_anthropic import ChatAnthropic
+            from langchain_openai import ChatOpenAI
 
             # Initialize LLM
             llm = None

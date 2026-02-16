@@ -3,8 +3,8 @@
 Provides functionality to list and display SIC codes from the database.
 """
 
-import sqlite3
 import logging
+import sqlite3
 from pathlib import Path
 from typing import List, Tuple, Union
 

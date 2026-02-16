@@ -1,9 +1,10 @@
 import csv
 import json
+import logging
 import time
+
 import requests
 from bs4 import BeautifulSoup
-import logging
 
 # Configure logging
 logging.basicConfig(

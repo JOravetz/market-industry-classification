@@ -7,7 +7,7 @@ from basic logging configurations to the new centralized logging system.
 
 import re
 from pathlib import Path
-from typing import List, Dict
+from typing import Dict, List
 
 
 class LoggingMigrationHelper:

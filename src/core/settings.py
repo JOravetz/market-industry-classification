@@ -5,14 +5,15 @@ This module provides a unified configuration system using Pydantic for validatio
 and environment variable support.
 """
 
-from pathlib import Path
-from typing import Optional, Dict, Any
 from functools import lru_cache
+from pathlib import Path
+from typing import Any, Dict, Optional
 
 try:
     from pydantic_settings import BaseSettings
 except ImportError:
     from pydantic import BaseSettings
+
 from pydantic import AliasChoices, Field, validator
 from pydantic.types import SecretStr
 

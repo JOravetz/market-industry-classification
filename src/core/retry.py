@@ -5,17 +5,16 @@ This module provides decorators and utilities for implementing retry logic
 with configurable backoff strategies, jitter, and circuit breaking.
 """
 
-import time
-import random
 import logging
-from functools import wraps
-from typing import Type, Tuple, Callable, Optional, Any
+import random
+import time
 from dataclasses import dataclass
 from enum import Enum
+from functools import wraps
+from typing import Any, Callable, Optional, Tuple, Type
 
 from .logger import get_logger
 from .settings import get_processing_config
-
 
 logger = get_logger(__name__)
 

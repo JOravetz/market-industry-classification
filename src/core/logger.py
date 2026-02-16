@@ -8,8 +8,8 @@ and context-aware logging capabilities.
 import logging
 import logging.handlers
 import sys
-from typing import Optional, Dict, Any
 from functools import lru_cache
+from typing import Any, Dict, Optional
 
 from .settings import get_logging_config, get_settings
 
@@ -153,8 +153,8 @@ def log_execution_time(func):
         def my_function():
             pass
     """
-    from functools import wraps
     import time
+    from functools import wraps
 
     @wraps(func)
     def wrapper(*args, **kwargs):

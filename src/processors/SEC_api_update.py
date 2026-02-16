@@ -1,17 +1,18 @@
-import requests
-import pandas as pd
+import asyncio
+import csv
 import json
-from datetime import datetime
 import logging
+import os
 import sys
 import time
-import asyncio
-import aiohttp
-from pathlib import Path
-import os
-import csv
 from dataclasses import dataclass
-from typing import Optional, List
+from datetime import datetime
+from pathlib import Path
+from typing import List, Optional
+
+import aiohttp
+import pandas as pd
+import requests
 
 
 @dataclass
@@ -307,15 +308,63 @@ class SECDataUpdater:
                 ):
                     f.write(f"- {error}: {count} occurrences\n")
 
-    def get_foreign_companies(self, complete_companies: List[CompanyData]) -> List[CompanyData]:
+    def get_foreign_companies(
+        self, complete_companies: List[CompanyData]
+    ) -> List[CompanyData]:
         """Return companies incorporated outside US states"""
         us_states = {
-            'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA',
-            'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD',
-            'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ',
-            'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC',
-            'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY',
-            'DC', 'PR'
+            "AL",
+            "AK",
+            "AZ",
+            "AR",
+            "CA",
+            "CO",
+            "CT",
+            "DE",
+            "FL",
+            "GA",
+            "HI",
+            "ID",
+            "IL",
+            "IN",
+            "IA",
+            "KS",
+            "KY",
+            "LA",
+            "ME",
+            "MD",
+            "MA",
+            "MI",
+            "MN",
+            "MS",
+            "MO",
+            "MT",
+            "NE",
+            "NV",
+            "NH",
+            "NJ",
+            "NM",
+            "NY",
+            "NC",
+            "ND",
+            "OH",
+            "OK",
+            "OR",
+            "PA",
+            "RI",
+            "SC",
+            "SD",
+            "TN",
+            "TX",
+            "UT",
+            "VT",
+            "VA",
+            "WA",
+            "WV",
+            "WI",
+            "WY",
+            "DC",
+            "PR",
         }
 
         foreign = []
@@ -324,7 +373,9 @@ class SECDataUpdater:
                 foreign.append(c)
         return foreign
 
-    def save_foreign_company_list(self, complete_companies: List[CompanyData], timestamp: str):
+    def save_foreign_company_list(
+        self, complete_companies: List[CompanyData], timestamp: str
+    ):
         """Save list of foreign-incorporated companies for blacklist generation"""
         foreign = self.get_foreign_companies(complete_companies)
 
@@ -333,7 +384,9 @@ class SECDataUpdater:
             foreign_df = pd.DataFrame([vars(c) for c in foreign])
             foreign_file = self.output_dir / f"foreign_companies_{timestamp}.csv"
             foreign_df.to_csv(foreign_file, sep="|", index=False, quoting=csv.QUOTE_ALL)
-            self.logger.info(f"Saved {len(foreign)} foreign companies to {foreign_file}")
+            self.logger.info(
+                f"Saved {len(foreign)} foreign companies to {foreign_file}"
+            )
 
             # Save just tickers for easy blacklist use
             ticker_file = self.output_dir / f"foreign_tickers_{timestamp}.txt"
@@ -350,7 +403,9 @@ class SECDataUpdater:
                 state_counts[state] = state_counts.get(state, 0) + 1
 
             self.logger.info("Foreign company breakdown by state of incorporation:")
-            for state, count in sorted(state_counts.items(), key=lambda x: x[1], reverse=True):
+            for state, count in sorted(
+                state_counts.items(), key=lambda x: x[1], reverse=True
+            ):
                 self.logger.info(f"  {state}: {count} companies")
 
         return foreign

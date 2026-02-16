@@ -1,7 +1,8 @@
-import requests
-from bs4 import BeautifulSoup
 import argparse
 import sys  # Import sys for exiting the script
+
+import requests
+from bs4 import BeautifulSoup
 
 
 # Function to set up argparse and return the parsed SIC code

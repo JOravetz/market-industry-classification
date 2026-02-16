@@ -12,11 +12,12 @@ Data Sources:
 2. saintsjd/sic4-list - Simple 4-digit SIC codes
 """
 
-import requests
-import pandas as pd
 import logging
-from datetime import datetime
 import time
+from datetime import datetime
+
+import pandas as pd
+import requests
 
 # Configure logging
 logging.basicConfig(

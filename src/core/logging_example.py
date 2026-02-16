@@ -19,11 +19,11 @@ project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
 from core.logging_config import (
-    init_logging,
-    get_logger,
-    get_scraper_logger,
-    get_processor_logger,
     get_database_logger,
+    get_logger,
+    get_processor_logger,
+    get_scraper_logger,
+    init_logging,
     setup_application_logging,
 )
 

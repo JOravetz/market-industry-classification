@@ -4,17 +4,16 @@ Provides optimized data extraction and querying capabilities for SIC database.
 Includes caching, connection management, and comprehensive query methods.
 """
 
-import sqlite3
-import logging
 import json
-from typing import List, Dict, Any, Optional
-from pathlib import Path
-from dataclasses import dataclass, asdict
-from functools import lru_cache
+import logging
+import sqlite3
 import time
+from dataclasses import asdict, dataclass
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Dict, List, Optional
 
 from .connection_manager import DatabaseManager, get_database_manager
-
 
 logger = logging.getLogger(__name__)
 

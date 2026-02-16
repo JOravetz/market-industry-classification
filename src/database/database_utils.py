@@ -4,22 +4,22 @@ Comprehensive utility functions for database management, optimization,
 and maintenance operations.
 """
 
+import json
 import logging
 import time
-import json
-from pathlib import Path
-from typing import Dict, Any, Optional
 from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, Optional
 
 try:
     from .connection_manager import DatabaseManager, get_database_manager
-    from .migrations import get_migration_runner
-    from .import_sic_data import SICDataImporter
     from .extract_sic_data import SICDataExtractor
+    from .import_sic_data import SICDataImporter
+    from .migrations import get_migration_runner
 except ImportError:
     # Handle case when running directly
-    import sys
     import os
+    import sys
 
     sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
