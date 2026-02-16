@@ -16,7 +16,7 @@ install:
 install-dev:
     uv pip install -r requirements.txt
     uv pip install -r requirements-dev.txt
-    uv pip install vulture radon xenon pylint pip-audit
+    uv pip install vulture radon xenon pylint pip-audit docstr-coverage
     uv run pre-commit install
 
 # ─── Analysis ───────────────────────────────────────────────────────────────────
