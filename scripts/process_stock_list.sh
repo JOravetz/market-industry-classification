@@ -65,7 +65,7 @@ lookup_sic_description() {
 # Function to check if input files exist
 check_input_files() {
     local input_dir="$1"
-    local required_files=("sec_data_complete_20241116_101944.csv" "sic_code_list_from_sec.txt")
+    local required_files=("sec_data_complete_20241116_101944.csv")
 
     for file in "${required_files[@]}"; do
         if [[ ! -f "${input_dir}/${file}" ]]; then

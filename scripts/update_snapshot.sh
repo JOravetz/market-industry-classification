@@ -1,9 +1,22 @@
 #!/bin/bash
 
 # Define input and output files
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SIC_DB="${SCRIPT_DIR}/../data/cache/sic_database.db"
 inputFile="foo.lis"
-codeListFile="sic_code_list_from_sec.txt"
 outputFile="snapshot_updated.lis"
+
+# Function to look up SIC code description from the database
+lookup_sic_description() {
+    local code="$1"
+    local desc=""
+
+    if [[ -f "$SIC_DB" ]]; then
+        desc=$(sqlite3 "$SIC_DB" "SELECT sic_name FROM sic_codes WHERE sic_code='${code}';")
+    fi
+
+    echo "${desc:-Unknown}"
+}
 
 # Check if the output file already exists and remove it to start fresh
 if [ -f "$outputFile" ]; then
@@ -13,27 +26,18 @@ fi
 # Read each line from the inputFile
 while IFS= read -r line
 do
-    # Extract the second field from the line
+    # Extract the second field from the line (SIC code)
     secondField=$(echo "$line" | awk '{print $2}')
-    
-    # Grep for the secondField as a whole word in the codeListFile
-    matchedLine=$(grep -w "$secondField" "$codeListFile")
-    
-    if [ -n "$matchedLine" ]; then
-        # Extract all fields from the matched line except the first one
-        appendData=$(echo "$matchedLine" | awk '{$1=""; print $0}' | sed 's/^[ \t]*//')
-        
-        # Append the data to the original line
-        newLine="$line $appendData"
-        
-        # Print the new line
-        echo "$newLine"
-        
-        # Append the new line to the outputFile
-        echo "$newLine" >> "$outputFile"
-    else
-        # If no match is found, just append the original line to the outputFile
-        echo "$line" >> "$outputFile"
-    fi
-done < "$inputFile"
 
+    # Look up description from database
+    appendData=$(lookup_sic_description "$secondField")
+
+    # Append the data to the original line
+    newLine="$line $appendData"
+
+    # Print the new line
+    echo "$newLine"
+
+    # Append the new line to the outputFile
+    echo "$newLine" >> "$outputFile"
+done < "$inputFile"
