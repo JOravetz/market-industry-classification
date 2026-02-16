@@ -45,5 +45,8 @@ Thumbs.db
 # Serena
 .serena/
 
+# Audit reports
+audit-report-*.txt
+
 # Tox
 .tox/
