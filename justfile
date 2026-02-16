@@ -225,8 +225,12 @@ docs-coverage:
 
 # ─── CI Pipelines ──────────────────────────────────────────────────────────────
 
-# Full CI pipeline: format check, lint, typecheck, test, security, dead code
-ci: fmt-check lint typecheck test security dead-code audit-deps
+# Full CI pipeline: format check, lint, typecheck, test, security, dead code (saves report)
+ci:
+    #!/usr/bin/env bash
+    report="ci-report-$(date +%Y-%m-%d).txt"
+    { just fmt-check && just lint && just typecheck && just test && just security && just dead-code && just audit-deps; } > "$report" 2>&1
+    echo "CI report saved to $report"
 
 # Quick CI: format check, lint, fast tests
 ci-quick: fmt-check lint test-fast
@@ -252,5 +256,9 @@ check: fmt lint typecheck
 pre-commit:
     uv run pre-commit run --all-files
 
-# Full code audit: security, deps, dead code, duplicates, SRP, complexity, docs
-audit: security audit-deps dead-code duplicates srp complexity-report docs-coverage
+# Full code audit: security, deps, dead code, duplicates, SRP, complexity, docs (saves report)
+audit:
+    #!/usr/bin/env bash
+    report="audit-report-$(date +%Y-%m-%d).txt"
+    { just security; just audit-deps; just dead-code; just duplicates; just srp; just complexity-report; just docs-coverage; } > "$report" 2>&1
+    echo "Audit report saved to $report"
