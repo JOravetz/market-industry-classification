@@ -226,8 +226,9 @@ def sanitize_string(
         dangerous_chars = "<>\"';(){}[]"
         text = "".join(char for char in text if char not in dangerous_chars)
 
-    # Apply character filtering
+    # Apply character filtering (case-insensitive: lowercase before matching)
     if allowed_chars:
+        text = text.lower()
         text = "".join(char for char in text if char in allowed_chars)
 
     # Apply length limit
@@ -296,9 +297,9 @@ def is_valid_sic_code(value: Any) -> bool:
     if not re.match(r"^\d{4}$", sic_str):
         return False
 
-    # Check valid range (1000-9999)
+    # Check valid range (0100-9999, Division A Agriculture starts at 0100)
     sic_num = int(sic_str)
-    return 1000 <= sic_num <= 9999
+    return 100 <= sic_num <= 9999
 
 
 def is_valid_ticker_symbol(value: Any) -> bool:

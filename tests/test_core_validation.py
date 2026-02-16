@@ -95,7 +95,8 @@ class TestValidationFunctions:
         assert is_valid_sic_code("abcd") is False  # Non-numeric
         assert is_valid_sic_code("") is False  # Empty
         assert is_valid_sic_code(None) is False  # None
-        assert is_valid_sic_code("0999") is False  # Out of range
+        assert is_valid_sic_code("0999") is True  # Agriculture/Forestry division
+        assert is_valid_sic_code("0099") is False  # Out of range (below 0100)
 
     def test_is_valid_ticker_symbol(self):
         """Test ticker symbol validation."""
